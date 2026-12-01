@@ -117,37 +117,39 @@
       width: 100%;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding-top: calc(6px + var(--safe-top));
-      padding-bottom: 6px;
-      padding-left: calc(10px + var(--safe-left));
-      padding-right: calc(10px + var(--safe-right));
+      padding-top: max(12px, calc(var(--safe-top) + 8px));
+      padding-bottom: 10px;
+      padding-left: calc(12px + var(--safe-left));
+      padding-right: calc(12px + var(--safe-right));
       box-shadow: var(--shadow-xs);
       z-index: 20;
     }
 
     .seg-bar {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      height: 36px;
+      height: 46px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3px;
-      padding: 3px;
-      background: #E2E8F0;
-      border-radius: 10px;
+      gap: 4px;
+      padding: 4px;
+      background: #E5E7EB;
+      border-radius: 13px;
       box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
     .seg-btn {
+      position: relative;
       min-width: 0;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
       color: var(--text-sec);
       white-space: nowrap;
       transition: all 0.14s ease;
@@ -159,21 +161,34 @@
 
     .seg-btn.active {
       background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      color: var(--orange);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .seg-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--orange);
+      opacity: 0.9;
     }
 
     .nav-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
       border-radius: 999px;
       background: var(--red);
       color: #FFFFFF;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1;
       box-shadow: 0 1px 3px rgba(239, 68, 68, 0.35);
@@ -534,10 +549,10 @@
       width: 100%;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding-top: 8px;
-      padding-bottom: max(10px, var(--safe-bottom));
-      padding-left: calc(10px + var(--safe-left));
-      padding-right: calc(10px + var(--safe-right));
+      padding-top: 10px;
+      padding-bottom: max(18px, calc(var(--safe-bottom) + 10px));
+      padding-left: calc(12px + var(--safe-left));
+      padding-right: calc(12px + var(--safe-right));
       box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
       z-index: 20;
     }
@@ -733,7 +748,7 @@
 
       .side-foot {
         flex-shrink: 0;
-        padding: 10px 12px max(12px, var(--safe-bottom)) 12px;
+        padding: 12px 12px max(16px, calc(var(--safe-bottom) + 10px)) 12px;
         border-top: 1px solid var(--border);
         background: var(--surface);
         box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
@@ -741,14 +756,27 @@
         flex-direction: column;
         gap: 8px;
       }
+    #page-orders.active {
+      display: flex;
+      flex-direction: column;
+    }
 
-      .side-pack-box {
-        padding: 7px 9px;
-        border-radius: var(--radius-sm);
-        background: #F8FAFC;
-        border: 1px solid var(--border);
-        font-size: 11.5px;
-      }
+    #page-menu.active {
+      display: block;
+    }
+
+    .page-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    #page-orders .page-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
 
       .side-pack-top {
         display: flex;
@@ -885,8 +913,7 @@
     .stat-box {
       min-width: 0;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-bottom: 2px solid var(--border-strong);
+      border: 2px solid var(--border);
       border-radius: var(--radius-md);
       padding: 10px 12px;
       display: flex;
@@ -894,6 +921,31 @@
       justify-content: center;
       gap: 3px;
       box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat-box:active {
+      transform: scale(0.98);
+    }
+
+    .stat-box.active-unpaid {
+      border-color: var(--orange);
+      background: #FFF8F5;
+      box-shadow: 0 2px 8px rgba(255, 90, 31, 0.12);
+    }
+
+    .stat-box.active-paid {
+      border-color: var(--green);
+      background: #F2FDF8;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+    }
+
+    .stat-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
     }
 
     .stat-k {
@@ -903,6 +955,22 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .stat-arrow {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-mute);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .stat-box.active-unpaid .stat-arrow {
+      color: var(--orange);
+    }
+
+    .stat-box.active-paid .stat-arrow {
+      color: var(--green);
     }
 
     .stat-v {
@@ -1224,7 +1292,9 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 12px;
+      margin-top: auto;
+      padding-top: 24px;
+      padding-bottom: max(16px, calc(var(--safe-bottom) + 8px));
       width: 100%;
     }
 
@@ -1842,12 +1912,18 @@
       <div class="page-inner">
         <div class="checkout-top-grid">
           <div class="stats-strip">
-            <div class="stat-box">
-              <span id="stUnpaidLbl" class="stat-k">未结 0单</span>
+            <div id="statUnpaidBox" class="stat-box active-unpaid" onclick="setOrderFilter('unpaid')">
+              <div class="stat-top-row">
+                <span id="stUnpaidLbl" class="stat-k">未结 0单</span>
+                <span class="stat-arrow">›</span>
+              </div>
               <span id="stUnpaidVal" class="stat-v unpaid tabular">¥0</span>
             </div>
-            <div class="stat-box">
-              <span id="stPaidLbl" class="stat-k">已结 0单</span>
+            <div id="statPaidBox" class="stat-box" onclick="setOrderFilter('paid')">
+              <div class="stat-top-row">
+                <span id="stPaidLbl" class="stat-k">已结 0单</span>
+                <span class="stat-arrow">›</span>
+              </div>
               <span id="stPaidVal" class="stat-v paid tabular">¥0</span>
             </div>
           </div>
@@ -2727,10 +2803,19 @@
     function setOrderFilter(f) {
       orderFilter = f;
       document.querySelectorAll('.filter-tab').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+      syncStatCardHighlight();
       renderCheckout();
     }
 
+    function syncStatCardHighlight() {
+      const uBox = document.getElementById('statUnpaidBox');
+      const pBox = document.getElementById('statPaidBox');
+      if (uBox) uBox.classList.toggle('active-unpaid', orderFilter === 'unpaid');
+      if (pBox) pBox.classList.toggle('active-paid', orderFilter === 'paid');
+    }
+
     function renderCheckout() {
+      syncStatCardHighlight();
       const searchEl = document.getElementById('searchInput');
       const q = searchEl ? searchEl.value.trim() : '';
       let uCnt = 0, uCents = 0, pCnt = 0, pCents = 0;
