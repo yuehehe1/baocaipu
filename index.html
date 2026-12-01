@@ -19,7 +19,7 @@
       --border: #E2E8F0;
       --border-strong: #CBD5E1;
 
-      --orange: #F9571F;
+      --orange: #FF5A1F;
       --orange-dark: #DC430E;
       --orange-bg: #FFF5F0;
       --green: #10B981;
@@ -51,7 +51,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 严禁 position: fixed 锁死页面，采用动态视口高度适配折叠屏与软键盘 */
+    /* 不使用 html/body position:fixed，采用 100dvh 适配折叠屏与软键盘 */
     html, body {
       margin: 0;
       padding: 0;
@@ -77,7 +77,7 @@
       outline: none;
     }
 
-    /* 全局输入控件强制 16px，彻底杜绝 iOS 聚焦自动放大与横向偏移 */
+    /* 全局输入控件统一 16px，杜绝 iOS 聚焦自动放大与横向偏移 */
     input, textarea, select {
       font-size: 16px;
       -webkit-user-select: text;
@@ -111,7 +111,7 @@
       background: var(--bg);
     }
 
-    /* ================= 3. 顶部 3 段式导航栏 ================= */
+    /* ================= 3. 顶部 3 段式导航栏（46px 高 + 呼吸留白） ================= */
     .top-nav {
       flex-shrink: 0;
       width: 100%;
@@ -175,7 +175,7 @@
       height: 3px;
       border-radius: 999px;
       background: var(--orange);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .nav-badge {
@@ -215,7 +215,7 @@
     .inp-box:focus-within {
       background: var(--surface);
       border-color: var(--orange);
-      box-shadow: 0 0 0 3px rgba(249, 87, 31, 0.12);
+      box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.12);
     }
 
     .inp-box input {
@@ -446,7 +446,7 @@
       border: 1.5px solid var(--orange);
       border-bottom: 2.5px solid var(--orange-dark);
       background: var(--orange-bg);
-      box-shadow: 0 2px 8px rgba(249, 87, 31, 0.12);
+      box-shadow: 0 2px 8px rgba(255, 90, 31, 0.12);
     }
 
     .dish-top {
@@ -519,7 +519,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 1px 3px rgba(249, 87, 31, 0.35);
+      box-shadow: 0 1px 3px rgba(255, 90, 31, 0.35);
     }
 
     .dish-minus {
@@ -589,7 +589,7 @@
 
     .bar-detail-btn.has {
       background: var(--orange-bg);
-      border-color: rgba(249, 87, 31, 0.35);
+      border-color: rgba(255, 90, 31, 0.35);
       color: var(--orange);
     }
 
@@ -626,7 +626,7 @@
       font-size: 15px;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(249, 87, 31, 0.32);
+      box-shadow: 0 3px 10px rgba(255, 90, 31, 0.32);
       transition: transform 0.1s ease;
     }
 
@@ -756,27 +756,14 @@
         flex-direction: column;
         gap: 8px;
       }
-    #page-orders.active {
-      display: flex;
-      flex-direction: column;
-    }
 
-    #page-menu.active {
-      display: block;
-    }
-
-    .page-inner {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-
-    #page-orders .page-inner {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-    }
+      .side-pack-box {
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 12px;
+      }
 
       .side-pack-top {
         display: flex;
@@ -845,7 +832,7 @@
         color: #FFFFFF;
         font-size: 15px;
         font-weight: 800;
-        box-shadow: 0 3px 10px rgba(249, 87, 31, 0.28);
+        box-shadow: 0 3px 10px rgba(255, 90, 31, 0.28);
       }
 
       .side-save-btn:active {
@@ -876,7 +863,11 @@
       padding-right: calc(10px + var(--safe-right));
     }
 
-    #page-orders.active,
+    #page-orders.active {
+      display: flex;
+      flex-direction: column;
+    }
+
     #page-menu.active {
       display: block;
     }
@@ -885,6 +876,13 @@
       width: 100%;
       max-width: 1080px;
       margin: 0 auto;
+    }
+
+    #page-orders .page-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
     }
 
     .checkout-top-grid {
@@ -1065,6 +1063,21 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 5px;
+    }
+
+    /* 订单编号徽章（与厨房图对号） */
+    .seq-badge {
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .order-card.paid .seq-badge {
+      background: var(--green);
     }
 
     .tail-badge {
@@ -1399,6 +1412,13 @@
       color: var(--text);
     }
 
+    .cfg-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-mute);
+    }
+
     .backup-row {
       display: flex;
       flex-wrap: wrap;
@@ -1421,7 +1441,7 @@
 
     .bk-btn:active { transform: scale(0.97); }
     .bk-btn.primary { background: var(--blue-bg); color: var(--blue); border-color: rgba(37, 99, 235, 0.25); }
-    .bk-btn.warn    { background: var(--orange-bg); color: var(--orange); border-color: rgba(249, 87, 31, 0.25); }
+    .bk-btn.warn    { background: var(--orange-bg); color: var(--orange); border-color: rgba(255, 90, 31, 0.25); }
 
     .add-dish-btn {
       flex-shrink: 0;
@@ -1834,7 +1854,7 @@
             </div>
 
             <div class="cat-bar">
-              <button id="catAllBtn" class="cat-pill active" data-cat="all" onclick="setOrderCat('all')">全部(35)</button>
+              <button id="catAllBtn" class="cat-pill active" data-cat="all" onclick="setOrderCat('all')">全部(38)</button>
               <button class="cat-pill" data-cat="meat" onclick="setOrderCat('meat')">荤菜</button>
               <button class="cat-pill" data-cat="veg" onclick="setOrderCat('veg')">素菜</button>
               <button class="cat-pill" data-cat="soup" onclick="setOrderCat('soup')">汤类</button>
@@ -1976,6 +1996,7 @@
                 <input id="cfgLarge" class="tabular" type="number" inputmode="decimal" step="0.1" min="0" onchange="saveSettingsFromUI()">
               </div>
             </div>
+            <div class="cfg-note">满4盒起用大袋，每满8盒自动加1个大袋（4~8盒用1个，9~16盒用2个大袋）</div>
           </div>
 
           <div class="card-box" style="display:flex;flex-direction:column;justify-content:space-between;">
@@ -1985,14 +2006,14 @@
             <div class="backup-row">
               <button class="bk-btn primary" onclick="copyMenuBackup()">复制菜单备份</button>
               <button class="bk-btn" onclick="openRestoreModal()">粘贴恢复菜单</button>
-              <button class="bk-btn warn" onclick="confirmResetMenu()">恢复默认35道菜</button>
+              <button class="bk-btn warn" onclick="confirmResetMenu()">恢复默认38道菜</button>
             </div>
           </div>
         </div>
 
         <div class="card-box">
           <div class="card-head">
-            <span id="menuTitleCount" class="card-title">固定菜谱（35道）</span>
+            <span id="menuTitleCount" class="card-title">固定菜谱（38道）</span>
             <button class="add-dish-btn" onclick="openMenuEditModal()">+ 新增菜品</button>
           </div>
           <div id="menuList" class="menu-grid-list"></div>
@@ -2061,10 +2082,11 @@
     });
     updateAppViewport();
 
-    /* ================= 2. 本地存储 Key 与内置 35 道固定菜谱 ================= */
+    /* ================= 2. 本地存储 Key 与内置 38 道固定菜谱 ================= */
     const K_MENU = 'pos_menu_v9';
     const K_ORDERS = 'pos_orders_v9';
     const K_PKG = 'pos_pkg_v9';
+    const K_SEQ = 'pos_seq_v9';
 
     const CAT_LABEL = {
       meat: '荤菜',
@@ -2080,8 +2102,7 @@
 
       // 2-15. 荤菜 (14道)
       { id: 'm01', name: '尖椒肉丝',        price: 20, cat: 'meat', boxes: 1, freeBox: false },
-      { id: 'm02', name: '豆角小炒肉(26)',  price: 26, cat: 'meat', boxes: 1, freeBox: false },
-      { id: 'm03', name: '豆角小炒肉(22)',  price: 22, cat: 'meat', boxes: 1, freeBox: false },
+      { id: 'm02', name: '豆角小炒肉',      price: 26, cat: 'meat', boxes: 1, freeBox: false },
       { id: 'm04', name: '螺丝椒五花肉',    price: 36, cat: 'meat', boxes: 1, freeBox: false },
       { id: 'm05', name: '糖醋丸子',        price: 32, cat: 'meat', boxes: 1, freeBox: false },
       { id: 'm06', name: '过油肉',          price: 20, cat: 'meat', boxes: 1, freeBox: false },
@@ -2093,11 +2114,13 @@
       { id: 'm12', name: '红烧排骨',        price: 46, cat: 'meat', boxes: 1, freeBox: false },
       { id: 'm13', name: '小炒肉烩豆腐',    price: 20, cat: 'meat', boxes: 1, freeBox: false },
       { id: 'm14', name: '水煮肉片',        price: 28, cat: 'meat', boxes: 2, freeBox: false },
+      { id: 'm15', name: '糖醋里脊',        price: 28, cat: 'meat', boxes: 1, freeBox: false },
 
-      // 16-28. 素菜 (13道)
-      { id: 'v01', name: '西红柿切丝',      price: 18, cat: 'veg', boxes: 1, freeBox: false },
+      // 16-29. 素菜 (14道)
+      { id: 'v01', name: '西红柿茄丝',      price: 18, cat: 'veg', boxes: 1, freeBox: false },
       { id: 'v02', name: '西红柿鸡蛋',      price: 18, cat: 'veg', boxes: 1, freeBox: false },
       { id: 'v03', name: '麻婆豆腐',        price: 16, cat: 'veg', boxes: 1, freeBox: false },
+      { id: 'v14', name: '麻辣豆腐',        price: 12, cat: 'veg', boxes: 1, freeBox: false },
       { id: 'v04', name: '清炒/蒜蓉油麦菜', price: 18, cat: 'veg', boxes: 1, freeBox: false },
       { id: 'v05', name: '土豆丝',          price: 12, cat: 'veg', boxes: 1, freeBox: false },
       { id: 'v06', name: '豆角茄子',        price: 18, cat: 'veg', boxes: 1, freeBox: false },
@@ -2109,16 +2132,18 @@
       { id: 'v12', name: '清炒/蒜蓉菠菜',   price: 18, cat: 'veg', boxes: 1, freeBox: false },
       { id: 'v13', name: '清炒/蒜蓉生菜',   price: 18, cat: 'veg', boxes: 1, freeBox: false },
 
-      // 29-31. 汤类 (3道，全部 2 盒)
+      // 30-32. 汤类 (3道，全部 2 盒)
       { id: 's01', name: '小白菜豆腐汤',    price: 18, cat: 'soup', boxes: 2, freeBox: false },
       { id: 's02', name: '烂糊白菜汤',      price: 18, cat: 'soup', boxes: 2, freeBox: false },
       { id: 's03', name: '西红柿鸡蛋汤',    price: 12, cat: 'soup', boxes: 2, freeBox: false },
 
-      // 32-35. 其余主食 (4道，麻辣拌含盒费)
+      // 33-38. 其余主食 (6道，麻辣拌含盒费)
       { id: 'p02', name: '浇面',            price: 6,  cat: 'staple', boxes: 1, freeBox: false },
       { id: 'p03', name: '炒面',            price: 12, cat: 'staple', boxes: 1, freeBox: false },
       { id: 'p04', name: '豆面',            price: 7,  cat: 'staple', boxes: 1, freeBox: false },
-      { id: 'p05', name: '麻辣拌',          price: 10, cat: 'staple', boxes: 1, freeBox: true }
+      { id: 'p05', name: '麻辣拌',          price: 10, cat: 'staple', boxes: 1, freeBox: true },
+      { id: 'p06', name: '焖面',            price: 7,  cat: 'staple', boxes: 1, freeBox: false },
+      { id: 'p07', name: '拔烂子',          price: 7,  cat: 'staple', boxes: 1, freeBox: false }
     ];
 
     const DEFAULT_PKG = {
@@ -2151,7 +2176,7 @@
     let fBoxes = 1;
     let fFreeBox = false;
 
-    /* ================= 4. 整数“分”精准计算（防浮点误差） ================= */
+    /* ================= 4. 整数“分”精准计算（含每 8 盒递增大袋逻辑） ================= */
     const toCents = y => Math.round((Number(y) || 0) * 100);
     const centsToYuan = c => Math.round(c) / 100;
     const fmtCents = c => '¥' + Number((Math.round(c) / 100).toFixed(2));
@@ -2175,14 +2200,22 @@
 
       let boxFeeCents = 0;
       let bagFeeCents = 0;
+      let bagCount = 0;
       let bagLabel = '';
       let packCents = 0;
 
       if (packOn && totalBoxes > 0) {
         boxFeeCents = billableBoxes * pkg.boxPriceCents;
-        const isLarge = totalBoxes >= pkg.largeBagThreshold;
-        bagLabel = isLarge ? '大袋' : '小袋';
-        bagFeeCents = isLarge ? pkg.largeBagCents : pkg.smallBagCents;
+        if (totalBoxes < pkg.largeBagThreshold) {
+          bagCount = 1;
+          bagLabel = '小袋';
+          bagFeeCents = pkg.smallBagCents;
+        } else {
+          // 最多每 8 盒装 1 个大袋：4~8盒=1个，9~16盒=2个，17~24盒=3个
+          bagCount = Math.ceil(totalBoxes / 8);
+          bagFeeCents = pkg.largeBagCents * bagCount;
+          bagLabel = bagCount > 1 ? `大袋×${bagCount}` : '大袋';
+        }
         packCents = boxFeeCents + bagFeeCents;
       }
 
@@ -2192,6 +2225,7 @@
         billableBoxes,
         dishCents,
         boxFeeCents,
+        bagCount,
         bagFeeCents,
         bagLabel,
         packCents,
@@ -2213,7 +2247,40 @@
       return `${fmtPackShort(sum)} · ${fmtCents(sum.packCents)}`;
     }
 
-    /* ================= 5. 通用工具 ================= */
+    /* ================= 5. 每日递增编号与通用工具 ================= */
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadSeqState() {
+      const today = getTodayStr();
+      try {
+        const s = JSON.parse(localStorage.getItem(K_SEQ) || 'null');
+        if (s && s.date === today && Number.isInteger(s.last) && s.last >= 0) {
+          return s;
+        }
+      } catch {}
+      return { date: today, last: 0 };
+    }
+
+    function saveSeqState(state) {
+      try {
+        localStorage.setItem(K_SEQ, JSON.stringify(state));
+      } catch {}
+    }
+
+    function nextOrderSeq() {
+      const state = loadSeqState();
+      state.last += 1;
+      saveSeqState(state);
+      return state.last;
+    }
+
+    function resetTodaySeq() {
+      saveSeqState({ date: getTodayStr(), last: 0 });
+    }
+
     function uid(p) {
       return p + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
     }
@@ -2236,7 +2303,7 @@
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
-    function showToast(msg, type = '', duration = 2000) {
+    function showToast(msg, type = '', duration = 1600) {
       const el = document.getElementById('toast');
       if (!el) return;
       el.textContent = msg;
@@ -2314,7 +2381,7 @@
       if (cs && si) cs.classList.toggle('show', si.value.length > 0);
     }
 
-    /* ================= 7. 本地持久化 ================= */
+    /* ================= 7. 本地持久化与无损自动迁移 ================= */
     function normMenu(d, i) {
       const valid = ['meat', 'veg', 'soup', 'staple'];
       return {
@@ -2328,6 +2395,46 @@
       };
     }
 
+    function migrateMenuIfNeeded() {
+      try {
+        if (localStorage.getItem('pos_menu_migrated_v9_2') === '1') return;
+
+        // 1. 删除豆角小炒肉(22)，修正豆角小炒肉(26)与西红柿切丝名称
+        menu = menu.filter(d => d.id !== 'm03' && d.name !== '豆角小炒肉(22)');
+        menu.forEach(d => {
+          if (d.id === 'm02' || d.name === '豆角小炒肉(26)') d.name = '豆角小炒肉';
+          if (d.id === 'v01' || d.name === '西红柿切丝') d.name = '西红柿茄丝';
+        });
+
+        // 2. 按分类补齐新增菜品
+        const insertByCat = (dish, afterName) => {
+          if (menu.some(d => d.name === dish.name)) return;
+          if (afterName) {
+            const idx = menu.findIndex(d => d.name === afterName);
+            if (idx !== -1) {
+              menu.splice(idx + 1, 0, dish);
+              return;
+            }
+          }
+          let lastIdx = -1;
+          for (let i = 0; i < menu.length; i++) {
+            if (menu[i].cat === dish.cat && !menu[i].pinned) lastIdx = i;
+          }
+          if (lastIdx !== -1) menu.splice(lastIdx + 1, 0, dish);
+          else menu.push(dish);
+        };
+
+        insertByCat({ id: 'm14', name: '水煮肉片', price: 28, cat: 'meat', boxes: 2, freeBox: false, pinned: false });
+        insertByCat({ id: 'm15', name: '糖醋里脊', price: 28, cat: 'meat', boxes: 1, freeBox: false, pinned: false }, '水煮肉片');
+        insertByCat({ id: 'v14', name: '麻辣豆腐', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false }, '麻婆豆腐');
+        insertByCat({ id: 'p06', name: '焖面', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false });
+        insertByCat({ id: 'p07', name: '拔烂子', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false }, '焖面');
+
+        persistMenu();
+        localStorage.setItem('pos_menu_migrated_v9_2', '1');
+      } catch {}
+    }
+
     function loadAll() {
       try {
         const m = JSON.parse(localStorage.getItem(K_MENU) || 'null');
@@ -2335,6 +2442,9 @@
       } catch {
         menu = JSON.parse(JSON.stringify(DEFAULT_MENU));
       }
+
+      migrateMenuIfNeeded();
+
       try {
         const o = JSON.parse(localStorage.getItem(K_ORDERS) || '[]');
         orders = Array.isArray(o) ? o : [];
@@ -2346,6 +2456,25 @@
         pkg = s ? { ...DEFAULT_PKG, ...s } : { ...DEFAULT_PKG };
       } catch {
         pkg = { ...DEFAULT_PKG };
+      }
+
+      // 为没有 seq 的历史旧订单按 createdAt 升序自动补齐编号并持久化
+      const missingSeq = orders.filter(o => !(Number.isInteger(o.seq) && o.seq > 0));
+      if (missingSeq.length > 0) {
+        let maxSeq = orders.reduce((acc, o) => (Number.isInteger(o.seq) && o.seq > acc ? o.seq : acc), 0);
+        missingSeq
+          .sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0))
+          .forEach(o => {
+            maxSeq += 1;
+            o.seq = maxSeq;
+          });
+        persistOrders();
+
+        const seqState = loadSeqState();
+        if (maxSeq > seqState.last) {
+          seqState.last = maxSeq;
+          saveSeqState(seqState);
+        }
       }
     }
 
@@ -2524,7 +2653,7 @@
         if (sum.totalQty === 0) {
           barSub.textContent = cartPackOn ? '共0盒 · 含包装¥0' : '共0盒 · 免包装';
         } else if (cartPackOn) {
-          barSub.textContent = `共${sum.totalBoxes}盒 · 含包装${fmtCents(sum.packCents)}`;
+          barSub.textContent = `${sum.totalBoxes}盒(${sum.bagLabel}) · 包装${fmtCents(sum.packCents)}`;
         } else {
           barSub.textContent = `共${sum.totalBoxes}盒 · 免包装`;
         }
@@ -2738,7 +2867,7 @@
         openModal(
           `尾号 ${suffix} 已有未结账订单`,
           `<p style="margin:0;font-size:14px;line-height:1.55;color:var(--text-sec);">
-            尾号 <strong style="color:var(--text);">${esc(suffix)}</strong> 在 ${fmtTime(existing.createdAt)} 已有未结订单（当前 ${fmtCents(s.grandCents)}）。<br><br>
+            #${existing.seq || ''} 尾号 <strong style="color:var(--text);">${esc(suffix)}</strong> 在 ${fmtTime(existing.createdAt)} 已有未结订单（当前 ${fmtCents(s.grandCents)}）。<br><br>
             推荐合并加菜，系统会自动按最新总盒数重算盒费与大小袋。
           </p>`,
           `
@@ -2753,8 +2882,10 @@
 
     function commitNewOrder(suffix, note) {
       closeModal();
+      const seq = nextOrderSeq();
       const ord = {
         id: uid('ord'),
+        seq,
         suffix,
         note,
         items: JSON.parse(JSON.stringify(cart)),
@@ -2766,7 +2897,7 @@
       persistOrders();
       resetOrderForm();
       updateBadge();
-      showToast(`已保存 尾号${suffix}`, 'ok', 1600);
+      showToast(`已保存 #${seq} 尾号${suffix}`, 'ok', 1600);
     }
 
     function commitMergeOrder(orderId, newNote) {
@@ -2782,7 +2913,7 @@
       persistOrders();
       resetOrderForm();
       updateBadge();
-      showToast(`已合并 尾号${o.suffix}`, 'ok', 1600);
+      showToast(`已合并 #${o.seq || ''} 尾号${o.suffix}`, 'ok', 1600);
     }
 
     function resetOrderForm() {
@@ -2854,6 +2985,7 @@
         const packOn = o.packOn !== false;
         const sum = calcSummary(o.items, packOn);
         const oid = escJs(o.id);
+        const seqNum = o.seq || 1;
 
         const itemRows = (o.items || []).map(it => {
           const isFree = Boolean(it.freeBox || it.boxFree);
@@ -2890,6 +3022,7 @@
           <div class="order-card ${o.paid ? 'paid' : ''}">
             <div class="oc-head">
               <div class="oc-left">
+                <span class="seq-badge tabular">#${seqNum}</span>
                 <span class="tail-badge tabular">尾号 ${esc(o.suffix)}</span>
                 <span class="status-pill">${o.paid ? '已结' : '未结'}</span>
                 <span class="oc-time tabular">${fmtTime(o.createdAt)}</span>
@@ -2932,7 +3065,7 @@
       persistOrders();
       updateBadge();
       renderCheckout();
-      showToast(o.paid ? `尾号 ${o.suffix} 已结账` : `尾号 ${o.suffix} 已撤销结账`, o.paid ? 'ok' : '');
+      showToast(o.paid ? `#${o.seq || ''} 尾号 ${o.suffix} 已结账` : `#${o.seq || ''} 尾号 ${o.suffix} 已撤销结账`, o.paid ? 'ok' : '');
     }
 
     function openEditOrderModal(orderId) {
@@ -2980,7 +3113,7 @@
       }).join('');
 
       openModal(
-        `尾号 ${o.suffix} 改单/加菜（${fmtCents(sum.grandCents)}）`,
+        `#${o.seq || ''} 尾号 ${o.suffix} 改单/加菜（${fmtCents(sum.grandCents)}）`,
         `${rows || '<div class="empty-tip" style="padding:8px;">暂无菜品</div>'}${packBox}
          <div style="font-size:12.5px;font-weight:700;color:var(--text-sec);margin-bottom:6px;">点一下补加菜品：</div>
          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">${quickAdd}</div>`,
@@ -3040,7 +3173,7 @@
       const oid = escJs(id);
       openModal(
         '删除订单',
-        `<p style="margin:0;font-size:14px;color:var(--text-sec);">确定删除尾号 <strong style="color:var(--text);">${esc(o.suffix)}</strong> 的订单吗？删除后无法恢复。</p>`,
+        `<p style="margin:0;font-size:14px;color:var(--text-sec);">确定删除 #${o.seq || ''} 尾号 <strong style="color:var(--text);">${esc(o.suffix)}</strong> 的订单吗？删除后无法恢复。</p>`,
         `
           <button class="m-btn sec" onclick="closeModal()">取消</button>
           <button class="m-btn danger" onclick="deleteOrder('${oid}')">确认删除</button>
@@ -3061,11 +3194,11 @@
       if (!orders.length) return showToast('今日暂无订单', 'err');
       let pCents = 0, uCents = 0;
       const lines = [`【电话订餐汇总 ${new Date().toLocaleDateString('zh-CN')}】`];
-      orders.forEach((o, i) => {
+      orders.forEach(o => {
         const s = calcSummary(o.items, o.packOn !== false);
         if (o.paid) pCents += s.grandCents; else uCents += s.grandCents;
         const dTxt = (o.items || []).map(it => `${it.name}×${it.qty}`).join('、');
-        lines.push(`${i + 1}. 尾号${o.suffix}[${o.paid ? '已结' : '未结'}] 实收${fmtCents(s.grandCents)}：${dTxt} | ${fmtPackLine(s)}${o.note ? ` [备注:${o.note}]` : ''}`);
+        lines.push(`#${o.seq || 1} 尾号${o.suffix}[${o.paid ? '已结' : '未结'}] 实收${fmtCents(s.grandCents)}：${dTxt} | ${fmtPackLine(s)}${o.note ? ` [备注:${o.note}]` : ''}`);
       });
       lines.push(`合计：${orders.length}单，总额 ${fmtCents(pCents + uCents)}（已收 ${fmtCents(pCents)} / 待收 ${fmtCents(uCents)}）`);
       const txt = lines.join('\n');
@@ -3077,7 +3210,7 @@
       if (!orders.length) return showToast('今日暂无订单');
       openModal(
         '清空今日订单',
-        `<p style="margin:0;font-size:14px;color:var(--text-sec);">确定清空全部 <strong>${orders.length}</strong> 笔今日订单吗？固定菜谱和包装费规则会保留。</p>`,
+        `<p style="margin:0;font-size:14px;color:var(--text-sec);">确定清空全部 <strong>${orders.length}</strong> 笔今日订单并将当日订单编号归零吗？固定菜谱和包装费规则会保留。</p>`,
         `
           <button class="m-btn sec" onclick="closeModal()">取消</button>
           <button class="m-btn danger" onclick="clearTodayOrders()">确认清空</button>
@@ -3088,13 +3221,25 @@
     function clearTodayOrders() {
       orders = [];
       persistOrders();
+      resetTodaySeq();
       closeModal();
       updateBadge();
       renderCheckout();
-      showToast('已清空今日订单', 'ok');
+      showToast('已清空今日订单并重置编号', 'ok');
     }
 
-    /* ================= 12. 极简高对比 2x Canvas 厨房做菜单出图 ================= */
+    /* ================= 12. 极简高对比 2x Canvas 厨房做菜单出图（带编号徽章） ================= */
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
     function exportKitchenTicket(orderId) {
       const o = orders.find(x => x.id === orderId);
       if (!o) return showToast('订单不存在', 'err');
@@ -3113,11 +3258,12 @@
         return showToast('本单仅含主食，无需厨房做菜');
       }
 
+      const seqNum = o.seq || 1;
       const kitchenTotalQty = kitchenItems.reduce((acc, it) => acc + (Number(it.qty) || 0), 0);
       const dpr = 2;
       const W = 380;
       const pad = 20;
-      const headerH = 54;
+      const headerH = 56;
       const remarkH = o.note ? 50 : 0;
       const rowH = 52;
       const listH = kitchenItems.length * rowH + 16;
@@ -3134,15 +3280,31 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
 
-      // 1. 紧凑单行顶栏（左侧大号加粗尾号 + 右侧极小淡灰时间）
+      // 1. 紧凑单行顶栏（左：橙底白字圆角徽章 #1 + 大号纯黑尾号；右：极小淡灰时间）
       ctx.fillStyle = '#F8FAFC';
       ctx.fillRect(0, 0, W, headerH);
 
+      const seqText = `#${seqNum}`;
+      ctx.font = '900 19px -apple-system, "PingFang SC", sans-serif';
+      const seqTextW = ctx.measureText(seqText).width;
+      const badgeW = Math.max(40, seqTextW + 16);
+      const badgeH = 30;
+      const badgeX = pad;
+      const badgeY = (headerH - badgeH) / 2;
+
+      drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 8);
+      ctx.fillStyle = '#FF5A1F';
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.fillText(seqText, badgeX + badgeW / 2, headerH / 2 + 0.5);
+
       ctx.fillStyle = '#0F172A';
       ctx.font = '900 22px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
-      ctx.fillText(`尾号 ${o.suffix}`, pad, headerH / 2 + 1);
+      ctx.fillText(`尾号 ${o.suffix}`, badgeX + badgeW + 10, headerH / 2 + 1);
 
       ctx.fillStyle = '#94A3B8';
       ctx.font = '600 12px -apple-system, sans-serif';
@@ -3211,11 +3373,11 @@
 
       // 存入全局变量，杜绝超长 base64 拼入 onclick
       currentTicketDataUrl = canvas.toDataURL('image/png');
-      currentTicketFileName = `厨房单_尾号${o.suffix}.png`;
-      currentTicketSuffix = String(o.suffix || '');
+      currentTicketFileName = `厨房单_${seqNum}号_尾号${o.suffix}.png`;
+      currentTicketSuffix = `${seqNum}号-尾号${o.suffix || ''}`;
 
       openModal(
-        `厨房做菜单（尾号 ${o.suffix}）`,
+        `厨房做菜单（#${seqNum} 尾号 ${o.suffix}）`,
         `
           <img class="ticket-img" src="${currentTicketDataUrl}" alt="${esc(currentTicketFileName)}">
           <div class="ticket-tip">长按上方图片即可直接保存或转发微信厨房群</div>
@@ -3245,7 +3407,7 @@
         const blob = await res.blob();
         const file = new File([blob], currentTicketFileName || '厨房单.png', { type: 'image/png' });
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `厨房单-尾号${currentTicketSuffix}` });
+          await navigator.share({ files: [file], title: `厨房单-${currentTicketSuffix}` });
           return;
         }
         showToast('请长按上方图片保存或点下载', 'err');
@@ -3339,8 +3501,8 @@
 
     function confirmResetMenu() {
       openModal(
-        '恢复默认35道菜',
-        `<p style="margin:0;font-size:14px;color:var(--text-sec);">确定恢复为内置的 35 道默认菜单（米饭置顶）吗？不会影响已有订单。</p>`,
+        '恢复默认38道菜',
+        `<p style="margin:0;font-size:14px;color:var(--text-sec);">确定恢复为内置的 38 道默认菜单（米饭置顶）吗？不会影响已有订单。</p>`,
         `
           <button class="m-btn sec" onclick="closeModal()">取消</button>
           <button class="m-btn danger" onclick="doResetMenu()">确认恢复</button>
@@ -3354,7 +3516,7 @@
       closeModal();
       renderDishGrid();
       renderMenuManage();
-      showToast('已恢复默认35道菜', 'ok');
+      showToast('已恢复默认38道菜', 'ok');
     }
 
     function renderMenuManage() {
