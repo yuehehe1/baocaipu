@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="订餐收银">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <meta name="apple-mobile-web-app-title" content="订餐收银" />
   <title>电话订餐收银与厨房出图系统</title>
   <style>
     :root {
-      --bg: #F3F4F6;
+      --bg: #f5f6f8;
       --card: #FFFFFF;
       --text: #0F172A;
       --text-sub: #64748B;
@@ -26,7 +27,6 @@
       --red: #EF4444;
       --red-soft: #FEF2F2;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -42,15 +42,15 @@
       font-family: inherit;
     }
 
+    /* ================= 自然文档流根骨架（对齐记账本，杜绝切后台下沉） ================= */
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      overscroll-behavior: none;
+      min-height: 100%;
+      background-color: #f5f6f8 !important;
+      overflow-x: clip;
       -webkit-text-size-adjust: 100%;
-      background: #F3F4F6;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -71,30 +71,26 @@
       flex-shrink: 0;
     }
 
-    /* 主容器：锁定 fixed 全屏，不使用 env(safe-area-inset-top) */
     #app {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      background: #F3F4F6;
-      padding-bottom: var(--safe-bottom);
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      background-color: #f5f6f8;
     }
 
-    /* ================= 顶部导航 ================= */
+    /* ================= 顶部吸顶主导航 ================= */
     .top-header {
-      background: var(--card);
-      padding-top: 8px;
-      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
-      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
       z-index: 20;
-      flex-shrink: 0;
+      background: #f5f6f8;
+      padding-top: 8px;
+      border-bottom: 1px solid var(--border);
     }
 
     .nav-bar-wrap {
@@ -106,7 +102,7 @@
 
     .seg-control {
       display: flex;
-      background: #E9EEF5;
+      background: #E5E9F0;
       border-radius: 14px;
       padding: 4px;
       height: 44px;
@@ -172,7 +168,7 @@
     .input-box {
       display: flex;
       align-items: center;
-      background: #F1F5F9;
+      background: #FFFFFF;
       border: 1px solid #E2E8F0;
       border-radius: 11px;
       padding: 0 10px;
@@ -233,12 +229,10 @@
       min-width: 0;
     }
 
-    /* ================= 页面容器 ================= */
+    /* ================= 页面容器（自然流） ================= */
     .page {
       display: none;
       flex: 1;
-      min-height: 0;
-      overflow: hidden;
       flex-direction: column;
     }
 
@@ -250,8 +244,7 @@
     .order-layout {
       display: flex;
       flex: 1;
-      min-height: 0;
-      overflow: hidden;
+      align-items: flex-start;
     }
 
     .order-left {
@@ -259,8 +252,6 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      min-height: 0;
-      overflow: hidden;
     }
 
     .cat-bar-wrap {
@@ -269,7 +260,6 @@
       background: var(--card);
       padding: 8px 12px 10px;
       border-bottom: 1px solid var(--border-light);
-      flex-shrink: 0;
       gap: 8px;
     }
 
@@ -357,14 +347,9 @@
       transform: scale(0.96);
     }
 
-    /* 菜谱滚动区 */
+    /* 菜谱自然滚动区 */
     .dish-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      padding: 8px 10px 20px;
+      padding: 8px 10px 24px;
     }
 
     .dish-grid {
@@ -461,18 +446,20 @@
       box-shadow: 0 2px 5px rgba(255, 90, 31, 0.32);
     }
 
-    /* 窄屏底部结算栏 */
+    /* 窄屏吸底结算栏 */
     .narrow-bottom-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       background: var(--card);
       border-top: 1px solid var(--border);
-      padding: 10px 14px 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
       box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
-      flex-shrink: 0;
-      z-index: 15;
+      margin-top: auto;
     }
 
     .btn-cart-detail {
@@ -526,15 +513,20 @@
       transform: scale(0.98);
     }
 
-    /* 宽屏右侧订单面板 */
+    /* 宽屏右侧吸顶订单面板 */
     .order-right {
       display: none;
       width: 340px;
       flex-shrink: 0;
       background: var(--card);
       border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 0 16px;
       flex-direction: column;
-      min-height: 0;
+      position: sticky;
+      top: 64px;
+      align-self: start;
+      max-height: calc(100vh - 76px);
     }
 
     .panel-head {
@@ -570,24 +562,30 @@
       gap: 8px;
     }
 
+    .wide-inputs .input-box {
+      background: #F1F5F9;
+    }
+
+    .wide-inputs .input-box:focus-within {
+      background: #FFFFFF;
+    }
+
     .cart-list {
       flex: 1;
-      min-height: 0;
+      min-height: 120px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
       padding: 6px 14px;
     }
 
     .cart-empty {
-      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
       text-align: center;
-      padding: 28px 16px;
+      padding: 36px 16px;
       font-size: 14px;
       line-height: 1.6;
     }
@@ -658,6 +656,7 @@
       padding: 10px 14px 12px;
       border-top: 1px solid var(--border);
       background: #FAFCFF;
+      border-radius: 0 0 0 16px;
       flex-shrink: 0;
     }
 
@@ -756,7 +755,6 @@
       background: var(--card);
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
     }
 
     .orders-top-inner {
@@ -819,6 +817,10 @@
       gap: 8px;
     }
 
+    .filter-box .input-box {
+      background: #F1F5F9;
+    }
+
     .filter-tabs {
       display: flex;
       gap: 6px;
@@ -840,12 +842,7 @@
     }
 
     .orders-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      padding: 12px 14px 20px;
+      padding: 12px 14px 28px;
     }
 
     .orders-grid {
@@ -1068,12 +1065,7 @@
 
     /* ================= 菜单管理页 ================= */
     .menu-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      padding: 14px 14px 28px;
+      padding: 14px 14px 36px;
     }
 
     .menu-container {
@@ -1270,7 +1262,6 @@
       padding: 14px 16px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
       flex: 1;
       min-height: 0;
     }
@@ -1278,7 +1269,7 @@
     .modal-foot {
       display: flex;
       gap: 10px;
-      padding: 12px 16px calc(var(--safe-bottom) + 12px);
+      padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px);
       border-top: 1px solid var(--border-light);
       flex-shrink: 0;
       background: var(--card);
@@ -1333,7 +1324,6 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      overscroll-behavior: contain;
     }
 
     .modal-mask.edit-mode .modal-body {
@@ -1343,7 +1333,6 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
       padding: 12px 14px;
       gap: 10px;
     }
@@ -1512,7 +1501,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--safe-bottom) + 74px);
+      bottom: calc(env(safe-area-inset-bottom) + 74px);
       transform: translateX(-50%) translateY(12px);
       background: rgba(15, 23, 42, 0.9);
       color: #FFFFFF;
@@ -1606,7 +1595,6 @@
         min-height: 0;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
       }
 
       .edit-pkg-wide {
@@ -1632,7 +1620,6 @@
         min-height: 0;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -1644,7 +1631,7 @@
 </head>
 <body>
   <div id="app">
-    <!-- 顶部导航 -->
+    <!-- 顶部吸顶导航 -->
     <header class="top-header">
       <div class="nav-bar-wrap">
         <div class="seg-control">
@@ -1672,7 +1659,7 @@
     <!-- 页面1：点单 -->
     <section id="page-order" class="page active">
       <div class="order-layout">
-        <!-- 左侧菜品区 -->
+        <!-- 左侧菜品区（随页面自然滚动） -->
         <div class="order-left">
           <div class="cat-bar-wrap">
             <div class="cat-scroll-outer">
@@ -1685,7 +1672,7 @@
           </div>
         </div>
 
-        <!-- 宽屏右侧订单面板 -->
+        <!-- 宽屏右侧吸顶订单面板 -->
         <aside class="order-right">
           <div class="panel-head">
             <div class="panel-title-row">
@@ -1722,7 +1709,7 @@
         </aside>
       </div>
 
-      <!-- 窄屏底部结算栏 -->
+      <!-- 窄屏吸底结算栏 -->
       <div class="narrow-bottom-bar">
         <button id="narrowDetailBtn" class="btn-cart-detail" onclick="openCartDrawer()">明细(0)</button>
         <div class="bottom-price-info">
@@ -1880,42 +1867,42 @@
       { id: 'm04', name: '糖醋丸子', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       { id: 'm05', name: '过油肉', price: 20, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       { id: 'm06', name: '葱爆五花肉', price: 42, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm07', name: '鱼香肉丝', price: 20, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm07', name: '鱼香肉丝', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       { id: 'm08', name: '土豆片小炒肉', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       { id: 'm09', name: '香辣肉丝', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       { id: 'm10', name: '红烧排骨', price: 46, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm11', name: '小炒肉烩豆腐', price: 26, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm11', name: '小炒肉烩豆腐', price: 24, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       { id: 'm12', name: '水煮肉片', price: 36, cat: 'meat', boxes: 2, freeBox: false, pinned: false },
       { id: 'm13', name: '糖醋里脊', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       { id: 'm14', name: '蒜苔木耳炒肉丝', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm15', name: '回锅肉', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm16', name: '宫保鸡丁', price: 26, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm17', name: '京酱肉丝', price: 28, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm18', name: '农家小炒肉', price: 26, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm19', name: '青椒炒肉', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm20', name: '木须肉', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm21', name: '红烧肉', price: 42, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm22', name: '梅菜扣肉', price: 42, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm23', name: '辣子鸡', price: 38, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm24', name: '孜然肉片', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm15', name: '京酱肉丝', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm16', name: '回锅肉', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm17', name: '宫保鸡丁', price: 26, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm18', name: '辣子鸡丁', price: 28, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm19', name: '红烧肉', price: 42, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm20', name: '梅菜扣肉', price: 42, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm21', name: '小炒黄牛肉', price: 46, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm22', name: '农家小炒肉', price: 28, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm23', name: '木须肉', price: 24, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
+      { id: 'm24', name: '青椒炒肉', price: 24, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
       /* 素菜 (13) */
       { id: 'v01', name: '麻辣豆腐', price: 14, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       { id: 'v02', name: '家常豆腐', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       { id: 'v03', name: '红烧茄子', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       { id: 'v04', name: '清炒豆腐', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       { id: 'v05', name: '酸辣土豆丝', price: 14, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v06', name: '地三鲜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v07', name: '番茄炒蛋', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v08', name: '干煸豆角', price: 20, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v09', name: '手撕包菜', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v10', name: '醋溜白菜', price: 14, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v11', name: '蒜蓉油麦菜', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v12', name: '清炒西兰花', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v06', name: '手撕包菜', price: 14, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v07', name: '蒜蓉油麦菜', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v08', name: '清炒西兰花', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v09', name: '地三鲜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v10', name: '干煸豆角', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v11', name: '醋溜白菜', price: 14, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v12', name: '西红柿炒鸡蛋', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       { id: 'v13', name: '虎皮青椒', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       /* 汤类 (3) */
-      { id: 's01', name: '西红柿鸡蛋汤', price: 12, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
-      { id: 's02', name: '紫菜蛋花汤', price: 10, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
-      { id: 's03', name: '酸辣汤', price: 14, cat: 'soup', boxes: 1, freeBox: false, pinned: false }
+      { id: 's01', name: '西红柿鸡蛋汤', price: 14, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
+      { id: 's02', name: '紫菜蛋花汤', price: 12, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
+      { id: 's03', name: '酸辣汤', price: 16, cat: 'soup', boxes: 1, freeBox: false, pinned: false }
     ];
 
     var CAT_MAP = {
@@ -2002,23 +1989,6 @@
       try { ok = document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
       return ok;
-    }
-
-    /* ================= 切后台轻归零（不写死 #app 高度） ================= */
-    function snapViewport() {
-      var ae = document.activeElement;
-      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
-
-    function scheduleSnapViewport() {
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-      setTimeout(snapViewport, 100);
-      setTimeout(snapViewport, 300);
     }
 
     function blurActive() {
@@ -2218,7 +2188,6 @@
       } else if (tab === 'menu') {
         renderMenuManage();
       }
-      snapViewport();
     }
 
     function updateBadge() {
@@ -2549,7 +2518,6 @@
       syncDraftInput('note', '');
       updateBadge();
       renderOrderView();
-      snapViewport();
       showToast('已保存 #' + order.seq + ' 订单');
     }
 
@@ -3389,56 +3357,23 @@
       document.getElementById('modalBody').innerHTML = bodyHtml;
       document.getElementById('modalFoot').innerHTML = footHtml || '';
       mask.classList.add('open');
-      snapViewport();
     }
 
     function closeModal() {
       blurActive();
       var mask = document.getElementById('modalMask');
       mask.classList.remove('open', 'drawer', 'edit-mode');
-      snapViewport();
     }
 
     function onModalMaskClick(e) {
       if (e.target === document.getElementById('modalMask')) closeModal();
     }
 
-    /* ================= 初始化与事件监听 ================= */
+    /* ================= 纯净初始化（零视口干预） ================= */
     function initApp() {
       loadAll();
       updateBadge();
       renderOrderView();
-
-      document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) scheduleSnapViewport();
-      });
-
-      window.addEventListener('pageshow', scheduleSnapViewport);
-      window.addEventListener('focus', scheduleSnapViewport);
-      window.addEventListener('orientationchange', scheduleSnapViewport);
-
-      document.addEventListener('focusout', function () {
-        setTimeout(snapViewport, 100);
-        setTimeout(snapViewport, 300);
-      });
-
-      window.addEventListener('scroll', function () {
-        if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
-      }, { passive: true });
-
-      var modalMaskEl = document.getElementById('modalMask');
-      if (modalMaskEl) {
-        modalMaskEl.addEventListener('touchmove', function (e) {
-          if (e.target === modalMaskEl) {
-            e.preventDefault();
-            return;
-          }
-          if (modalMaskEl.classList.contains('edit-mode')) {
-            var inScrollable = e.target.closest('.modal-body, .edit-items-list, .edit-dish-grid, .edit-cat-bar');
-            if (!inScrollable) e.preventDefault();
-          }
-        }, { passive: false });
-      }
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
