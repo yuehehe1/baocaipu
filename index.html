@@ -25,13 +25,7 @@
       --green-soft: #ECFDF5;
       --red: #EF4444;
       --red-soft: #FEF2F2;
-      --amber: #F59E0B;
-      --amber-soft: #FFFBEB;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -77,17 +71,18 @@
       flex-shrink: 0;
     }
 
-    /* 主容器：不使用 position: fixed，避免 iOS 折叠屏与视口冲突 */
+    /* 主容器：纯弹性布局，严禁使用 position: fixed */
     #app {
       display: flex;
       flex-direction: column;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: var(--bg);
     }
 
-    /* ================= 统一高质感顶部导航 ================= */
+    /* ================= 统一纯白高质感顶部导航 ================= */
     .top-header {
       background: var(--card);
       padding-top: calc(var(--safe-top) + 8px);
@@ -109,7 +104,7 @@
       background: #E9EEF5;
       border-radius: 14px;
       padding: 4px;
-      height: 46px;
+      height: 44px;
       gap: 4px;
     }
 
@@ -162,7 +157,7 @@
       display: none;
     }
 
-    /* 窄屏点单输入区（融合在顶栏内） */
+    /* 窄屏融合输入区 */
     .narrow-inputs {
       display: flex;
       gap: 8px;
@@ -263,7 +258,6 @@
       overflow: hidden;
     }
 
-    /* 分类栏：左侧横滑+渐隐遮罩，右侧固定+临时菜 */
     .cat-bar-wrap {
       display: flex;
       align-items: center;
@@ -288,7 +282,7 @@
       right: 0;
       bottom: 0;
       width: 24px;
-      background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,1));
+      background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
       pointer-events: none;
     }
 
@@ -525,10 +519,10 @@
       transform: scale(0.98);
     }
 
-    /* 宽屏右侧订单面板（默认隐藏，>=768px 显示） */
+    /* 宽屏右侧订单面板（默认隐藏，>=640px 显示） */
     .order-right {
       display: none;
-      width: 350px;
+      width: 340px;
       flex-shrink: 0;
       background: var(--card);
       border-left: 1px solid var(--border);
@@ -537,7 +531,7 @@
     }
 
     .panel-head {
-      padding: 14px 16px 12px;
+      padding: 12px 14px 10px;
       border-bottom: 1px solid var(--border-light);
       flex-shrink: 0;
     }
@@ -546,7 +540,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .panel-title {
@@ -573,7 +567,7 @@
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 8px 16px;
+      padding: 6px 14px;
     }
 
     .cart-empty {
@@ -584,7 +578,7 @@
       justify-content: center;
       color: var(--text-muted);
       text-align: center;
-      padding: 32px 16px;
+      padding: 28px 16px;
       font-size: 14px;
       line-height: 1.6;
     }
@@ -594,7 +588,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -608,7 +602,7 @@
     }
 
     .cart-item-name {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
     }
@@ -652,7 +646,7 @@
     }
 
     .panel-foot {
-      padding: 12px 16px calc(var(--safe-bottom) + 12px);
+      padding: 10px 14px calc(var(--safe-bottom) + 12px);
       border-top: 1px solid var(--border);
       background: #FAFCFF;
       flex-shrink: 0;
@@ -663,8 +657,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
     }
 
     .pkg-row {
@@ -706,7 +700,7 @@
     .pkg-desc {
       font-size: 12px;
       color: var(--text-sub);
-      margin-top: 6px;
+      margin-top: 5px;
       line-height: 1.4;
     }
 
@@ -840,7 +834,7 @@
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 12px 14px 20px;
+      padding: 12px 14px calc(var(--safe-bottom) + 20px);
     }
 
     .orders-grid {
@@ -975,33 +969,32 @@
       color: var(--text-sub);
     }
 
+    /* 极简低调备注栏 */
     .oc-note {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       gap: 8px;
       background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
       margin-bottom: 10px;
     }
 
     .oc-note-tag {
-      background: #E2E8F0;
-      color: #475569;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
+      background: transparent;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 0;
       flex-shrink: 0;
       line-height: 1.4;
-      margin-top: 1px;
     }
 
     .oc-note-text {
       font-size: 13px;
-      font-weight: 700;
-      color: #334155;
+      font-weight: 600;
+      color: #1E293B;
       line-height: 1.45;
       word-break: break-all;
     }
@@ -1053,36 +1046,6 @@
       font-weight: 700;
       background: #F1F5F9;
       color: #475569;
-    }
-
-    .orders-bottom-bar {
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px calc(var(--safe-bottom) + 10px);
-      flex-shrink: 0;
-    }
-
-    .orders-bottom-inner {
-      display: flex;
-      gap: 10px;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .btn-footer {
-      flex: 1;
-      height: 42px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      background: #F1F5F9;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-footer.danger {
-      color: var(--red);
-      background: #FFF;
     }
 
     .empty-state {
@@ -1224,7 +1187,7 @@
       margin-top: 10px;
     }
 
-    /* ================= 弹窗与抽屉 ================= */
+    /* ================= 通用弹窗与抽屉 ================= */
     .modal-mask {
       position: fixed;
       inset: 0;
@@ -1279,31 +1242,33 @@
     }
 
     .modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 16px;
+      width: 30px;
+      height: 30px;
+      border-radius: 15px;
       background: #F1F5F9;
       color: #475569;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 20px;
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .modal-body {
-      padding: 16px;
+      padding: 14px 16px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       flex: 1;
+      min-height: 0;
     }
 
     .modal-foot {
-      padding: 12px 16px calc(var(--safe-bottom) + 12px);
-      border-top: 1px solid var(--border-light);
       display: flex;
       gap: 10px;
+      padding: 12px 16px calc(var(--safe-bottom) + 12px);
+      border-top: 1px solid var(--border-light);
       flex-shrink: 0;
+      background: var(--card);
     }
 
     .m-btn {
@@ -1317,40 +1282,27 @@
       justify-content: center;
     }
 
-    .m-btn.primary { background: var(--primary); color: #FFF; }
-    .m-btn.sec { background: #F1F5F9; color: #334155; }
-    .m-btn.danger { background: var(--red); color: #FFF; }
-    .m-btn.blue { background: var(--blue); color: #FFF; }
-
-    .quick-qty-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
+    .m-btn.sec {
+      background: #F1F5F9;
+      color: #475569;
     }
 
-    .quick-qty-btn {
-      height: 48px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: #F8FAFC;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
+    .m-btn.primary {
+      background: var(--primary);
+      color: #FFFFFF;
     }
 
-    .quick-qty-btn.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
+    .m-btn.danger {
+      background: var(--red);
+      color: #FFFFFF;
     }
 
     .ticket-img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
       display: block;
+      width: 100%;
+      border-radius: 14px;
       border: 1px solid var(--border);
+      background: #EEF2F6;
     }
 
     .ticket-tip {
@@ -1360,15 +1312,70 @@
       margin-top: 10px;
     }
 
-    /* 改单/加菜弹窗内平铺菜谱网格 */
+    /* ================= 改单 / 加菜弹窗（防堆叠、不跳动） ================= */
+    .modal-mask.edit-mode .modal-card {
+      width: 94vw;
+      max-width: 94vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .modal-mask.edit-mode .modal-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+
+    .edit-col-left,
+    .edit-col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .edit-top-inputs {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .edit-sec-title {
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-sub);
-      margin: 4px 0 6px;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .edit-items-sec {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .edit-items-list {
+      padding: 0 8px;
+      background: #FAFCFF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+    }
+
+    .edit-menu-sec {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
     }
 
     .edit-cat-bar {
@@ -1376,8 +1383,8 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding-bottom: 6px;
-      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+      flex-shrink: 0;
     }
 
     .edit-cat-bar::-webkit-scrollbar {
@@ -1385,13 +1392,13 @@
     }
 
     .edit-cat-pill {
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 15px;
       background: #F1F5F9;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -1405,16 +1412,8 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      max-height: 210px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 2px 2px 4px;
-    }
-
-    @media (min-width: 520px) {
-      .edit-dish-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      align-content: start;
+      padding: 2px 2px 6px;
     }
 
     .edit-dish-btn {
@@ -1472,13 +1471,57 @@
       justify-content: center;
     }
 
+    .edit-pkg-wide {
+      display: none;
+      flex-shrink: 0;
+      margin-bottom: 0;
+    }
+
+    .modal-mask.edit-mode .modal-foot {
+      flex-direction: column;
+      gap: 10px;
+      background: #FFFFFF;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .edit-foot-pkg {
+      width: 100%;
+      margin-bottom: 0;
+    }
+
+    .edit-foot-btns {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    /* 轻提示 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--safe-bottom) + 74px);
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(15, 23, 42, 0.9);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ================= 宽屏适配（iPhone Duo 内屏 >= 768px） ================= */
-    @media (min-width: 768px) {
+    /* ================= 宽屏适配（折叠屏内屏 / 平板 >= 640px） ================= */
+    @media (min-width: 640px) {
       .narrow-inputs {
         display: none !important;
       }
@@ -1501,7 +1544,7 @@
       }
 
       .stat-cards {
-        width: 340px;
+        width: 320px;
         flex-shrink: 0;
       }
 
@@ -1517,12 +1560,78 @@
       .pkg-form-grid {
         grid-template-columns: repeat(4, 1fr);
       }
+
+      /* 宽屏改单/加菜弹窗：左右双栏独立滚动 */
+      .modal-mask.edit-mode .modal-card {
+        width: min(760px, 94vw);
+        max-width: min(760px, 94vw);
+        height: min(560px, 86vh);
+      }
+
+      .modal-mask.edit-mode .modal-body {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 14px;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        padding: 14px 16px;
+      }
+
+      .edit-col-left {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .edit-items-sec {
+        flex: 1;
+        min-height: 0;
+      }
+
+      .edit-items-list {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+      }
+
+      .edit-pkg-wide {
+        display: block;
+      }
+
+      .edit-col-right {
+        min-height: 0;
+        overflow: hidden;
+        border-left: 1px solid #F1F5F9;
+        padding-left: 14px;
+        gap: 6px;
+      }
+
+      .edit-menu-sec {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .edit-dish-grid {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .edit-foot-pkg {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
   <div id="app">
-    <!-- 统一高质感顶部导航 -->
+    <!-- 统一纯白高质感顶部导航 -->
     <header class="top-header">
       <div class="nav-bar-wrap">
         <div class="seg-control">
@@ -1648,13 +1757,6 @@
       <div class="orders-scroll">
         <div id="ordersGrid" class="orders-grid"></div>
       </div>
-
-      <div class="orders-bottom-bar">
-        <div class="orders-bottom-inner">
-          <button class="btn-footer" onclick="copyTodaySummary()">一键复制今日汇总</button>
-          <button class="btn-footer danger" onclick="confirmClearTodayOrders()">清空今日订单</button>
-        </div>
-      </div>
     </section>
 
     <!-- 页面3：菜单管理 -->
@@ -1710,6 +1812,16 @@
             </div>
             <div id="menuManageList" class="menu-manage-list"></div>
           </div>
+
+          <!-- 低调收纳的数据维护区 -->
+          <div style="text-align: center; padding: 8px 0 4px;">
+            <details style="display: inline-block; text-align: center;">
+              <summary style="font-size: 12px; color: var(--text-muted); cursor: pointer; list-style: none; padding: 6px 12px;">数据维护 ▾</summary>
+              <div style="margin-top: 8px;">
+                <button class="btn-sm danger" onclick="confirmClearTodayOrders()">清空今日订单</button>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -1731,12 +1843,12 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    /* ================= 存储键与默认数据 ================= */
-    var K_MENU = 'pos_menu_v9';
-    var K_ORDERS = 'pos_orders_v9';
-    var K_PKG = 'pos_pkg_v9';
-    var K_SEQ = 'pos_seq_v9';
-    var K_MIG = 'pos_menu_migrated_v9_4';
+    /* ================= 存储键与默认 41 道菜谱 ================= */
+    var K_MENU = 'pos_menu_v1';
+    var K_ORDERS = 'pos_orders_v1';
+    var K_PKG = 'pos_pkg_v1';
+    var K_SEQ = 'pos_seq_v1';
+    var K_MIG = 'pos_menu_migrated_v9_5';
 
     var DEFAULT_PKG = {
       boxPriceCents: 100,
@@ -1773,20 +1885,20 @@
       { id: 'v06', name: '豆角茄子', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       { id: 'v07', name: '辣子白', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
       { id: 'v08', name: '山药炒木耳', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v09', name: '清炒/蒜蓉西兰花', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v10', name: '素合菜', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v11', name: '酸辣藕丁', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v12', name: '清炒/蒜蓉菠菜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v13', name: '清炒/蒜蓉生菜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 's01', name: '小白菜豆腐汤', price: 18, cat: 'soup', boxes: 2, freeBox: false, pinned: false },
-      { id: 's02', name: '烂糊白菜汤', price: 18, cat: 'soup', boxes: 2, freeBox: false, pinned: false },
-      { id: 's03', name: '西红柿鸡蛋汤', price: 12, cat: 'soup', boxes: 2, freeBox: false, pinned: false },
-      { id: 'p02', name: '浇面', price: 6, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p03', name: '炒面', price: 12, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p04', name: '豆面', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p05', name: '麻辣拌', price: 10, cat: 'staple', boxes: 1, freeBox: true, pinned: false },
-      { id: 'p06', name: '焖面', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p07', name: '拔烂子', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false }
+      { id: 'v19', name: '手撕包菜', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v21', name: '醋溜白菜', price: 14, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v18', name: '地三鲜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v20', name: '干煸豆角', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v22', name: '蒜蓉生菜', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v23', name: '清炒西兰花', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 'v24', name: '葱花炒鸡蛋', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
+      { id: 's03', name: '西红柿鸡蛋汤', price: 12, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
+      { id: 's04', name: '紫菜蛋花汤', price: 10, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
+      { id: 's05', name: '酸辣汤', price: 14, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
+      { id: 's07', name: '菠菜鸡蛋汤', price: 12, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
+      { id: 's08', name: '疙瘩汤', price: 14, cat: 'soup', boxes: 1, freeBox: false, pinned: false },
+      { id: 'p02', name: '馒头', price: 2, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
+      { id: 'p03', name: '花卷', price: 2, cat: 'staple', boxes: 1, freeBox: false, pinned: false }
     ];
 
     var CAT_MAP = {
@@ -1802,11 +1914,11 @@
     var pkg = Object.assign({}, DEFAULT_PKG);
     var currentTab = 'order';
     var currentCat = 'all';
-    var cart = []; // { id, name, price, cat, boxes, freeBox, qty }
+    var cart = [];
     var draftPhone = '';
     var draftNote = '';
-    var draftPkgMode = 'box'; // 'box' | 'bag' | 'none'
-    var orderFilter = 'unpaid'; // 'unpaid' | 'paid' | 'all'
+    var draftPkgMode = 'box';
+    var orderFilter = 'unpaid';
     var orderSearch = '';
 
     var pendingQuickDish = null;
@@ -1875,7 +1987,7 @@
     }
 
     /* ================= 防下沉与视口回正 ================= */
-    function snapViewport() {
+    function snapViewport(forceReflow) {
       var ae = document.activeElement;
       if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
       window.scrollTo(0, 0);
@@ -1883,15 +1995,27 @@
       document.body.scrollTop = 0;
       var appEl = document.getElementById('app');
       if (appEl) {
-        var rect = appEl.getBoundingClientRect();
-        if (Math.abs(rect.top) > 0.5 || (window.visualViewport && window.visualViewport.offsetTop !== 0)) {
-          appEl.style.height = window.innerHeight + 'px';
+        var targetH = (window.visualViewport ? window.visualViewport.height : window.innerHeight) + 'px';
+        appEl.style.height = targetH;
+        if (forceReflow) {
+          appEl.style.transform = 'translate3d(0, 0, 0)';
+          void appEl.offsetHeight;
           requestAnimationFrame(function () {
             window.scrollTo(0, 0);
-            appEl.style.height = '100%';
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+            appEl.style.transform = '';
+            appEl.style.height = (window.visualViewport ? window.visualViewport.height : window.innerHeight) + 'px';
           });
         }
       }
+    }
+
+    function scheduleViewportSnap() {
+      snapViewport(true);
+      setTimeout(function () { snapViewport(true); }, 60);
+      setTimeout(function () { snapViewport(true); }, 200);
+      setTimeout(function () { snapViewport(true); }, 360);
     }
 
     function blurActive() {
@@ -1922,7 +2046,7 @@
       var today = getTodayStr();
       var rec = { date: today, seq: 0 };
       try {
-        var raw = safeGet(K_SEQ);
+        var raw = safeGet(K_SEQ) || safeGet('pos_seq_v9');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && parsed.date === today) rec.seq = Number(parsed.seq) || 0;
@@ -1945,10 +2069,16 @@
         { id: 'v17', name: '清炒豆腐', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false }
       ];
       var changed = false;
+      var insertIdx = menu.findIndex(function (m) { return m.id === 'v14' || m.name === '麻辣豆腐'; });
       toAdd.forEach(function (d) {
         var exists = menu.some(function (m) { return m.id === d.id || m.name === d.name; });
         if (!exists) {
-          menu.push(d);
+          if (insertIdx !== -1) {
+            insertIdx += 1;
+            menu.splice(insertIdx, 0, d);
+          } else {
+            menu.push(d);
+          }
           changed = true;
         }
       });
@@ -1959,7 +2089,7 @@
     function loadAll() {
       var loaded = null;
       try {
-        var rawM = safeGet(K_MENU);
+        var rawM = safeGet(K_MENU) || safeGet('pos_menu_v9');
         if (rawM) {
           var parsed = JSON.parse(rawM);
           if (Array.isArray(parsed)) {
@@ -1974,11 +2104,12 @@
         persistMenu();
       } else {
         menu = loaded;
+        if (!safeGet(K_MENU)) persistMenu();
       }
       migrateMenuIfNeeded();
 
       try {
-        var rawP = safeGet(K_PKG);
+        var rawP = safeGet(K_PKG) || safeGet('pos_pkg_v9');
         if (rawP) {
           var pp = JSON.parse(rawP);
           if (pp && typeof pp === 'object') pkg = Object.assign({}, DEFAULT_PKG, pp);
@@ -1988,7 +2119,7 @@
       }
 
       try {
-        var rawO = safeGet(K_ORDERS);
+        var rawO = safeGet(K_ORDERS) || safeGet('pos_orders_v9');
         if (rawO) {
           var po = JSON.parse(rawO);
           if (Array.isArray(po)) orders = po;
@@ -2007,7 +2138,7 @@
           orders[i].pkgMode = orders[i].freePkg ? 'none' : 'box';
         }
       }
-      if (seqChanged) persistOrders();
+      if (seqChanged || (!safeGet(K_ORDERS) && orders.length > 0)) persistOrders();
     }
 
     /* ================= 包装费计算（3 态：box | bag | none） ================= */
@@ -2037,7 +2168,6 @@
         pkgCents = totalQty * pkg.smallBagCents;
         pkgText = '全袋打包 · ' + totalQty + '小袋';
       } else {
-        // 默认 box 模式：盒费 + 袋费（1~3盒小袋，4盒及以上每满8盒递增1个大袋）
         var boxFee = chargeableBoxes * pkg.boxPriceCents;
         var bagFee = 0;
         var bagLabel = '';
@@ -2086,7 +2216,7 @@
       } else if (tab === 'menu') {
         renderMenuManage();
       }
-      snapViewport();
+      snapViewport(false);
     }
 
     function updateBadge() {
@@ -2257,7 +2387,7 @@
         { k: 'none', l: '免包装' }
       ];
       return opts.map(function (o) {
-        return '<button class="pkg-opt' + (activeMode === o.k ? ' active' : '') + '" onclick="' + fnName + '(\'' + o.k + '\')">' + o.l + '</button>';
+        return '<button type="button" class="pkg-opt' + (activeMode === o.k ? ' active' : '') + '" onclick="' + fnName + '(\'' + o.k + '\')">' + o.l + '</button>';
       }).join('');
     }
 
@@ -2349,7 +2479,7 @@
       showToast('已添加临时菜：' + name);
     }
 
-    /* ================= 保存订单 ================= */
+    /* ================= 保存订单（未填尾号直接聚焦弹数字键盘） ================= */
     function handleSaveOrder() {
       if (!cart.length) {
         blurActive();
@@ -2357,13 +2487,11 @@
         return;
       }
       if (!draftPhone.trim()) {
-        // 若外屏购物车抽屉正打开，先同步关闭
         var mask = document.getElementById('modalMask');
         if (mask && mask.classList.contains('open')) {
           mask.classList.remove('open', 'drawer');
         }
-        // 同步定位当前可见的尾号输入框并立刻聚焦弹出数字键盘
-        var inp = window.innerWidth >= 768
+        var inp = window.innerWidth >= 640
           ? document.getElementById('widePhone')
           : document.getElementById('narrowPhone');
         if (inp) {
@@ -2371,7 +2499,7 @@
           var box = inp.parentElement;
           if (box) {
             box.classList.remove('input-warn');
-            void box.offsetWidth; // 触发重绘以重播抖动动画
+            void box.offsetWidth;
             box.classList.add('input-warn');
             clearTimeout(phoneWarnTimer);
             phoneWarnTimer = setTimeout(clearPhoneWarn, 1200);
@@ -2414,7 +2542,7 @@
       syncDraftInput('note', '');
       updateBadge();
       renderOrderView();
-      snapViewport();
+      snapViewport(false);
       showToast('已保存 #' + order.seq + ' 订单');
     }
 
@@ -2540,47 +2668,42 @@
       showToast('已清空今日订单并重置编号');
     }
 
-    function copyTodaySummary() {
-      var paid = orders.filter(function (o) { return o.paid; });
-      var unpaid = orders.filter(function (o) { return !o.paid; });
-      var paidSum = paid.reduce(function (s, o) { return s + (o.totalCents || 0); }, 0);
-      var unpaidSum = unpaid.reduce(function (s, o) { return s + (o.totalCents || 0); }, 0);
-      var text = '【今日订餐汇总 ' + getTodayStr() + '】\n' +
-        '总单数：' + orders.length + '单\n' +
-        '已结账：' + paid.length + '单，实收 ' + fmtYuan(paidSum) + '\n' +
-        '未结账：' + unpaid.length + '单，待收 ' + fmtYuan(unpaidSum) + '\n' +
-        '合计应收：' + fmtYuan(paidSum + unpaidSum);
-      if (copyText(text)) showToast('今日汇总已复制');
-      else showToast('复制失败，请手动重试');
-    }
-
-    /* ================= 改单/加菜弹窗 ================= */
+    /* ================= 改单 / 加菜弹窗 ================= */
     function openEditOrderModal(id) {
       var o = orders.find(function (x) { return x.id === id; });
       if (!o) return;
       editingOrderDraft = JSON.parse(JSON.stringify(o));
       if (!editingOrderDraft.pkgMode) editingOrderDraft.pkgMode = 'box';
       editOrderCat = 'all';
-      openModal('改单 / 加菜（#' + o.seq + '）', '', '<button class="m-btn sec" onclick="closeModal()">取消</button><button class="m-btn primary" onclick="saveEditedOrder()">保存修改</button>', false);
-      renderEditOrderBody(false);
+      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
+      var bodyHtml = buildEditOrderBodyHtml();
+      var footHtml = '<div class="pkg-box edit-foot-pkg">' +
+        '<div class="pkg-row"><span class="pkg-label">包装方式</span><div class="pkg-seg edit-pkg-seg">' + buildPkgSegHtml(editingOrderDraft.pkgMode, 'setEditPkgMode') + '</div></div>' +
+        '<div class="pkg-desc edit-pkg-desc">' + p.pkgText + '（' + fmtYuan(p.pkgCents) + '） · 实收 <strong style="color:var(--primary);">' + fmtYuan(p.totalCents) + '</strong></div>' +
+        '</div>' +
+        '<div class="edit-foot-btns">' +
+        '<button class="m-btn sec" onclick="closeModal()">取消</button><button class="m-btn primary" onclick="saveEditedOrder()">保存修改</button>' +
+        '</div>';
+      openModal('改单 / 加菜（#' + o.seq + '）', bodyHtml, footHtml, false);
+      document.getElementById('modalMask').classList.add('edit-mode');
     }
 
     function setEditPkgMode(mode) {
       if (!editingOrderDraft) return;
       editingOrderDraft.pkgMode = mode;
-      renderEditOrderBody(false);
+      updateEditOrderUI(false, false);
     }
 
     function setEditOrderCat(cat) {
       editOrderCat = cat;
-      renderEditOrderBody(false);
+      updateEditOrderUI(false, true);
     }
 
     function editOrderQty(idx, delta) {
       if (!editingOrderDraft || !editingOrderDraft.items[idx]) return;
       editingOrderDraft.items[idx].qty += delta;
       if (editingOrderDraft.items[idx].qty <= 0) editingOrderDraft.items.splice(idx, 1);
-      renderEditOrderBody(false);
+      updateEditOrderUI(false, false);
     }
 
     function addDishToEditOrderById(dishId) {
@@ -2601,19 +2724,15 @@
           qty: 1
         });
       }
-      renderEditOrderBody(true);
+      updateEditOrderUI(true, false);
       showToast('已加 1 份 ' + d.name);
     }
 
-    function renderEditOrderBody(scrollItemsToBottom) {
-      if (!editingOrderDraft) return;
-      var prevGridScroll = 0;
-      var oldGrid = document.getElementById('editDishGrid');
-      if (oldGrid) prevGridScroll = oldGrid.scrollTop;
-
-      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
-
-      var itemsHtml = editingOrderDraft.items.map(function (it, idx) {
+    function buildEditItemsHtml() {
+      if (!editingOrderDraft || !editingOrderDraft.items.length) {
+        return '<div class="empty-state" style="padding:14px;">暂无菜品，点击右侧/下方菜谱加菜</div>';
+      }
+      return editingOrderDraft.items.map(function (it, idx) {
         return '<div class="cart-item" style="padding:7px 0;">' +
           '<div class="cart-item-info"><div class="cart-item-name" style="font-size:14px;">' + esc(it.name) + '</div><div class="cart-item-sub">¥' + it.price + '</div></div>' +
           '<div class="qty-ctrl">' +
@@ -2622,7 +2741,9 @@
           '<button type="button" class="qty-btn plus" onclick="editOrderQty(' + idx + ', 1)">+</button>' +
           '</div></div>';
       }).join('');
+    }
 
+    function buildEditCatHtml() {
       var cats = [
         { id: 'all', label: '全部(' + menu.length + ')' },
         { id: 'meat', label: '荤菜' },
@@ -2630,52 +2751,100 @@
         { id: 'soup', label: '汤类' },
         { id: 'staple', label: '主食' }
       ];
-      var catHtml = cats.map(function (c) {
+      return cats.map(function (c) {
         return '<button type="button" class="edit-cat-pill' + (editOrderCat === c.id ? ' active' : '') + '" onclick="setEditOrderCat(\'' + c.id + '\')">' + esc(c.label) + '</button>';
       }).join('');
+    }
 
+    function buildEditDishGridHtml() {
       var dishList = menu.slice().sort(function (a, b) {
         return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
       });
       if (editOrderCat !== 'all') {
         dishList = dishList.filter(function (d) { return d.cat === editOrderCat; });
       }
-      var dishGridHtml = dishList.map(function (d) {
+      return dishList.map(function (d) {
         var found = editingOrderDraft.items.find(function (it) { return it.id === d.id; });
         var q = found ? found.qty : 0;
-        return '<button type="button" class="edit-dish-btn' + (q > 0 ? ' in-order' : '') + '" onclick="addDishToEditOrderById(\'' + esc(d.id) + '\')">' +
+        return '<button type="button" class="edit-dish-btn' + (q > 0 ? ' in-order' : '') + '" data-dish-id="' + esc(d.id) + '" onclick="addDishToEditOrderById(\'' + esc(d.id) + '\')">' +
           '<div class="edit-dish-name">' + esc(d.name) + '</div>' +
           '<div class="edit-dish-price tabular">¥' + d.price + '</div>' +
-          (q > 0 ? '<span class="edit-dish-qty tabular">' + q + '</span>' : '') +
+          '<span class="edit-dish-qty tabular" style="' + (q > 0 ? '' : 'display:none;') + '">' + q + '</span>' +
           '</button>';
       }).join('');
+    }
 
-      var body = '<div style="display:flex;flex-direction:column;gap:10px;">' +
-        '<div style="display:flex;gap:8px;">' +
+    function buildEditOrderBodyHtml() {
+      if (!editingOrderDraft) return '';
+      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
+      return '<div class="edit-col-left">' +
+        '<div class="edit-top-inputs">' +
         '<input id="editPhone" class="field-input" style="width:40%;" type="tel" inputmode="numeric" value="' + esc(editingOrderDraft.suffix || '') + '" placeholder="电话尾号" oninput="editingOrderDraft.suffix=this.value">' +
         '<input id="editNote" class="field-input" style="flex:1;" type="text" value="' + esc(editingOrderDraft.note || '') + '" placeholder="备注" oninput="editingOrderDraft.note=this.value">' +
         '</div>' +
-        '<div>' +
-        '<div class="edit-sec-title"><span>已点菜品（' + p.totalQty + '份 · ' + p.chargeableBoxes + '盒）</span></div>' +
-        '<div id="editOrderItemsList" style="max-height:145px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 4px;background:#FAFCFF;border:1px solid var(--border-light);border-radius:10px;">' + (itemsHtml || '<div class="empty-state" style="padding:14px;">暂无菜品，点击下方菜谱加菜</div>') + '</div>' +
+        '<div class="edit-items-sec">' +
+        '<div class="edit-sec-title"><span id="editOrderCountTitle">已点菜品（' + p.totalQty + '份 · ' + p.chargeableBoxes + '盒）</span></div>' +
+        '<div id="editOrderItemsList" class="edit-items-list">' + buildEditItemsHtml() + '</div>' +
         '</div>' +
-        '<div>' +
+        '<div class="pkg-box edit-pkg-wide">' +
+        '<div class="pkg-row"><span class="pkg-label">包装方式</span><div class="pkg-seg edit-pkg-seg">' + buildPkgSegHtml(editingOrderDraft.pkgMode, 'setEditPkgMode') + '</div></div>' +
+        '<div class="pkg-desc edit-pkg-desc">' + p.pkgText + '（' + fmtYuan(p.pkgCents) + '） · 实收 <strong style="color:var(--primary);">' + fmtYuan(p.totalCents) + '</strong></div>' +
+        '</div>' +
+        '</div>' +
+        '<div class="edit-col-right">' +
+        '<div class="edit-menu-sec">' +
         '<div class="edit-sec-title"><span>点选加菜（点击即 +1）</span></div>' +
-        '<div class="edit-cat-bar">' + catHtml + '</div>' +
-        '<div id="editDishGrid" class="edit-dish-grid">' + dishGridHtml + '</div>' +
+        '<div id="editCatBar" class="edit-cat-bar">' + buildEditCatHtml() + '</div>' +
+        '<div id="editDishGrid" class="edit-dish-grid">' + buildEditDishGridHtml() + '</div>' +
         '</div>' +
-        '<div class="pkg-box" style="margin-bottom:0;">' +
-        '<div class="pkg-row"><span class="pkg-label">包装方式</span><div class="pkg-seg">' + buildPkgSegHtml(editingOrderDraft.pkgMode, 'setEditPkgMode') + '</div></div>' +
-        '<div class="pkg-desc">' + p.pkgText + '（' + fmtYuan(p.pkgCents) + '） · 实收 <strong style="color:var(--primary);">' + fmtYuan(p.totalCents) + '</strong></div>' +
-        '</div></div>';
+        '</div>';
+    }
 
-      document.getElementById('modalBody').innerHTML = body;
-      var newGrid = document.getElementById('editDishGrid');
-      if (newGrid && prevGridScroll > 0) newGrid.scrollTop = prevGridScroll;
-      if (scrollItemsToBottom) {
-        var listEl = document.getElementById('editOrderItemsList');
-        if (listEl) listEl.scrollTop = listEl.scrollHeight;
+    /* 局部精准刷新：绝不重绘整个弹窗，锁死滚动位置 */
+    function updateEditOrderUI(scrollItemsToBottom, rerenderGrid) {
+      if (!editingOrderDraft) return;
+      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
+
+      var titleEl = document.getElementById('editOrderCountTitle');
+      if (titleEl) titleEl.textContent = '已点菜品（' + p.totalQty + '份 · ' + p.chargeableBoxes + '盒）';
+
+      var listEl = document.getElementById('editOrderItemsList');
+      if (listEl) {
+        var prevListScroll = listEl.scrollTop;
+        listEl.innerHTML = buildEditItemsHtml();
+        listEl.scrollTop = scrollItemsToBottom ? listEl.scrollHeight : prevListScroll;
       }
+
+      if (rerenderGrid) {
+        var catBar = document.getElementById('editCatBar');
+        if (catBar) catBar.innerHTML = buildEditCatHtml();
+        var gridEl = document.getElementById('editDishGrid');
+        if (gridEl) {
+          gridEl.innerHTML = buildEditDishGridHtml();
+          gridEl.scrollTop = 0;
+        }
+      } else {
+        var qtyMap = {};
+        editingOrderDraft.items.forEach(function (it) { qtyMap[it.id] = it.qty; });
+        var gridEl = document.getElementById('editDishGrid');
+        if (gridEl) {
+          gridEl.querySelectorAll('.edit-dish-btn').forEach(function (btn) {
+            var did = btn.getAttribute('data-dish-id');
+            var q = qtyMap[did] || 0;
+            btn.classList.toggle('in-order', q > 0);
+            var badge = btn.querySelector('.edit-dish-qty');
+            if (badge) {
+              badge.textContent = q;
+              badge.style.display = q > 0 ? '' : 'none';
+            }
+          });
+        }
+      }
+
+      var pkgSegHtml = buildPkgSegHtml(editingOrderDraft.pkgMode, 'setEditPkgMode');
+      var pkgDescHtml = p.pkgText + '（' + fmtYuan(p.pkgCents) + '） · 实收 <strong style="color:var(--primary);">' + fmtYuan(p.totalCents) + '</strong>';
+      document.querySelectorAll('#modalMask .edit-pkg-seg').forEach(function (el) { el.innerHTML = pkgSegHtml; });
+      document.querySelectorAll('#modalMask .edit-pkg-desc').forEach(function (el) { el.innerHTML = pkgDescHtml; });
     }
 
     function saveEditedOrder() {
@@ -2754,7 +2923,7 @@
       var pkgMode = o.pkgMode || (o.freePkg ? 'none' : 'box');
 
       var dpr = 2;
-      var W = 720; // 1440px @ 2x
+      var W = 720;
       var outerPad = 28;
       var cardX = outerPad;
       var cardW = W - outerPad * 2;
@@ -2778,19 +2947,21 @@
 
       var noteLines = [];
       var noteBoxH = 0;
-      var noteTagW = 76;
-      var noteTagGap = 16;
+      var noteLabelW = 72;
+      var noteCardPadX = 24;
+      var noteCardPadY = 20;
       if (o.note) {
-        mCtx.font = 'bold 28px "PingFang SC","Microsoft YaHei",sans-serif';
-        noteLines = wrapCanvasText(mCtx, o.note, contentW - noteTagW - noteTagGap);
-        noteBoxH = 26 + Math.max(40, noteLines.length * 40) + 10;
+        mCtx.font = '600 28px "PingFang SC","Microsoft YaHei",sans-serif';
+        var noteTextMaxW = contentW - noteCardPadX * 2 - noteLabelW;
+        noteLines = wrapCanvasText(mCtx, o.note, noteTextMaxW);
+        noteBoxH = noteCardPadY * 2 + Math.max(38, noteLines.length * 40);
       }
 
       var topBarH = 10;
       var headerH = 118;
       var sepH = 36;
       var listHeadH = 46;
-      var noteGapTop = o.note ? 16 : 0;
+      var noteGapTop = o.note ? 18 : 0;
       var footGapTop = 20;
       var footerH = 74;
       var cardH = topBarH + headerH + sepH + listHeadH + dishesTotalH + noteGapTop + noteBoxH + footGapTop + footerH;
@@ -2850,7 +3021,7 @@
       ctx.textAlign = 'center';
       ctx.fillText(seqText, leftX + seqW / 2, headMidY + 1);
 
-      // 深海蓝 尾号 胶囊（无尾号时不显示）
+      // 深蓝 尾号 胶囊
       if (suffixTxt) {
         var tailX = leftX + seqW + 14;
         ctx.font = 'bold 34px "PingFang SC","Microsoft YaHei",sans-serif';
@@ -2865,7 +3036,7 @@
         ctx.fillText(suffixTxt, tailX + tailW / 2, headMidY + 1);
       }
 
-      // 右侧竖排两行：深灰小胶囊「厨房做菜单」 + 浅灰等宽时间
+      // 右侧竖排两行
       var rightX = cardX + cardW - innerPad;
       var tagTxt = onlyStaple ? '仅主食单' : '厨房做菜单';
       ctx.font = 'bold 18px "PingFang SC","Microsoft YaHei",sans-serif';
@@ -2900,14 +3071,13 @@
 
       // 6. 菜品清单区
       var y = curY + headerH + sepH;
-      // 精致灰字小表头
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#94A3B8';
       ctx.font = 'bold 20px "PingFang SC","Microsoft YaHei",sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('菜品明细', leftX, y + listHeadH / 2);
       ctx.textAlign = 'right';
-      ctx.fillText('共 ' + totalQty + ' 份' + (hasHiddenStaple ? '（已隐主食）' : ''), rightX, y + listHeadH / 2);
+      ctx.fillText('共 ' + totalQty + ' 份', rightX, y + listHeadH / 2);
       y += listHeadH;
 
       dishLayouts.forEach(function (d, idx) {
@@ -2922,7 +3092,7 @@
           ctx.stroke();
         }
 
-        // 左侧序号编号 (01, 02...)
+        // 左侧序号编号
         var numStr = String(idx + 1).padStart(2, '0');
         drawRoundRect(ctx, leftX, cy - 18, 38, 36, 10);
         ctx.fillStyle = '#F1F5F9';
@@ -2955,51 +3125,44 @@
           ctx.fillStyle = '#FFF7ED';
           ctx.fill();
           ctx.strokeStyle = '#FDBA74';
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2;
           ctx.stroke();
           ctx.fillStyle = '#EA580C';
           ctx.textAlign = 'center';
           ctx.fillText(qtyTxt, qX + qW / 2, cy + 1);
         } else {
-          ctx.fillStyle = '#475569';
           ctx.font = 'bold 30px -apple-system,"PingFang SC",sans-serif';
+          ctx.fillStyle = '#475569';
           ctx.textAlign = 'right';
-          ctx.fillText(qtyTxt, rightX - 6, cy + 1);
+          ctx.fillText(qtyTxt, rightX, cy + 1);
         }
 
         y += d.rowH;
       });
-      // 7. 顾客备注区（极简虚线分隔 + 低调浅灰小胶囊 + 沉稳深炭灰正文）
+
+      // 7. 顾客备注区（极简低调无边框底块）
       if (o.note) {
         y += noteGapTop;
-        ctx.save();
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(leftX, y);
-        ctx.lineTo(rightX, y);
-        ctx.stroke();
-        ctx.restore();
+        var noteCardX = leftX;
+        var noteCardY = y;
+        var noteCardW = contentW;
 
-        var noteStartY = y + 24;
-        // 左侧低调浅灰圆角胶囊标签「备注」
-        drawRoundRect(ctx, leftX, noteStartY, noteTagW, 38, 10);
-        ctx.fillStyle = '#F1F5F9';
+        drawRoundRect(ctx, noteCardX, noteCardY, noteCardW, noteBoxH, 14);
+        ctx.fillStyle = '#F7F8FA';
         ctx.fill();
-        ctx.fillStyle = '#475569';
-        ctx.font = 'bold 22px "PingFang SC","Microsoft YaHei",sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('备注', leftX + noteTagW / 2, noteStartY + 19);
 
-        // 右侧沉稳深炭灰清晰加粗备注正文
-        ctx.fillStyle = '#1E293B';
-        ctx.font = 'bold 28px "PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.fillStyle = '#64748B';
+        ctx.font = '400 24px "PingFang SC","Microsoft YaHei",sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
+        ctx.fillText('备注 ·', noteCardX + noteCardPadX, noteCardY + noteCardPadY + 4);
+
+        ctx.fillStyle = '#1E293B';
+        ctx.font = '600 28px "PingFang SC","Microsoft YaHei",sans-serif';
+        var textX = noteCardX + noteCardPadX + noteLabelW;
+        var textStartY = noteCardY + noteCardPadY + 2;
         noteLines.forEach(function (ln, li) {
-          ctx.fillText(ln, leftX + noteTagW + noteTagGap, noteStartY + 4 + li * 40);
+          ctx.fillText(ln, textX, textStartY + li * 40);
         });
         y += noteBoxH;
       }
@@ -3225,19 +3388,20 @@
     function openModal(title, bodyHtml, footHtml, isDrawer) {
       blurActive();
       var mask = document.getElementById('modalMask');
+      mask.classList.remove('edit-mode');
       mask.classList.toggle('drawer', Boolean(isDrawer));
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = bodyHtml;
       document.getElementById('modalFoot').innerHTML = footHtml || '';
       mask.classList.add('open');
-      snapViewport();
+      snapViewport(false);
     }
 
     function closeModal() {
       blurActive();
       var mask = document.getElementById('modalMask');
-      mask.classList.remove('open', 'drawer');
-      snapViewport();
+      mask.classList.remove('open', 'drawer', 'edit-mode');
+      snapViewport(false);
     }
 
     function onModalMaskClick(e) {
@@ -3251,23 +3415,42 @@
       renderOrderView();
 
       document.addEventListener('focusout', function () {
-        setTimeout(snapViewport, 80);
-        setTimeout(snapViewport, 280);
+        setTimeout(function () { snapViewport(false); }, 80);
+        setTimeout(function () { snapViewport(false); }, 280);
       });
-      window.addEventListener('resize', snapViewport);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') scheduleViewportSnap();
+      });
+      window.addEventListener('pageshow', scheduleViewportSnap);
+      window.addEventListener('focus', scheduleViewportSnap);
+      window.addEventListener('resize', function () { snapViewport(false); });
       window.addEventListener('orientationchange', function () {
-        setTimeout(snapViewport, 120);
+        setTimeout(function () { snapViewport(true); }, 120);
       });
       window.addEventListener('scroll', function () {
-        if (window.scrollY !== 0 || window.scrollX !== 0) snapViewport();
+        if (window.scrollY !== 0 || window.scrollX !== 0) snapViewport(false);
       }, { passive: true });
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', function () {
-          if (window.visualViewport.height >= window.innerHeight - 60) snapViewport();
+          if (window.visualViewport.height >= window.innerHeight - 60) snapViewport(false);
         });
         window.visualViewport.addEventListener('scroll', function () {
-          if (window.visualViewport.offsetTop !== 0) snapViewport();
+          if (window.visualViewport.offsetTop !== 0) snapViewport(false);
         });
+      }
+
+      var modalMaskEl = document.getElementById('modalMask');
+      if (modalMaskEl) {
+        modalMaskEl.addEventListener('touchmove', function (e) {
+          if (e.target === modalMaskEl) {
+            e.preventDefault();
+            return;
+          }
+          if (modalMaskEl.classList.contains('edit-mode')) {
+            var inScrollable = e.target.closest('.modal-body, .edit-items-list, .edit-dish-grid, .edit-cat-bar');
+            if (!inScrollable) e.preventDefault();
+          }
+        }, { passive: false });
       }
     }
 
