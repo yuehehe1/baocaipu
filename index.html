@@ -741,6 +741,7 @@
     .dish-tag.pin { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-border); }
     .dish-tag.box { background: var(--cat-soup-bg); color: var(--cat-soup); }
     .dish-tag.free { background: var(--green-soft); color: var(--green); }
+    .dish-tag.bag { background: var(--blue-soft); color: var(--blue); }
 
     .dish-qty-pill {
       position: absolute;
@@ -984,6 +985,37 @@
     .pkg-opt.active {
       background: var(--surface);
       color: var(--brand);
+      box-shadow: 0 1px 3px rgba(24, 26, 32, 0.10);
+    }
+
+    .bag-seg {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface-muted);
+      border-radius: 7px;
+      padding: 2.5px;
+      gap: 2.5px;
+      margin-top: 5px;
+    }
+
+    .bag-seg.hidden {
+      display: none;
+    }
+
+    .bag-opt {
+      height: 27px;
+      border-radius: 5.5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bag-opt.active {
+      background: var(--surface);
+      color: var(--blue);
       box-shadow: 0 1px 3px rgba(24, 26, 32, 0.10);
     }
 
@@ -2126,7 +2158,7 @@
               <div class="board-strip">
                 <div class="board-strip-left">
                   <span id="boardCatTitle" class="board-cat-title">全部菜品</span>
-                  <span id="boardCatCount" class="board-cat-count tabular">41 道</span>
+                  <span id="boardCatCount" class="board-cat-count tabular">48 道</span>
                 </div>
                 <span class="board-strip-tip">红荤 · 绿素 · 黄汤 · 蓝主食（可连点）</span>
               </div>
@@ -2159,11 +2191,12 @@
               <div class="ticket-dock">
                 <div class="pkg-panel">
                   <div class="pkg-top-row">
-                    <span class="pkg-label">包装方式</span>
+                    <span class="pkg-label">包装与袋费</span>
                     <span id="widePkgHint" class="pkg-fee-chip tabular">包装 ¥0</span>
                   </div>
                   <div id="widePkgSeg" class="pkg-seg"></div>
-                  <div id="widePkgDesc" class="pkg-desc">盒装自动含袋费（1~3盒小袋，4盒及以上大袋）</div>
+                  <div id="wideBagSeg" class="bag-seg"></div>
+                  <div id="widePkgDesc" class="pkg-desc">盒装含袋费（1~3盒小袋，4盒及以上大袋），袋装可随时调袋费</div>
                 </div>
 
                 <div class="dock-total-bar">
@@ -2280,13 +2313,13 @@
                 <div class="backup-row">
                   <button type="button" class="btn-chip" onclick="exportBackupCode()">复制备份码</button>
                   <button type="button" class="btn-chip" onclick="openImportBackupModal()">导入备份码</button>
-                  <button type="button" class="btn-chip danger" onclick="confirmRestoreDefaultMenu()">恢复默认41道菜</button>
+                  <button type="button" class="btn-chip danger" onclick="confirmRestoreDefaultMenu()">恢复默认48道菜</button>
                 </div>
               </div>
 
               <div class="panel-card">
                 <div class="panel-head-row">
-                  <span id="menuManageTitle" class="panel-heading">固定菜谱 (41道)</span>
+                  <span id="menuManageTitle" class="panel-heading">固定菜谱 (48道)</span>
                   <button type="button" class="btn-accent" onclick="openDishEditModal()">+ 新增菜品</button>
                 </div>
                 <div id="menuManageList" class="mm-list"></div>
@@ -2328,7 +2361,7 @@
     var K_ORDERS = 'pos_orders_v1';
     var K_PKG = 'pos_pkg_v1';
     var K_SEQ = 'pos_seq_v1';
-    var K_MENU_SYNC = 'pos_menu_custom_fixed_v1';
+    var K_MENU_SYNC = 'pos_menu_custom_fixed_v2';
 
     var DEFAULT_PKG = {
       boxPriceCents: 100,
@@ -2339,47 +2372,60 @@
     };
 
     var DEFAULT_MENU = [
-      { id: 'p01', name: '米饭', price: 3, cat: 'staple', boxes: 1, freeBox: false, pinned: true },
-      { id: 'm01', name: '尖椒肉丝', price: 20, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm02', name: '豆角小炒肉', price: 26, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm04', name: '螺丝椒五花肉', price: 36, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm05', name: '糖醋丸子', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm06', name: '过油肉', price: 20, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm07', name: '葱爆五花肉', price: 42, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm08', name: '鱼香肉丝', price: 20, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm09', name: '蒜苔木耳炒肉丝', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm10', name: '土豆片小炒肉', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm11', name: '香辣肉丝', price: 32, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm12', name: '红烧排骨', price: 46, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm13', name: '小炒肉烩豆腐', price: 22, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'm14', name: '水煮肉片', price: 28, cat: 'meat', boxes: 2, freeBox: false, pinned: false },
-      { id: 'm15', name: '糖醋里脊', price: 28, cat: 'meat', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v01', name: '西红柿茄丝', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v02', name: '西红柿鸡蛋', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v03', name: '麻婆豆腐', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v14', name: '麻辣豆腐', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v15', name: '家常豆腐', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v16', name: '红烧茄子', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v17', name: '清炒豆腐', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v04', name: '清炒/蒜蓉油麦菜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v05', name: '土豆丝', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v06', name: '豆角茄子', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v07', name: '辣子白', price: 12, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v08', name: '山药炒木耳', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v09', name: '清炒/蒜蓉西兰花', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v10', name: '素合菜', price: 16, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v11', name: '酸辣藕丁', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v12', name: '清炒/蒜蓉菠菜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 'v13', name: '清炒/蒜蓉生菜', price: 18, cat: 'veg', boxes: 1, freeBox: false, pinned: false },
-      { id: 's01', name: '小白菜豆腐汤', price: 18, cat: 'soup', boxes: 2, freeBox: false, pinned: false },
-      { id: 's02', name: '烂糊白菜汤', price: 18, cat: 'soup', boxes: 2, freeBox: false, pinned: false },
-      { id: 's03', name: '西红柿鸡蛋汤', price: 12, cat: 'soup', boxes: 2, freeBox: false, pinned: false },
-      { id: 'p02', name: '浇面', price: 6, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p03', name: '炒面', price: 12, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p04', name: '豆面', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p05', name: '麻辣拌', price: 10, cat: 'staple', boxes: 1, freeBox: true, pinned: false },
-      { id: 'p06', name: '焖面', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false },
-      { id: 'p07', name: '拔烂子', price: 7, cat: 'staple', boxes: 1, freeBox: false, pinned: false }
+      /* 置顶主食 */
+      { id: 'p01', name: '米饭', price: 3, cat: 'staple', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: true },
+      /* 荤菜 (14) */
+      { id: 'm01', name: '尖椒肉丝', price: 20, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm02', name: '豆角小炒肉', price: 26, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm04', name: '螺丝椒五花肉', price: 36, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm05', name: '糖醋丸子', price: 32, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm06', name: '过油肉', price: 20, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm07', name: '葱爆五花肉', price: 42, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm08', name: '鱼香肉丝', price: 20, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm09', name: '蒜苔木耳炒肉丝', price: 22, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm10', name: '土豆片小炒肉', price: 22, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm11', name: '香辣肉丝', price: 32, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm12', name: '红烧排骨', price: 46, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm13', name: '小炒肉烩豆腐', price: 22, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm14', name: '水煮肉片', price: 28, cat: 'meat', packType: 'box', boxes: 2, freeBox: false, freeBag: false, pinned: false },
+      { id: 'm15', name: '糖醋里脊', price: 28, cat: 'meat', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      /* 素菜 (17) */
+      { id: 'v01', name: '西红柿茄丝', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v02', name: '西红柿鸡蛋', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v03', name: '麻婆豆腐', price: 16, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v14', name: '麻辣豆腐', price: 12, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v15', name: '家常豆腐', price: 16, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v16', name: '红烧茄子', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v17', name: '清炒豆腐', price: 12, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v04', name: '清炒/蒜蓉油麦菜', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v05', name: '土豆丝', price: 12, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v06', name: '豆角茄子', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v07', name: '辣子白', price: 12, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v08', name: '山药炒木耳', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v09', name: '清炒/蒜蓉西兰花', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v10', name: '素合菜', price: 16, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v11', name: '酸辣藕丁', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v12', name: '清炒/蒜蓉菠菜', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'v13', name: '清炒/蒜蓉生菜', price: 18, cat: 'veg', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      /* 汤类 (3) */
+      { id: 's01', name: '小白菜豆腐汤', price: 18, cat: 'soup', packType: 'box', boxes: 2, freeBox: false, freeBag: false, pinned: false },
+      { id: 's02', name: '烂糊白菜汤', price: 18, cat: 'soup', packType: 'box', boxes: 2, freeBox: false, freeBag: false, pinned: false },
+      { id: 's03', name: '西红柿鸡蛋汤', price: 12, cat: 'soup', packType: 'box', boxes: 2, freeBox: false, freeBag: false, pinned: false },
+      /* 主食 - 盒装面食/麻辣拌 (6) */
+      { id: 'p02', name: '浇面', price: 6, cat: 'staple', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'p03', name: '炒面', price: 12, cat: 'staple', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'p04', name: '豆面', price: 7, cat: 'staple', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'p05', name: '麻辣拌', price: 10, cat: 'staple', packType: 'box', boxes: 1, freeBox: true, freeBag: false, pinned: false },
+      { id: 'p06', name: '焖面', price: 7, cat: 'staple', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      { id: 'p07', name: '拔烂子', price: 7, cat: 'staple', packType: 'box', boxes: 1, freeBox: false, freeBag: false, pinned: false },
+      /* 主食 - 袋装饼类/包子 (7) */
+      { id: 'p08', name: '南瓜饼', price: 2, cat: 'staple', packType: 'bag', boxes: 0, freeBox: false, freeBag: true, pinned: false },
+      { id: 'p09', name: '葱花饼', price: 2, cat: 'staple', packType: 'bag', boxes: 0, freeBox: false, freeBag: true, pinned: false },
+      { id: 'p10', name: '鸡蛋灌饼', price: 5, cat: 'staple', packType: 'bag', boxes: 0, freeBox: false, freeBag: true, pinned: false },
+      { id: 'p11', name: '鸡蛋灌饼(加肠)', price: 7, cat: 'staple', packType: 'bag', boxes: 0, freeBox: false, freeBag: true, pinned: false },
+      { id: 'p12', name: '肉包子', price: 2, cat: 'staple', packType: 'bag', boxes: 0, freeBox: false, freeBag: true, pinned: false },
+      { id: 'p13', name: '素包子', price: 1.5, cat: 'staple', packType: 'bag', boxes: 0, freeBox: false, freeBag: true, pinned: false },
+      { id: 'p14', name: '夹肉饼', price: 7, cat: 'staple', packType: 'bag', boxes: 0, freeBox: false, freeBag: true, pinned: false }
     ];
 
     var CAT_MAP = {
@@ -2398,6 +2444,7 @@
     var draftPhone = '';
     var draftNote = '';
     var draftPkgMode = 'box';
+    var draftBagMode = 'auto';
     var orderFilter = 'unpaid';
     var orderSearch = '';
 
@@ -2535,13 +2582,18 @@
 
     /* ================= 数据加载与固定菜谱一次性同步 ================= */
     function normMenu(item) {
+      var pt = item.packType === 'bag' ? 'bag' : 'box';
+      var rawBoxes = parseInt(item.boxes, 10);
+      var boxes = pt === 'bag' ? 0 : (isNaN(rawBoxes) || rawBoxes < 1 ? 1 : rawBoxes);
       return {
         id: String(item.id || ('d_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
         name: String(item.name || '').trim(),
         price: Number(item.price) || 0,
         cat: CAT_MAP[item.cat] ? item.cat : 'veg',
-        boxes: Math.max(0, parseInt(item.boxes, 10) || 1),
-        freeBox: Boolean(item.freeBox),
+        packType: pt,
+        boxes: boxes,
+        freeBox: pt === 'box' ? Boolean(item.freeBox) : false,
+        freeBag: pt === 'bag' ? (item.freeBag !== undefined ? Boolean(item.freeBag) : true) : false,
         pinned: Boolean(item.pinned)
       };
     }
@@ -2629,57 +2681,137 @@
       if (seqChanged || (!safeGet(K_ORDERS) && orders.length > 0)) persistOrders();
     }
 
-    /* ================= 三态包装费计算 ================= */
-    function calcPricing(items, mode) {
+    /* ================= 灵活包装与袋费计算（含盒菜计入总盒数 + 袋装单品支持 + 袋费手调） ================= */
+    function calcPricing(items, mode, bagMode) {
       var m = mode || 'box';
+      var bm = bagMode || 'auto';
       var dishCents = 0;
       var totalQty = 0;
+      var totalBoxes = 0;
       var chargeableBoxes = 0;
+      var bagItemQty = 0;
+      var chargeableBagItems = 0;
 
       (items || []).forEach(function (it) {
         var qty = Number(it.qty) || 0;
+        if (qty <= 0) return;
         var priceCents = Math.round((Number(it.price) || 0) * 100);
         dishCents += priceCents * qty;
         totalQty += qty;
-        if (!it.freeBox) {
-          chargeableBoxes += (Number(it.boxes) || 1) * qty;
+
+        var pt = it.packType;
+        if (!pt) {
+          var found = menu.find(function (x) { return x.id === it.id || x.name === it.name; });
+          pt = (found && found.packType) ? found.packType : 'box';
+        }
+
+        if (pt === 'bag') {
+          bagItemQty += qty;
+          var isFreeBag = it.freeBag !== undefined ? Boolean(it.freeBag) : true;
+          if (!isFreeBag) chargeableBagItems += qty;
+        } else {
+          var unitBoxes = Math.max(1, parseInt(it.boxes, 10) || 1);
+          totalBoxes += unitBoxes * qty;
+          if (!it.freeBox) {
+            chargeableBoxes += unitBoxes * qty;
+          }
         }
       });
 
       var pkgCents = 0;
+      var boxFee = 0;
+      var bagFee = 0;
+      var bagLabel = '';
       var pkgText = '免包装';
 
       if (m === 'none' || totalQty === 0) {
         pkgCents = 0;
         pkgText = m === 'none' ? '免包装' : '0盒';
       } else if (m === 'bag') {
-        pkgCents = typeof pkg.fullBagCents === 'number' ? pkg.fullBagCents : pkg.smallBagCents;
-        pkgText = '全袋装';
+        boxFee = 0;
+        if (bm === 'none') {
+          bagFee = 0;
+          bagLabel = '免袋';
+          pkgText = '全袋 · 免袋';
+        } else if (bm === 'small') {
+          bagFee = pkg.smallBagCents;
+          bagLabel = '小袋';
+          pkgText = '全袋 · 小袋';
+        } else if (bm === 'large') {
+          bagFee = pkg.largeBagCents;
+          bagLabel = '大袋';
+          pkgText = '全袋 · 大袋';
+        } else {
+          bagFee = typeof pkg.fullBagCents === 'number' ? pkg.fullBagCents : pkg.smallBagCents;
+          bagLabel = '全袋';
+          pkgText = '全袋装';
+        }
+        pkgCents = bagFee;
       } else {
-        var boxFee = chargeableBoxes * pkg.boxPriceCents;
-        var bagFee = 0;
-        var bagLabel = '';
-        if (chargeableBoxes > 0) {
-          if (chargeableBoxes < pkg.largeBagThreshold) {
+        boxFee = chargeableBoxes * pkg.boxPriceCents;
+        if (bm === 'none') {
+          bagFee = 0;
+          bagLabel = '免袋';
+        } else if (bm === 'small') {
+          bagFee = pkg.smallBagCents;
+          bagLabel = '小袋';
+        } else if (bm === 'large') {
+          bagFee = pkg.largeBagCents;
+          bagLabel = '大袋';
+        } else {
+          /* 自动判断袋费：所有盒装菜（含麻辣拌等已含盒费的菜）均计入 totalBoxes */
+          if (totalBoxes > 0) {
+            if (totalBoxes < pkg.largeBagThreshold) {
+              bagFee = pkg.smallBagCents;
+              bagLabel = '小袋';
+            } else {
+              bagFee = pkg.largeBagCents;
+              bagLabel = '大袋';
+            }
+          } else if (chargeableBagItems > 0) {
             bagFee = pkg.smallBagCents;
             bagLabel = '小袋';
           } else {
-            bagFee = pkg.largeBagCents;
-            bagLabel = '大袋';
+            bagFee = 0;
+            bagLabel = '免袋';
           }
         }
         pkgCents = boxFee + bagFee;
-        pkgText = chargeableBoxes > 0 ? (chargeableBoxes + '盒 · ' + bagLabel) : '免盒';
+
+        if (totalBoxes > 0) {
+          var boxPart = '';
+          if (chargeableBoxes === totalBoxes) {
+            boxPart = totalBoxes + '盒';
+          } else if (chargeableBoxes === 0) {
+            boxPart = '含盒' + totalBoxes + '盒';
+          } else {
+            boxPart = '共' + totalBoxes + '盒(收' + chargeableBoxes + '盒)';
+          }
+          pkgText = boxPart + ' · ' + bagLabel;
+        } else {
+          pkgText = '袋装 · ' + bagLabel;
+        }
       }
 
       return {
         dishCents: dishCents,
+        boxFeeCents: boxFee,
+        bagFeeCents: bagFee,
         pkgCents: pkgCents,
         totalCents: dishCents + pkgCents,
         totalQty: totalQty,
+        totalBoxes: totalBoxes,
         chargeableBoxes: chargeableBoxes,
+        bagItemQty: bagItemQty,
         pkgText: pkgText
       };
+    }
+
+    function formatPackSummaryPill(p) {
+      if (p.totalQty === 0) return '0份 · 0盒';
+      if (p.totalBoxes > 0 && p.bagItemQty > 0) return p.totalQty + '份 · ' + p.totalBoxes + '盒+' + p.bagItemQty + '袋';
+      if (p.totalBoxes > 0) return p.totalQty + '份 · ' + p.totalBoxes + '盒';
+      return p.totalQty + '份 · 袋装';
     }
 
     /* ================= 导航切换 ================= */
@@ -2823,8 +2955,12 @@
         var qty = getCartQty(d.id);
         var tags = '';
         if (d.pinned) tags += '<span class="dish-tag pin">置顶</span>';
-        if (d.boxes > 1 && !d.freeBox) tags += '<span class="dish-tag box">' + d.boxes + '盒</span>';
-        if (d.freeBox) tags += '<span class="dish-tag free">免盒</span>';
+        if (d.packType === 'bag') {
+          tags += '<span class="dish-tag bag">' + (d.freeBag ? '袋装' : '袋·收') + '</span>';
+        } else {
+          if (d.boxes > 1) tags += '<span class="dish-tag box">' + d.boxes + '盒</span>';
+          if (d.freeBox) tags += '<span class="dish-tag free">含盒</span>';
+        }
         return '<button type="button" class="dish-tile' + (qty > 0 ? ' in-cart' : '') + '" data-cat="' + esc(d.cat) + '" data-dish-id="' + esc(d.id) + '" onclick="onDishTap(\'' + esc(d.id) + '\')">' +
           '<div class="dish-name">' + esc(d.name) + '</div>' +
           '<div class="dish-bottom"><span class="dish-price tabular">¥' + d.price + '</span><div class="dish-tags">' + tags + '</div></div>' +
@@ -2889,8 +3025,10 @@
           name: dish.name,
           price: dish.price,
           cat: dish.cat,
+          packType: dish.packType || 'box',
           boxes: dish.boxes,
           freeBox: dish.freeBox,
+          freeBag: dish.freeBag,
           qty: qty
         });
       }
@@ -2912,6 +3050,7 @@
     function clearCart() {
       cart = [];
       draftPkgMode = 'box';
+      draftBagMode = 'auto';
       syncDishGridBadges();
       renderCartPanels(false);
       if (document.getElementById('modalMask').classList.contains('drawer')) {
@@ -2921,6 +3060,15 @@
 
     function setDraftPkgMode(mode) {
       draftPkgMode = mode;
+      if (mode === 'none') draftBagMode = 'auto';
+      renderCartPanels(false);
+      if (document.getElementById('modalMask').classList.contains('drawer')) {
+        renderCartDrawerBody();
+      }
+    }
+
+    function setDraftBagMode(bm) {
+      draftBagMode = bm;
       renderCartPanels(false);
       if (document.getElementById('modalMask').classList.contains('drawer')) {
         renderCartDrawerBody();
@@ -2929,7 +3077,7 @@
 
     function buildPkgSegHtml(activeMode, fnName) {
       var opts = [
-        { k: 'box', l: '盒装' },
+        { k: 'box', l: '常规' },
         { k: 'bag', l: '全袋' },
         { k: 'none', l: '免包装' }
       ];
@@ -2938,19 +3086,33 @@
       }).join('');
     }
 
+    function buildBagSegHtml(activeBagMode, fnName) {
+      var bm = activeBagMode || 'auto';
+      var opts = [
+        { k: 'auto', l: '袋:自动' },
+        { k: 'none', l: '免袋' },
+        { k: 'small', l: '小袋' },
+        { k: 'large', l: '大袋' }
+      ];
+      return opts.map(function (o) {
+        return '<button type="button" class="bag-opt' + (bm === o.k ? ' active' : '') + '" onclick="' + fnName + '(\'' + o.k + '\')">' + o.l + '</button>';
+      }).join('');
+    }
+
     function buildCartListHtml() {
       if (!cart.length) {
         return '<div class="cart-empty">' +
           '<div class="cart-empty-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>' +
           '<div>点选菜品自动记入票据</div>' +
-          '<div style="font-size:11.5px;margin-top:3px;">主食可直接连点，其他菜品防误触</div>' +
+          '<div style="font-size:11.5px;margin-top:3px;">主食/饼/包子可直接连点，其他菜防误触</div>' +
           '</div>';
       }
       return cart.map(function (it, idx) {
+        var lineCents = Math.round((Number(it.price) || 0) * 100) * (Number(it.qty) || 0);
         return '<div class="cart-row">' +
           '<div class="cart-row-info">' +
           '<div class="cart-row-name">' + esc(it.name) + '</div>' +
-          '<div class="cart-row-sub tabular">¥' + it.price + ' × ' + it.qty + ' = ¥' + (it.price * it.qty) + '</div>' +
+          '<div class="cart-row-sub tabular">¥' + it.price + ' × ' + it.qty + ' = ' + fmtYuan(lineCents) + '</div>' +
           '</div>' +
           '<div class="qty-stepper">' +
           '<button type="button" class="step-btn" onclick="changeCartQty(' + idx + ', -1)">−</button>' +
@@ -2962,8 +3124,8 @@
     }
 
     function renderCartPanels(scrollToBottom) {
-      var p = calcPricing(cart, draftPkgMode);
-      document.getElementById('wideCountPill').textContent = p.totalQty + '份 · ' + p.chargeableBoxes + '盒';
+      var p = calcPricing(cart, draftPkgMode, draftBagMode);
+      document.getElementById('wideCountPill').textContent = formatPackSummaryPill(p);
 
       var cartListEl = document.getElementById('wideCartList');
       var prevScroll = cartListEl.scrollTop;
@@ -2971,16 +3133,21 @@
       cartListEl.scrollTop = scrollToBottom ? cartListEl.scrollHeight : prevScroll;
 
       document.getElementById('widePkgSeg').innerHTML = buildPkgSegHtml(draftPkgMode, 'setDraftPkgMode');
+      var bagSegEl = document.getElementById('wideBagSeg');
+      if (bagSegEl) {
+        bagSegEl.innerHTML = buildBagSegHtml(draftBagMode, 'setDraftBagMode');
+        bagSegEl.classList.toggle('hidden', draftPkgMode === 'none');
+      }
       document.getElementById('widePkgDesc').textContent = p.totalQty > 0
         ? ('当前：' + p.pkgText + '（' + fmtYuan(p.pkgCents) + '）')
-        : '盒装自动含袋费（1~3盒小袋，4盒及以上大袋）';
+        : '盒装含袋费（1~3盒小袋，4盒及以上大袋），袋装可随时调袋费';
       document.getElementById('widePkgHint').textContent = '包装 ' + fmtYuan(p.pkgCents);
       document.getElementById('wideBreakdown').textContent = '菜品 ' + fmtYuan(p.dishCents) + ' + 包装 ' + fmtYuan(p.pkgCents);
       document.getElementById('wideTotal').textContent = fmtYuan(p.totalCents);
 
       document.getElementById('narrowDetailBtn').textContent = '明细(' + p.totalQty + ')';
       document.getElementById('narrowTotal').textContent = fmtYuan(p.totalCents);
-      document.getElementById('narrowSub').textContent = (draftPkgMode === 'bag' ? p.pkgText : ('共' + p.chargeableBoxes + '盒')) + ' · 含包装' + fmtYuan(p.pkgCents);
+      document.getElementById('narrowSub').textContent = (p.totalQty > 0 ? p.pkgText : '共0盒') + ' · 包装' + fmtYuan(p.pkgCents);
     }
 
     function renderOrderView() {
@@ -2995,11 +3162,12 @@
     }
 
     function renderCartDrawerBody() {
-      var p = calcPricing(cart, draftPkgMode);
+      var p = calcPricing(cart, draftPkgMode, draftBagMode);
       var html = buildCartListHtml() +
         '<div class="pkg-panel" style="margin-top:12px;">' +
-        '<div class="pkg-top-row"><span class="pkg-label">包装方式</span><span class="pkg-fee-chip tabular">' + fmtYuan(p.pkgCents) + '</span></div>' +
+        '<div class="pkg-top-row"><span class="pkg-label">包装与袋费</span><span class="pkg-fee-chip tabular">' + fmtYuan(p.pkgCents) + '</span></div>' +
         '<div class="pkg-seg">' + buildPkgSegHtml(draftPkgMode, 'setDraftPkgMode') + '</div>' +
+        '<div class="bag-seg' + (draftPkgMode === 'none' ? ' hidden' : '') + '">' + buildBagSegHtml(draftBagMode, 'setDraftBagMode') + '</div>' +
         '<div class="pkg-desc">' + (p.totalQty > 0 ? ('当前：' + p.pkgText + '（' + fmtYuan(p.pkgCents) + '）') : '暂无菜品') + '</div>' +
         '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 2px 2px;">' +
@@ -3011,7 +3179,7 @@
 
     /* ================= 临时菜 ================= */
     function openTempDishModal() {
-      var body = '<div style="display:flex;flex-direction:column;gap:12px;">' +
+      var body = '<div style="display:flex;flex-direction:column;gap:11px;">' +
         '<div class="fg"><label class="fg-label">临时菜名称</label><input id="tmpName" class="fg-input" type="text" placeholder="例如：加一份肉 / 拍黄瓜" /></div>' +
         '<div class="fg"><label class="fg-label">单价 (元)</label><input id="tmpPrice" class="fg-input" type="number" step="0.5" min="0" placeholder="例如：20" /></div>' +
         '<div class="fg"><label class="fg-label">分类</label><select id="tmpCat" class="fg-input">' +
@@ -3019,6 +3187,12 @@
         '<option value="veg" selected>素菜</option>' +
         '<option value="soup">汤类</option>' +
         '<option value="staple">主食</option>' +
+        '</select></div>' +
+        '<div class="fg"><label class="fg-label">默认包装</label><select id="tmpPack" class="fg-input">' +
+        '<option value="box" selected>盒装（另收盒费）</option>' +
+        '<option value="box_free">盒装（已含盒费，计入袋数）</option>' +
+        '<option value="bag_free">袋装（默认免袋费）</option>' +
+        '<option value="bag_paid">袋装（默认收袋费）</option>' +
         '</select></div>' +
         '</div>';
       var foot = '<button type="button" class="m-btn sec" onclick="closeModal()">取消</button><button type="button" class="m-btn primary" onclick="confirmTempDish()">加入订单</button>';
@@ -3029,15 +3203,19 @@
       var name = (document.getElementById('tmpName').value || '').trim();
       var price = Number(document.getElementById('tmpPrice').value);
       var cat = document.getElementById('tmpCat').value || 'veg';
+      var packSel = document.getElementById('tmpPack').value || 'box';
       if (!name) return showToast('请输入临时菜名称');
       if (isNaN(price) || price < 0) return showToast('请输入正确价格');
+      var isBag = packSel === 'bag_free' || packSel === 'bag_paid';
       addToCart({
         id: 'tmp_' + Date.now(),
         name: name,
         price: price,
         cat: cat,
-        boxes: 1,
-        freeBox: false
+        packType: isBag ? 'bag' : 'box',
+        boxes: isBag ? 0 : 1,
+        freeBox: packSel === 'box_free',
+        freeBag: packSel === 'bag_free'
       }, 1);
       closeModal();
       showToast('已添加临时菜：' + name);
@@ -3077,7 +3255,7 @@
     }
 
     function commitSaveOrder(suffix) {
-      var p = calcPricing(cart, draftPkgMode);
+      var p = calcPricing(cart, draftPkgMode, draftBagMode);
       var order = {
         id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         seq: nextOrderSeq(),
@@ -3085,6 +3263,7 @@
         note: draftNote.trim(),
         items: JSON.parse(JSON.stringify(cart)),
         pkgMode: draftPkgMode,
+        bagMode: draftBagMode,
         dishCents: p.dishCents,
         pkgCents: p.pkgCents,
         totalCents: p.totalCents,
@@ -3098,6 +3277,7 @@
       draftPhone = '';
       draftNote = '';
       draftPkgMode = 'box';
+      draftBagMode = 'auto';
       syncDraftInput('phone', '');
       syncDraftInput('note', '');
       updateBadge();
@@ -3149,11 +3329,12 @@
       }
 
       grid.innerHTML = list.map(function (o) {
-        var p = calcPricing(o.items, o.pkgMode || 'box');
+        var p = calcPricing(o.items, o.pkgMode || 'box', o.bagMode || 'auto');
         var itemsHtml = (o.items || []).map(function (it) {
+          var lc = Math.round((Number(it.price) || 0) * 100) * (Number(it.qty) || 0);
           return '<div class="ot-item-row">' +
             '<span class="ot-item-name">' + esc(it.name) + ' × ' + it.qty + '</span>' +
-            '<span class="ot-item-price tabular">¥' + it.price + '×' + it.qty + '=¥' + (it.price * it.qty) + '</span>' +
+            '<span class="ot-item-price tabular">¥' + it.price + '×' + it.qty + '=' + fmtYuan(lc) + '</span>' +
             '</div>';
         }).join('');
 
@@ -3234,11 +3415,13 @@
       if (!o) return;
       editingOrderDraft = JSON.parse(JSON.stringify(o));
       if (!editingOrderDraft.pkgMode) editingOrderDraft.pkgMode = 'box';
+      if (!editingOrderDraft.bagMode) editingOrderDraft.bagMode = 'auto';
       editOrderCat = 'all';
-      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
+      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode, editingOrderDraft.bagMode);
       var bodyHtml = buildEditOrderBodyHtml();
       var footHtml = '<div class="pkg-panel edit-foot-pkg">' +
         '<div class="pkg-seg edit-pkg-seg">' + buildPkgSegHtml(editingOrderDraft.pkgMode, 'setEditPkgMode') + '</div>' +
+        '<div class="bag-seg edit-bag-seg' + (editingOrderDraft.pkgMode === 'none' ? ' hidden' : '') + '">' + buildBagSegHtml(editingOrderDraft.bagMode, 'setEditBagMode') + '</div>' +
         '<div class="pkg-desc edit-pkg-desc">' + p.pkgText + '（' + fmtYuan(p.pkgCents) + '） · 实收 <strong style="color:var(--brand);">' + fmtYuan(p.totalCents) + '</strong></div>' +
         '</div>' +
         '<div class="edit-foot-btns">' +
@@ -3251,6 +3434,13 @@
     function setEditPkgMode(mode) {
       if (!editingOrderDraft) return;
       editingOrderDraft.pkgMode = mode;
+      if (mode === 'none') editingOrderDraft.bagMode = 'auto';
+      updateEditOrderUI(false, false);
+    }
+
+    function setEditBagMode(bm) {
+      if (!editingOrderDraft) return;
+      editingOrderDraft.bagMode = bm;
       updateEditOrderUI(false, false);
     }
 
@@ -3279,8 +3469,10 @@
           name: d.name,
           price: d.price,
           cat: d.cat,
+          packType: d.packType || 'box',
           boxes: d.boxes,
           freeBox: d.freeBox,
+          freeBag: d.freeBag,
           qty: 1
         });
       }
@@ -3336,18 +3528,19 @@
 
     function buildEditOrderBodyHtml() {
       if (!editingOrderDraft) return '';
-      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
+      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode, editingOrderDraft.bagMode || 'auto');
       return '<div class="edit-col-left">' +
         '<div class="edit-top-inputs">' +
         '<input id="editPhone" class="fg-input" style="width:42%;" type="tel" inputmode="numeric" value="' + esc(editingOrderDraft.suffix || '') + '" placeholder="电话尾号" oninput="editingOrderDraft.suffix=this.value" />' +
         '<input id="editNote" class="fg-input" style="flex:1;" type="text" value="' + esc(editingOrderDraft.note || '') + '" placeholder="备注" oninput="editingOrderDraft.note=this.value" />' +
         '</div>' +
         '<div class="edit-items-sec">' +
-        '<div class="edit-sec-title"><span id="editOrderCountTitle">已点菜品（' + p.totalQty + '份 · ' + p.chargeableBoxes + '盒）</span></div>' +
+        '<div class="edit-sec-title"><span id="editOrderCountTitle">已点菜品（' + formatPackSummaryPill(p) + '）</span></div>' +
         '<div id="editOrderItemsList" class="edit-items-list scroll-y">' + buildEditItemsHtml() + '</div>' +
         '</div>' +
         '<div class="pkg-panel edit-pkg-wide">' +
         '<div class="pkg-seg edit-pkg-seg">' + buildPkgSegHtml(editingOrderDraft.pkgMode, 'setEditPkgMode') + '</div>' +
+        '<div class="bag-seg edit-bag-seg' + (editingOrderDraft.pkgMode === 'none' ? ' hidden' : '') + '">' + buildBagSegHtml(editingOrderDraft.bagMode || 'auto', 'setEditBagMode') + '</div>' +
         '<div class="pkg-desc edit-pkg-desc">' + p.pkgText + '（' + fmtYuan(p.pkgCents) + '） · 实收 <strong style="color:var(--brand);">' + fmtYuan(p.totalCents) + '</strong></div>' +
         '</div>' +
         '</div>' +
@@ -3362,10 +3555,10 @@
 
     function updateEditOrderUI(scrollItemsToBottom, rerenderGrid) {
       if (!editingOrderDraft) return;
-      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
+      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode, editingOrderDraft.bagMode || 'auto');
 
       var titleEl = document.getElementById('editOrderCountTitle');
-      if (titleEl) titleEl.textContent = '已点菜品（' + p.totalQty + '份 · ' + p.chargeableBoxes + '盒）';
+      if (titleEl) titleEl.textContent = '已点菜品（' + formatPackSummaryPill(p) + '）';
 
       var listEl = document.getElementById('editOrderItemsList');
       if (listEl) {
@@ -3401,8 +3594,13 @@
       }
 
       var pkgSegHtml = buildPkgSegHtml(editingOrderDraft.pkgMode, 'setEditPkgMode');
+      var bagSegHtml = buildBagSegHtml(editingOrderDraft.bagMode || 'auto', 'setEditBagMode');
       var pkgDescHtml = p.pkgText + '（' + fmtYuan(p.pkgCents) + '） · 实收 <strong style="color:var(--brand);">' + fmtYuan(p.totalCents) + '</strong>';
       document.querySelectorAll('#modalMask .edit-pkg-seg').forEach(function (el) { el.innerHTML = pkgSegHtml; });
+      document.querySelectorAll('#modalMask .edit-bag-seg').forEach(function (el) {
+        el.innerHTML = bagSegHtml;
+        el.classList.toggle('hidden', editingOrderDraft.pkgMode === 'none');
+      });
       document.querySelectorAll('#modalMask .edit-pkg-desc').forEach(function (el) { el.innerHTML = pkgDescHtml; });
     }
 
@@ -3412,7 +3610,7 @@
       }
       var idx = orders.findIndex(function (x) { return x.id === editingOrderDraft.id; });
       if (idx === -1) return;
-      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode);
+      var p = calcPricing(editingOrderDraft.items, editingOrderDraft.pkgMode, editingOrderDraft.bagMode || 'auto');
       editingOrderDraft.suffix = String(editingOrderDraft.suffix || '').trim();
       editingOrderDraft.note = String(editingOrderDraft.note || '').trim();
       editingOrderDraft.dishCents = p.dishCents;
@@ -3742,10 +3940,13 @@
         ctx.textAlign = 'center';
         ctx.fillText(nTxt, leftX + nW / 2, footMidY + 1);
       } else {
+        var kp = calcPricing(o.items, pkgMode, o.bagMode || 'auto');
+        var defTxt = kp.totalBoxes === 0 && kp.bagItemQty > 0 ? '袋装' : '常规盒装';
+        if ((o.bagMode || 'auto') === 'none') defTxt += ' · 免袋';
         ctx.fillStyle = '#94A3B8';
         ctx.font = '600 20px "PingFang SC","Microsoft YaHei",sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('常规盒装', leftX, footMidY + 1);
+        ctx.fillText(defTxt, leftX, footMidY + 1);
       }
 
       ctx.textAlign = 'right';
@@ -3856,12 +4057,15 @@
       document.getElementById('menuManageTitle').textContent = '固定菜谱 (' + menu.length + '道)';
 
       document.getElementById('menuManageList').innerHTML = menu.map(function (d) {
+        var packDesc = d.packType === 'bag'
+          ? (d.freeBag ? '袋装·免袋' : '袋装·收袋')
+          : (d.freeBox ? ('已含盒(' + (d.boxes || 1) + '盒计袋)') : ((d.boxes || 1) + '盒'));
         return '<div class="mm-item">' +
           '<div class="mm-left">' +
           '<span class="cat-dot dot-' + esc(d.cat) + '"></span>' +
           '<div class="mm-info">' +
           '<div class="mm-name">' + esc(d.name) + (d.pinned ? ' <span class="dish-tag pin">置顶</span>' : '') + '</div>' +
-          '<div class="mm-sub">' + (CAT_MAP[d.cat] || '素菜') + ' · ¥' + d.price + ' · ' + (d.freeBox ? '免餐盒' : (d.boxes + '盒')) + '</div>' +
+          '<div class="mm-sub">' + (CAT_MAP[d.cat] || '素菜') + ' · ¥' + d.price + ' · ' + packDesc + '</div>' +
           '</div>' +
           '</div>' +
           '<div class="mm-acts">' +
@@ -3895,8 +4099,22 @@
       renderDishGrid();
     }
 
+    function toggleEdBoxesVisibility() {
+      var sel = document.getElementById('edPack');
+      var wrap = document.getElementById('edBoxesWrap');
+      if (!sel || !wrap) return;
+      var isBag = sel.value === 'bag_free' || sel.value === 'bag_paid';
+      wrap.style.display = isBag ? 'none' : '';
+    }
+
     function openDishEditModal(id) {
       var d = id ? menu.find(function (x) { return x.id === id; }) : null;
+      var curPack = 'box';
+      if (d) {
+        if (d.packType === 'bag') curPack = d.freeBag ? 'bag_free' : 'bag_paid';
+        else curPack = d.freeBox ? 'box_free' : 'box';
+      }
+      var isBagInit = curPack === 'bag_free' || curPack === 'bag_paid';
       var body = '<div style="display:flex;flex-direction:column;gap:10px;">' +
         '<div class="fg"><label class="fg-label">菜品名称</label><input id="edName" class="fg-input" type="text" value="' + esc(d ? d.name : '') + '" /></div>' +
         '<div class="fg"><label class="fg-label">价格 (元)</label><input id="edPrice" class="fg-input" type="number" step="0.5" value="' + (d ? d.price : '') + '" /></div>' +
@@ -3906,9 +4124,13 @@
         '<option value="soup"' + (d && d.cat === 'soup' ? ' selected' : '') + '>汤类</option>' +
         '<option value="staple"' + (d && d.cat === 'staple' ? ' selected' : '') + '>主食</option>' +
         '</select></div>' +
-        '<div class="fg"><label class="fg-label">餐盒数</label><input id="edBoxes" class="fg-input" type="number" min="1" value="' + (d ? d.boxes : 1) + '" /></div>' +
-        '<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-top:4px;">' +
-        '<input id="edFreeBox" type="checkbox"' + (d && d.freeBox ? ' checked' : '') + ' /> 免餐盒费</label>' +
+        '<div class="fg"><label class="fg-label">默认包装方式</label><select id="edPack" class="fg-input" onchange="toggleEdBoxesVisibility()">' +
+        '<option value="box"' + (curPack === 'box' ? ' selected' : '') + '>盒装（另收盒费）</option>' +
+        '<option value="box_free"' + (curPack === 'box_free' ? ' selected' : '') + '>盒装（已含盒费，计入袋数）</option>' +
+        '<option value="bag_free"' + (curPack === 'bag_free' ? ' selected' : '') + '>袋装（默认免袋费）</option>' +
+        '<option value="bag_paid"' + (curPack === 'bag_paid' ? ' selected' : '') + '>袋装（默认收袋费）</option>' +
+        '</select></div>' +
+        '<div id="edBoxesWrap" class="fg" style="' + (isBagInit ? 'display:none;' : '') + '"><label class="fg-label">餐盒数（同时计入算袋子的总盒数）</label><input id="edBoxes" class="fg-input" type="number" min="1" value="' + (d && d.boxes > 0 ? d.boxes : 1) + '" /></div>' +
         '</div>';
       var foot = '<button type="button" class="m-btn sec" onclick="closeModal()">取消</button><button type="button" class="m-btn primary" onclick="saveDishEdit(\'' + esc(id || '') + '\')">保存</button>';
       openModal(d ? '编辑菜品' : '新增菜品', body, foot, false);
@@ -3918,18 +4140,27 @@
       var name = (document.getElementById('edName').value || '').trim();
       var price = Number(document.getElementById('edPrice').value);
       var cat = document.getElementById('edCat').value;
-      var boxes = Math.max(1, parseInt(document.getElementById('edBoxes').value, 10) || 1);
-      var freeBox = document.getElementById('edFreeBox').checked;
+      var packSel = document.getElementById('edPack').value || 'box';
+      var isBag = packSel === 'bag_free' || packSel === 'bag_paid';
+      var boxes = isBag ? 0 : Math.max(1, parseInt(document.getElementById('edBoxes').value, 10) || 1);
+      var freeBox = packSel === 'box_free';
+      var freeBag = packSel === 'bag_free';
       if (!name) return showToast('请输入菜品名称');
       if (isNaN(price) || price < 0) return showToast('请输入正确价格');
 
       if (id) {
         var d = menu.find(function (x) { return x.id === id; });
         if (d) {
-          d.name = name; d.price = price; d.cat = cat; d.boxes = boxes; d.freeBox = freeBox;
+          d.name = name; d.price = price; d.cat = cat;
+          d.packType = isBag ? 'bag' : 'box';
+          d.boxes = boxes; d.freeBox = freeBox; d.freeBag = freeBag;
         }
       } else {
-        menu.push({ id: 'c_' + Date.now(), name: name, price: price, cat: cat, boxes: boxes, freeBox: freeBox, pinned: false });
+        menu.push({
+          id: 'c_' + Date.now(), name: name, price: price, cat: cat,
+          packType: isBag ? 'bag' : 'box', boxes: boxes,
+          freeBox: freeBox, freeBag: freeBag, pinned: false
+        });
       }
       persistMenu();
       closeModal();
@@ -3953,7 +4184,7 @@
     }
 
     function confirmRestoreDefaultMenu() {
-      openModal('恢复默认41道菜', '<div style="font-size:15px;">将恢复为系统内置的 41 道固定菜谱与价格，不影响历史订单。确定继续吗？</div>',
+      openModal('恢复默认48道菜', '<div style="font-size:15px;">将恢复为系统内置的 48 道固定菜谱与价格，不影响历史订单。确定继续吗？</div>',
         '<button type="button" class="m-btn sec" onclick="closeModal()">取消</button><button type="button" class="m-btn danger" onclick="restoreDefaultMenu()">确认恢复</button>', false);
     }
 
@@ -3963,7 +4194,7 @@
       closeModal();
       renderMenuManage();
       renderOrderView();
-      showToast('已恢复默认41道菜');
+      showToast('已恢复默认48道菜');
     }
 
     function exportBackupCode() {
@@ -4100,13 +4331,19 @@
       if (location.protocol === 'file:') {
         return showToast('本地文件模式无需检查更新');
       }
-      if (!swRegistration) {
-        registerOfflineSW();
-        return showToast('正在重新连接离线缓存...');
-      }
-      swRegistration.update().then(function () {
-        refreshOfflineStatus(false);
-        showToast('离线缓存已是最新版本');
+      showToast('正在拉取最新版本...');
+      fetch('./index.html?t=' + Date.now(), { cache: 'no-store' }).then(function (resp) {
+        if (!resp || !resp.ok) throw new Error('net');
+        return caches.open('pos-offline-v1').then(function (cache) {
+          return Promise.all([
+            cache.put('./', resp.clone()),
+            cache.put('./index.html', resp.clone())
+          ]);
+        });
+      }).then(function () {
+        if (swRegistration) swRegistration.update().catch(function () {});
+        showToast('已更新至最新版，正在刷新...');
+        setTimeout(function () { location.reload(); }, 450);
       }).catch(function () {
         refreshOfflineStatus(false);
         showToast('当前离线，继续使用本地缓存');
