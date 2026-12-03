@@ -4978,27 +4978,367 @@
       return html;
     }
 
-    function executeThermalPrint(printHtml, onAfterPrint) {
+    function isIOSStandaloneApp() {
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      return Boolean(isIOS && window.navigator.standalone === true);
+    }
+
+    function executeThermalPrint(printHtml, onAfterPrint, onUnsupportedFallback) {
       var area = document.getElementById('printArea');
       if (!area) return showToast('打印区域未就绪');
       blurActive();
+
+      /* iOS 桌面独立图标（WebClip）系统层直接屏蔽 window.print() 且不报错，直接转热敏小票图供微打使用 */
+      if (isIOSStandaloneApp()) {
+        if (typeof onUnsupportedFallback === 'function') {
+          onUnsupportedFallback();
+        } else {
+          showToast('手机桌面图标不支持直打，请点「厨房图」转微打打印');
+        }
+        return;
+      }
+
       area.innerHTML = printHtml;
-      var done = false;
-      function cleanup() {
-        if (done) return;
-        done = true;
-        window.removeEventListener('afterprint', cleanup);
+      var started = false;
+      var finished = false;
+
+      function onBefore() {
+        started = true;
+      }
+      function onAfter() {
+        if (finished) return;
+        finished = true;
+        window.removeEventListener('beforeprint', onBefore);
+        window.removeEventListener('afterprint', onAfter);
         if (typeof onAfterPrint === 'function') onAfterPrint();
       }
-      window.addEventListener('afterprint', cleanup);
-      setTimeout(function () {
-        try {
-          window.print();
-        } catch (e) {
-          showToast('当前环境不支持直接打印，请点导出图片');
+
+      window.addEventListener('beforeprint', onBefore);
+      window.addEventListener('afterprint', onAfter);
+
+      /* 必须在点击事件同步调用栈内直接触发 window.print()，否则 Safari/WebKit 会因丢失手势拦截 */
+      var t0 = Date.now();
+      var threw = false;
+      try {
+        window.print();
+      } catch (e) {
+        threw = true;
+      }
+      var elapsed = Date.now() - t0;
+
+      if (threw || (!started && elapsed < 150)) {
+        window.removeEventListener('beforeprint', onBefore);
+        window.removeEventListener('afterprint', onAfter);
+        if (typeof onUnsupportedFallback === 'function') {
+          onUnsupportedFallback();
+        } else {
+          showToast('当前环境不支持直接打印，请点「厨房图」保存打印');
         }
-        setTimeout(cleanup, 1200);
-      }, 60);
+        return;
+      }
+
+      setTimeout(onAfter, 800);
+    }
+
+    function renderThermalCanvasTicket(options) {
+      /* 生成纯白底纯黑字 58mm(384px @203dpi) 热敏专用小票图，供手机「微打」App 直接清晰打印 */
+      var W = 384;
+      var padX = 12;
+      var contentW = W - padX * 2;
+      var mCanvas = document.createElement('canvas');
+      var mCtx = mCanvas.getContext('2d');
+      var ops = [];
+      var y = 12;
+
+      ops.push({ type: 'title', text: options.title || '厨房做菜单', h: 38 });
+      y += 38;
+
+      if (options.metaLeft || options.metaRight) {
+        ops.push({ type: 'meta', left: options.metaLeft || '', right: options.metaRight || '', h: 28 });
+        y += 28;
+      }
+
+      if (options.subWrap) {
+        mCtx.font = 'bold 20px "PingFang SC","Microsoft YaHei",sans-serif';
+        var subLines = wrapCanvasText(mCtx, options.subWrap, contentW);
+        var sh = subLines.length * 26 + 10;
+        ops.push({ type: 'subWrap', lines: subLines, h: sh });
+        y += sh;
+      }
+
+      (options.blocks || []).forEach(function (blk) {
+        if (blk.type === 'secHead') {
+          ops.push({ type: 'secHead', left: blk.left, right: blk.right, h: 34 });
+          y += 34;
+        } else if (blk.type === 'orderHead') {
+          ops.push({ type: 'orderHead', left: blk.left, right: blk.right, first: blk.first, h: 36 });
+          y += 36;
+        } else if (blk.type === 'row') {
+          mCtx.font = 'bold 26px "PingFang SC","Microsoft YaHei",sans-serif';
+          var qTxt = '×' + blk.qty;
+          var qW = mCtx.measureText(qTxt).width + 18;
+          var lines = wrapCanvasText(mCtx, blk.name, contentW - qW - 6);
+          var rh = Math.max(38, lines.length * 32 + 8);
+          ops.push({ type: 'row', lines: lines, qty: blk.qty, h: rh });
+          y += rh;
+        } else if (blk.type === 'note') {
+          mCtx.font = 'bold 22px "PingFang SC","Microsoft YaHei",sans-serif';
+          var nLines = wrapCanvasText(mCtx, blk.text, contentW - 16);
+          var nh = nLines.length * 28 + 16;
+          ops.push({ type: 'note', lines: nLines, h: nh });
+          y += nh;
+        }
+      });
+
+      ops.push({ type: 'foot', left: options.footLeft || '', right: options.footRight || '', h: 34 });
+      y += 34 + 14;
+
+      var canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = y;
+      var ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, y);
+      ctx.fillStyle = '#000000';
+      ctx.strokeStyle = '#000000';
+
+      var cy = 12;
+      ops.forEach(function (op) {
+        if (op.type === 'title') {
+          ctx.font = 'bold 28px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(op.text, W / 2, cy + 16);
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + 34);
+          ctx.lineTo(W - padX, cy + 34);
+          ctx.stroke();
+        } else if (op.type === 'meta') {
+          ctx.font = 'bold 20px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(op.left, padX, cy + 13);
+          ctx.textAlign = 'right';
+          ctx.fillText(op.right, W - padX, cy + 13);
+          ctx.save();
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + 26);
+          ctx.lineTo(W - padX, cy + 26);
+          ctx.stroke();
+          ctx.restore();
+        } else if (op.type === 'subWrap') {
+          ctx.font = 'bold 20px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          op.lines.forEach(function (ln, li) {
+            ctx.fillText(ln, padX, cy + 4 + li * 26);
+          });
+          ctx.save();
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + op.h - 2);
+          ctx.lineTo(W - padX, cy + op.h - 2);
+          ctx.stroke();
+          ctx.restore();
+        } else if (op.type === 'secHead') {
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + 3);
+          ctx.lineTo(W - padX, cy + 3);
+          ctx.stroke();
+          ctx.font = 'bold 22px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(op.left, padX, cy + 18);
+          ctx.textAlign = 'right';
+          ctx.fillText(op.right, W - padX, cy + 18);
+          ctx.save();
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + 32);
+          ctx.lineTo(W - padX, cy + 32);
+          ctx.stroke();
+          ctx.restore();
+        } else if (op.type === 'orderHead') {
+          if (!op.first) {
+            ctx.save();
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.beginPath();
+            ctx.moveTo(padX, cy + 2);
+            ctx.lineTo(W - padX, cy + 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.font = 'bold 26px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(op.left, padX, cy + 19);
+          ctx.font = 'bold 19px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(op.right, W - padX, cy + 19);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + 34);
+          ctx.lineTo(W - padX, cy + 34);
+          ctx.stroke();
+        } else if (op.type === 'row') {
+          var midY = cy + op.h / 2;
+          ctx.font = 'bold 26px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          var startY = midY - ((op.lines.length - 1) * 32) / 2;
+          op.lines.forEach(function (ln, li) {
+            ctx.fillText(ln, padX, startY + li * 32);
+          });
+          var qStr = '×' + op.qty;
+          ctx.font = 'bold 26px "PingFang SC","Microsoft YaHei",sans-serif';
+          var qWidth = ctx.measureText(qStr).width;
+          if (op.qty >= 2) {
+            ctx.lineWidth = 2;
+            ctx.strokeRect(W - padX - qWidth - 10, midY - 15, qWidth + 10, 30);
+            ctx.textAlign = 'center';
+            ctx.fillText(qStr, W - padX - (qWidth + 10) / 2, midY + 1);
+          } else {
+            ctx.textAlign = 'right';
+            ctx.fillText(qStr, W - padX, midY + 1);
+          }
+          ctx.save();
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + op.h - 1);
+          ctx.lineTo(W - padX, cy + op.h - 1);
+          ctx.stroke();
+          ctx.restore();
+        } else if (op.type === 'note') {
+          ctx.lineWidth = 2;
+          ctx.strokeRect(padX, cy + 3, contentW, op.h - 6);
+          ctx.font = 'bold 22px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          op.lines.forEach(function (ln, li) {
+            ctx.fillText(ln, padX + 8, cy + 9 + li * 28);
+          });
+        } else if (op.type === 'foot') {
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(padX, cy + 3);
+          ctx.lineTo(W - padX, cy + 3);
+          ctx.stroke();
+          ctx.font = 'bold 19px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(op.left, padX, cy + 19);
+          ctx.textAlign = 'right';
+          ctx.fillText(op.right, W - padX, cy + 19);
+        }
+        cy += op.h;
+      });
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function openSingleThermalImageFallback(o) {
+      var kRes = getOrderKitchenItems(o, kitchenIncludeStaple);
+      var seqNum = o.seq || 1;
+      var totalQty = kRes.items.reduce(function (acc, it) { return acc + (Number(it.qty) || 0); }, 0);
+      var tailTxt = o.suffix ? ('尾号 ' + o.suffix) : '现场单';
+      var blocks = [{ type: 'orderHead', left: '#' + seqNum + '  ' + tailTxt, right: fmtTime(o.createdAt), first: true }];
+      kRes.items.forEach(function (it) {
+        blocks.push({ type: 'row', name: it.name, qty: Number(it.qty) || 1 });
+      });
+      if (o.note) blocks.push({ type: 'note', text: '备注：' + o.note });
+
+      currentTicketDataUrl = renderThermalCanvasTicket({
+        title: kRes.onlyStaple ? '仅主食厨房单' : '厨房做菜单',
+        blocks: blocks,
+        footLeft: getOrderPkgTagText(o),
+        footRight: '共 ' + totalQty + ' 份'
+      });
+      currentTicketFileName = '热敏厨房单_' + seqNum + '号.png';
+      currentTicketBlob = dataUrlToBlob(currentTicketDataUrl);
+
+      openModal(
+        '58mm 热敏小票图（#' + seqNum + '）',
+        '<div style="background:#e9e7e1;padding:10px;border-radius:12px;display:flex;justify-content:center;">' +
+        '<img class="ticket-img" style="max-width:250px;border-radius:4px;" src="' + currentTicketDataUrl + '" alt="' + esc(currentTicketFileName) + '" />' +
+        '</div>' +
+        '<div class="ticket-tip">手机桌面版不支持系统直打，点「保存图片」后进「微打」App 选图即可打印</div>',
+        '<button type="button" class="m-btn primary" onclick="downloadTicketImage()">保存图片 (转微打)</button><button type="button" class="m-btn sec" style="flex:0.6;" onclick="closeModal()">关闭</button>',
+        false
+      );
+      markOrdersPrinted([o.id]);
+    }
+
+    function openBatchThermalImageFallback(selectedOrders) {
+      var data = buildBatchSummaryData(selectedOrders, kitchenIncludeStaple);
+      var m = batchMode || 'both';
+      var titleMap = { both: '厨房汇总+分单', summary: '厨房同菜汇总单', orders: '厨房合并做菜单' };
+      var seqTags = data.sortedOrders.map(function (o) {
+        return '#' + (o.seq || 1) + (o.suffix ? ('(' + o.suffix + ')') : '');
+      }).join(' ');
+
+      var blocks = [];
+      if (m === 'summary' || m === 'both') {
+        blocks.push({ type: 'secHead', left: '【同菜合并汇总】', right: '共' + data.grandTotalQty + '份' });
+        data.mergedList.forEach(function (it) {
+          blocks.push({ type: 'row', name: it.name, qty: it.qty });
+        });
+        if (m === 'summary' && data.orderNotes.length) {
+          data.orderNotes.forEach(function (n) {
+            blocks.push({
+              type: 'note',
+              text: '#' + n.seq + (n.suffix ? ('(' + n.suffix + ')') : '') + '：' + n.note + (n.dishes ? (' [' + n.dishes + ']') : '')
+            });
+          });
+        }
+      }
+      if (m === 'orders' || m === 'both') {
+        if (m === 'both') {
+          blocks.push({ type: 'secHead', left: '【按单分装明细】', right: data.sortedOrders.length + '单' });
+        }
+        data.orderBlocks.forEach(function (blk, idx) {
+          var o = blk.order;
+          var tailTxt = o.suffix ? ('尾号 ' + o.suffix) : '现场单';
+          blocks.push({ type: 'orderHead', left: '#' + (o.seq || 1) + ' ' + tailTxt, right: fmtTime(o.createdAt), first: idx === 0 });
+          blk.items.forEach(function (it) {
+            blocks.push({ type: 'row', name: it.name, qty: Number(it.qty) || 1 });
+          });
+          if (o.note) blocks.push({ type: 'note', text: '备注：' + o.note });
+        });
+      }
+
+      currentTicketDataUrl = renderThermalCanvasTicket({
+        title: titleMap[m] || '厨房合并做菜单',
+        metaLeft: '共 ' + data.sortedOrders.length + ' 单 · ' + data.grandTotalQty + ' 份',
+        metaRight: fmtTime(Date.now()),
+        subWrap: '单号：' + seqTags,
+        blocks: blocks,
+        footLeft: getTodayStr(),
+        footRight: '合打 ' + data.sortedOrders.length + ' 单'
+      });
+      currentTicketFileName = '热敏合并单_' + data.sortedOrders.length + '单.png';
+      currentTicketBlob = dataUrlToBlob(currentTicketDataUrl);
+
+      var idsToMark = selectedOrders.map(function (o) { return o.id; });
+      openModal(
+        '58mm 热敏合并小票图（' + data.sortedOrders.length + '单）',
+        '<div style="background:#e9e7e1;padding:10px;border-radius:12px;display:flex;justify-content:center;">' +
+        '<img class="ticket-img" style="max-width:250px;border-radius:4px;" src="' + currentTicketDataUrl + '" alt="' + esc(currentTicketFileName) + '" />' +
+        '</div>' +
+        '<div class="ticket-tip">手机桌面版不支持系统直打，点「保存图片」后进「微打」App 选图即可打印</div>',
+        '<button type="button" class="m-btn primary" onclick="downloadTicketImage()">保存图片 (转微打)</button><button type="button" class="m-btn sec" style="flex:0.6;" onclick="closeModal()">关闭</button>',
+        false
+      );
+      markOrdersPrinted(idsToMark);
     }
 
     function markOrdersPrinted(idList) {
@@ -5022,6 +5362,8 @@
       var printHtml = buildThermalSingleHtml(o, kitchenIncludeStaple);
       executeThermalPrint(printHtml, function () {
         markOrdersPrinted([o.id]);
+      }, function () {
+        openSingleThermalImageFallback(o);
       });
     }
 
@@ -5167,6 +5509,8 @@
         if (document.getElementById('modalMask').classList.contains('batch-mode')) {
           refreshBatchModalUI();
         }
+      }, function () {
+        openBatchThermalImageFallback(selectedOrders);
       });
     }
 
@@ -5469,6 +5813,8 @@
       var data = buildBatchSummaryData(sel, kitchenIncludeStaple);
       executeThermalPrint(buildThermalBatchHtml(data, batchMode), function () {
         markOrdersPrinted(ids);
+      }, function () {
+        openBatchThermalImageFallback(sel);
       });
     }
 
