@@ -1374,7 +1374,7 @@
 
     .filter-seg {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: #e6e3db;
       border-radius: 9px;
       padding: 3px;
@@ -5129,6 +5129,32 @@
       font-weight: 800;
       line-height: 1.35;
     }
+
+    /* 历史账单按天分组汇总条 */
+    .history-day-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      margin-top: 4px;
+      border-radius: 10px;
+      background: #eae7df;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .history-day-bar:first-child {
+      margin-top: 0;
+    }
+
+    .history-day-amt {
+      color: var(--green);
+      font-size: 13.5px;
+      font-weight: 900;
+    }
   </style>
 </head>
 <body>
@@ -5277,7 +5303,7 @@
               </button>
               <button type="button" id="statPaidCard" class="kpi-card paid" onclick="setOrderFilter('paid')">
                 <div class="kpi-top">
-                  <span id="statPaidCount">已结 0单</span>
+                  <span id="statPaidCount">今日已结 0单</span>
                   <span>›</span>
                 </div>
                 <div id="statPaidAmt" class="kpi-val green tabular">¥0</div>
@@ -5296,7 +5322,8 @@
               <div class="filter-seg">
                 <button type="button" class="filter-btn active" data-filter="unpaid" onclick="setOrderFilter('unpaid')">未结</button>
                 <button type="button" class="filter-btn" data-filter="paid" onclick="setOrderFilter('paid')">已结</button>
-                <button type="button" class="filter-btn" data-filter="all" onclick="setOrderFilter('all')">全部</button>
+                <button type="button" class="filter-btn" data-filter="all" onclick="setOrderFilter('all')">今日</button>
+                <button type="button" class="filter-btn" data-filter="history" onclick="setOrderFilter('history')">历史</button>
               </div>
             </div>
           </div>
@@ -5373,8 +5400,9 @@
               <div class="maint-box">
                 <details>
                   <summary class="maint-summary">数据维护 ▾</summary>
-                  <div style="margin-top: 8px;">
+                  <div style="margin-top: 8px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
                     <button type="button" class="btn-chip danger" onclick="confirmClearTodayOrders()">清空今日订单</button>
+                    <button type="button" class="btn-chip" onclick="confirmClearHistoryOrders()">清空历史记录</button>
                   </div>
                 </details>
               </div>
@@ -5626,6 +5654,23 @@
     function getTodayStr() {
       var d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getDateStrFromTs(ts) {
+      var d = new Date(ts || Date.now());
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function isOrderToday(o) {
+      if (!o || !o.createdAt) return true;
+      return getDateStrFromTs(o.createdAt) === getTodayStr();
+    }
+
+    function fmtOrderTimeLabel(o) {
+      var t = fmtTime(o && o.createdAt);
+      if (isOrderToday(o)) return t;
+      var ds = getDateStrFromTs(o.createdAt);
+      return ds.slice(5) + ' ' + t;
     }
 
     function showToast(msg) {
@@ -6574,17 +6619,17 @@
 
     function renderCheckout() {
       var unpaidOrders = orders.filter(function (o) { return !o.paid; });
-      var paidOrders = orders.filter(function (o) { return o.paid; });
+      var todayPaidOrders = orders.filter(function (o) { return o.paid && isOrderToday(o); });
       var unpaidSum = unpaidOrders.reduce(function (s, o) {
         var p = calcPricing(o.items, o.pkgMode || 'box', { smallBags: o.smallBags, largeBags: o.largeBags, bagMode: o.bagMode });
         return s + p.totalCents;
       }, 0);
-      var paidSum = paidOrders.reduce(function (s, o) { return s + (o.totalCents || 0); }, 0);
+      var todayPaidSum = todayPaidOrders.reduce(function (s, o) { return s + (o.totalCents || 0); }, 0);
 
       document.getElementById('statUnpaidCount').textContent = '未结 ' + unpaidOrders.length + '单';
       document.getElementById('statUnpaidAmt').textContent = fmtYuan(unpaidSum);
-      document.getElementById('statPaidCount').textContent = '已结 ' + paidOrders.length + '单';
-      document.getElementById('statPaidAmt').textContent = fmtYuan(paidSum);
+      document.getElementById('statPaidCount').textContent = '今日已结 ' + todayPaidOrders.length + '单';
+      document.getElementById('statPaidAmt').textContent = fmtYuan(todayPaidSum);
 
       document.getElementById('statUnpaidCard').classList.toggle('active-unpaid', orderFilter === 'unpaid');
       document.getElementById('statPaidCard').classList.toggle('active-paid', orderFilter === 'paid');
@@ -6618,19 +6663,23 @@
       }
 
       var list = orders.filter(function (o) {
+        var todayFlag = isOrderToday(o);
         if (orderFilter === 'unpaid' && o.paid) return false;
-        if (orderFilter === 'paid' && !o.paid) return false;
+        if (orderFilter === 'paid' && (!o.paid || !todayFlag)) return false;
+        if (orderFilter === 'all' && o.paid && !todayFlag) return false;
+        if (orderFilter === 'history' && (!o.paid || todayFlag)) return false;
         if (orderSearch && String(o.suffix || '').indexOf(orderSearch) === -1) return false;
         return true;
       });
 
       var grid = document.getElementById('ordersGrid');
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">暂无符合条件的订单</div>';
+        var emptyTxt = orderFilter === 'history' ? '暂无历史已结订单' : '暂无符合条件的订单';
+        grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">' + emptyTxt + '</div>';
         return;
       }
 
-      grid.innerHTML = list.map(function (o) {
+      function renderOrderCardHtml(o) {
         var p = calcPricing(o.items, o.pkgMode || 'box', {
           smallBags: o.smallBags,
           largeBags: o.largeBags,
@@ -6715,7 +6764,7 @@
           '<div class="ot-id-line">' +
           '<span class="seq-chip' + (o.paid ? ' paid' : '') + '">#' + (o.seq || 1) + '</span>' +
           '<span class="ot-phone-hero">' + (o.suffix ? ('尾号 ' + esc(o.suffix)) : '现场单') + '</span>' +
-          '<span class="ot-time tabular">' + fmtTime(o.createdAt) + '</span>' +
+          '<span class="ot-time tabular">' + fmtOrderTimeLabel(o) + '</span>' +
           '</div>' +
           (metaLineContent ? ('<div class="ot-meta-line">' + metaLineContent + '</div>') : '') +
           '</div>' +
@@ -6746,7 +6795,31 @@
           '</div>' +
           '</div>' +
           '</div>';
-      }).join('');
+      }
+
+      if (orderFilter === 'history') {
+        var dayGroups = [];
+        var dayMap = {};
+        list.forEach(function (o) {
+          var ds = getDateStrFromTs(o.createdAt);
+          if (!dayMap[ds]) {
+            dayMap[ds] = { date: ds, orders: [], sumCents: 0 };
+            dayGroups.push(dayMap[ds]);
+          }
+          dayMap[ds].orders.push(o);
+          dayMap[ds].sumCents += (Number(o.totalCents) || 0);
+        });
+        dayGroups.sort(function (a, b) { return b.date.localeCompare(a.date); });
+        grid.innerHTML = dayGroups.map(function (g) {
+          var bar = '<div class="history-day-bar">' +
+            '<span>📅 ' + esc(g.date) + ' · 共 ' + g.orders.length + ' 单</span>' +
+            '<span class="history-day-amt tabular">营业额 ' + fmtYuan(g.sumCents) + '</span>' +
+            '</div>';
+          return bar + g.orders.map(renderOrderCardHtml).join('');
+        }).join('');
+      } else {
+        grid.innerHTML = list.map(renderOrderCardHtml).join('');
+      }
     }
 
     function confirmSettleOrder(id) {
@@ -6840,19 +6913,36 @@
     }
 
     function confirmClearTodayOrders() {
-      if (!orders.length) return showToast('当前没有订单');
-      openModal('清空今日订单', '<div style="font-size:15px;color:var(--text);">确定清空所有今日订单并将订单编号重置为 #1 吗？</div>',
-        '<button type="button" class="m-btn sec" onclick="closeModal()">取消</button><button type="button" class="m-btn danger" onclick="clearTodayOrders()">确认清空</button>', false);
+      var todayCnt = orders.filter(function (o) { return isOrderToday(o); }).length;
+      if (!todayCnt) return showToast('今天还没有订单');
+      openModal('清空今日订单', '<div style="font-size:15px;color:var(--text);line-height:1.55;">确定清空今天的 <strong>' + todayCnt + '</strong> 笔订单并将今日编号重置为 #1 吗？（昨天及以前的历史记录会保留）</div>',
+        '<button type="button" class="m-btn sec" onclick="closeModal()">取消</button><button type="button" class="m-btn danger" onclick="clearTodayOrders()">确认清空今日</button>', false);
     }
 
     function clearTodayOrders() {
-      orders = [];
+      orders = orders.filter(function (o) { return !isOrderToday(o); });
       persistOrders();
       resetTodaySeq();
       updateBadge();
       renderCheckout();
       closeModal();
-      showToast('已清空今日订单并重置编号');
+      showToast('已清空今日订单并重置编号（历史已保留）');
+    }
+
+    function confirmClearHistoryOrders() {
+      var histCnt = orders.filter(function (o) { return o.paid && !isOrderToday(o); }).length;
+      if (!histCnt) return showToast('暂无历史已结记录');
+      openModal('清空历史记录', '<div style="font-size:15px;color:var(--text);line-height:1.55;">确定清空昨天及以前的 <strong>' + histCnt + '</strong> 笔历史已结订单吗？（不影响今天的订单）</div>',
+        '<button type="button" class="m-btn sec" onclick="closeModal()">取消</button><button type="button" class="m-btn danger" onclick="clearHistoryOrders()">确认清空历史</button>', false);
+    }
+
+    function clearHistoryOrders() {
+      orders = orders.filter(function (o) { return !(o.paid && !isOrderToday(o)); });
+      persistOrders();
+      updateBadge();
+      renderCheckout();
+      closeModal();
+      showToast('已清空历史账单记录');
     }
 
     /* ================= 改单 / 加菜弹窗（含小袋/大袋加减 + 非主食防误触弹窗） ================= */
@@ -8506,8 +8596,8 @@
 
     function getBatchCandidateOrders() {
       return orders.filter(function (o) {
-        if (!batchShowPaid && o.paid) return false;
-        return true;
+        if (!o.paid) return true;
+        return batchShowPaid && isOrderToday(o);
       });
     }
 
