@@ -7897,7 +7897,7 @@
       ctx.textAlign = 'right';
       ctx.fillStyle = '#94A3B8';
       ctx.font = '600 20px -apple-system,monospace,sans-serif';
-      ctx.fillText(getTodayStr() + ' · #' + seqNum, rightX, footMidY + 1);
+      ctx.fillText(getDateStrFromTs(o.createdAt) + ' · #' + seqNum, rightX, footMidY + 1);
 
       currentTicketDataUrl = canvas.toDataURL('image/png');
       currentTicketFileName = '厨房单_' + seqNum + '号_' + (o.suffix ? ('尾号' + o.suffix) : '现场单') + '.png';
@@ -8246,7 +8246,8 @@
 
       return '<div class="tp-ticket">' +
         '<div class="tp-title">' + titleTxt + '</div>' +
-        '<div class="tp-ord-hd"><span>#' + seqNum + '  ' + tailTxt + '</span><span class="tp-ord-time">' + fmtTime(o.createdAt) + '</span></div>' +
+        '<div class="tp-meta"><span>' + esc(getDateStrFromTs(o.createdAt)) + '</span><span>' + fmtTime(o.createdAt) + '</span></div>' +
+        '<div class="tp-ord-hd"><span>#' + seqNum + '  ' + tailTxt + '</span><span class="tp-ord-time">共 ' + totalQty + ' 份</span></div>' +
         rowsHtml +
         '<div class="tp-foot"><span>' + esc(getOrderPkgTagText(o)) + '</span><span>共 ' + totalQty + ' 份</span></div>' +
         noteHtml +
@@ -8367,7 +8368,7 @@
 
       var html = '<div class="tp-ticket">' +
         '<div class="tp-title">' + (titleMap[m] || '厨房出菜单') + '</div>' +
-        '<div class="tp-meta"><span>共 ' + data.grandTotalQty + ' 份菜</span><span>' + fmtTime(Date.now()) + '</span></div>';
+        '<div class="tp-meta"><span>' + esc(getTodayStr()) + ' ' + fmtTime(Date.now()) + '</span><span>共 ' + data.grandTotalQty + ' 份菜</span></div>';
 
       if (m === 'orders') {
         html += data.orderBlocks.map(function (blk, idx) {
@@ -8683,7 +8684,7 @@
       var seqNum = o.seq || 1;
       var totalQty = kRes.items.reduce(function (acc, it) { return acc + (Number(it.qty) || 0); }, 0);
       var tailTxt = o.suffix ? ('尾号 ' + o.suffix) : '现场单';
-      var blocks = [{ type: 'orderHead', left: '#' + seqNum + '  ' + tailTxt, right: fmtTime(o.createdAt), first: true }];
+      var blocks = [{ type: 'orderHead', left: '#' + seqNum + '  ' + tailTxt, right: '共 ' + totalQty + ' 份', first: true }];
       kRes.items.forEach(function (it) {
         blocks.push({ type: 'row', name: getOrderItemKitchenLabel(o, it), qty: Number(it.qty) || 1 });
       });
@@ -8696,6 +8697,8 @@
 
       currentTicketDataUrl = renderThermalCanvasTicket({
         title: '厨房出菜单',
+        metaLeft: getDateStrFromTs(o.createdAt),
+        metaRight: fmtTime(o.createdAt),
         blocks: blocks,
         footLeft: getOrderPkgTagText(o),
         footRight: '共 ' + totalQty + ' 份'
@@ -8748,8 +8751,8 @@
 
       currentTicketDataUrl = renderThermalCanvasTicket({
         title: titleMap[m] || '厨房出菜单',
-        metaLeft: '共 ' + data.grandTotalQty + ' 份菜',
-        metaRight: fmtTime(Date.now()),
+        metaLeft: getTodayStr() + ' ' + fmtTime(Date.now()),
+        metaRight: '共 ' + data.grandTotalQty + ' 份菜',
         blocks: blocks,
         footLeft: getBatchPackInfo(selectedOrders).label,
         footRight: '共 ' + data.grandTotalQty + ' 份'
