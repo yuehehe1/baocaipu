@@ -5293,6 +5293,72 @@
       white-space: nowrap;
       min-width: 0;
     }
+
+    .search-clear-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #d6d3cb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 6px;
+    }
+
+    .search-clear-btn:active {
+      background: #a8a29e;
+    }
+
+    .search-clear-btn.hidden {
+      display: none;
+    }
+
+    .history-drill-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: var(--brand-soft);
+      border: 1.5px solid var(--brand-border);
+    }
+
+    .history-back-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .history-back-btn:active {
+      background: #ffe4dc;
+    }
+
+    .history-drill-info {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -5453,6 +5519,7 @@
                 <div class="field-box" style="flex:1;min-width:0;">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                   <input id="orderSearchInput" type="tel" inputmode="numeric" placeholder="电话尾号" oninput="onOrderSearch(this.value)" />
+                  <button type="button" id="orderSearchClearBtn" class="search-clear-btn hidden" onclick="clearOrderSearch()" aria-label="清空搜索">×</button>
                 </div>
                 <button type="button" id="prepBoardBtn" class="btn-prep-board" onclick="openPrepBoardModal()">配菜划菜</button>
                 <button type="button" id="batchKitchenBtn" class="btn-batch-kitchen" onclick="openBatchKitchenModal()">合并打单</button>
@@ -5692,6 +5759,7 @@
     var historyRetentionDays = 7;
     var historyViewMode = 'date';
     var historyExpandedDays = {};
+    var historyDrillPhone = '';
     var pendingQuickDish = null;
     var pendingEditDish = null;
     var batchSelectedIds = [];
@@ -5852,6 +5920,7 @@
     }
 
     function setHistoryViewMode(mode) {
+      historyDrillPhone = '';
       historyViewMode = mode === 'phone' ? 'phone' : 'date';
       renderCheckout();
     }
@@ -5862,10 +5931,20 @@
     }
 
     function filterHistoryByPhone(suffix) {
-      orderSearch = suffix || '';
+      historyDrillPhone = String(suffix || '').trim();
+      renderCheckout();
+    }
+
+    function exitHistoryPhoneDrill() {
+      historyDrillPhone = '';
+      historyViewMode = 'phone';
+      renderCheckout();
+    }
+
+    function clearOrderSearch() {
+      orderSearch = '';
       var inp = document.getElementById('orderSearchInput');
-      if (inp) inp.value = orderSearch;
-      historyViewMode = 'date';
+      if (inp) inp.value = '';
       renderCheckout();
     }
 
@@ -6806,11 +6885,13 @@
     /* ================= 结账页 ================= */
     function setOrderFilter(f) {
       orderFilter = f;
+      if (f !== 'history') historyDrillPhone = '';
       renderCheckout();
     }
 
     function onOrderSearch(val) {
       orderSearch = val.trim();
+      if (historyDrillPhone) historyDrillPhone = '';
       renderCheckout();
     }
 
@@ -6859,12 +6940,23 @@
         batchBtn.textContent = unprintedUnpaid > 0 ? ('合并打单(' + unprintedUnpaid + ')') : '合并打单';
       }
 
+      var clearSearchBtn = document.getElementById('orderSearchClearBtn');
+      if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !orderSearch);
+
       var list = orders.filter(function (o) {
         var todayFlag = isOrderToday(o);
         if (orderFilter === 'unpaid' && o.paid) return false;
         if (orderFilter === 'paid' && (!o.paid || !todayFlag)) return false;
         if (orderFilter === 'all' && o.paid && !todayFlag) return false;
-        if (orderFilter === 'history' && (!o.paid || todayFlag)) return false;
+        if (orderFilter === 'history') {
+          if (!o.paid) return false;
+          if (historyDrillPhone) {
+            if (String(o.suffix || '').trim() !== historyDrillPhone) return false;
+          } else {
+            /* 没搜尾号时只看昨天及以前；搜了尾号则包含今天已结，确保查到的次数与详单完全一致 */
+            if (!orderSearch && todayFlag) return false;
+          }
+        }
         if (orderSearch && String(o.suffix || '').indexOf(orderSearch) === -1) return false;
         return true;
       });
@@ -6885,7 +6977,7 @@
           '</div>';
       }
 
-      if (orderFilter === 'history' && historyViewMode === 'phone') {
+      if (orderFilter === 'history' && historyViewMode === 'phone' && !historyDrillPhone) {
         /* 按尾号排行：统计近 N 天全部已结订单（含今日已结），方便一眼看出回头客订了几次 */
         var paidAllPeriod = orders.filter(function (o) {
           if (!o.paid) return false;
@@ -7077,6 +7169,7 @@
       if (orderFilter === 'history') {
         var dayGroups = [];
         var dayMap = {};
+        var totalDrillCents = 0;
         list.forEach(function (o) {
           var ds = getDateStrFromTs(o.createdAt);
           if (!dayMap[ds]) {
@@ -7084,14 +7177,28 @@
             dayGroups.push(dayMap[ds]);
           }
           dayMap[ds].orders.push(o);
-          dayMap[ds].sumCents += (Number(o.totalCents) || 0);
+          var amt = Number(o.totalCents) || 0;
+          dayMap[ds].sumCents += amt;
+          totalDrillCents += amt;
         });
         dayGroups.sort(function (a, b) { return b.date.localeCompare(a.date); });
-        var retentionTip = '<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);text-align:center;padding:0 4px 2px;">自动保留近 ' + historyRetentionDays + ' 天已结记录（默认展开最近 2 天，点日期条可展开/收起）</div>';
-        grid.innerHTML = historyToolbarHtml + retentionTip + dayGroups.map(function (g, gIdx) {
-          var isExpanded = Boolean(orderSearch) || (historyExpandedDays[g.date] !== undefined ? historyExpandedDays[g.date] : (gIdx < 2));
+        var topNoticeHtml = '';
+        if (historyDrillPhone) {
+          topNoticeHtml = '<div class="history-drill-bar">' +
+            '<button type="button" class="history-back-btn" onclick="exitHistoryPhoneDrill()">← 返回尾号排行</button>' +
+            '<div class="history-drill-info">' +
+            '<span>尾号 ' + esc(historyDrillPhone) + ' · 近' + historyRetentionDays + '天共 ' + list.length + ' 单</span>' +
+            '<span class="history-day-amt tabular">合计 ' + fmtYuan(totalDrillCents) + '</span>' +
+            '</div>' +
+            '</div>';
+        } else {
+          topNoticeHtml = '<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);text-align:center;padding:0 4px 2px;">自动保留近 ' + historyRetentionDays + ' 天已结记录（默认展开最近 2 天，点日期条可展开/收起）</div>';
+        }
+        grid.innerHTML = historyToolbarHtml + topNoticeHtml + dayGroups.map(function (g, gIdx) {
+          var isExpanded = Boolean(orderSearch || historyDrillPhone) || (historyExpandedDays[g.date] !== undefined ? historyExpandedDays[g.date] : (gIdx < 2));
+          var dayTag = g.date === getTodayStr() ? (g.date + ' (今天)') : g.date;
           var bar = '<button type="button" class="history-day-bar" onclick="toggleHistoryDay(\'' + esc(g.date) + '\')">' +
-            '<span>' + (isExpanded ? '▾ ' : '▸ ') + '📅 ' + esc(g.date) + ' · 共 ' + g.orders.length + ' 单</span>' +
+            '<span>' + (isExpanded ? '▾ ' : '▸ ') + '📅 ' + esc(dayTag) + ' · 共 ' + g.orders.length + ' 单</span>' +
             '<span class="history-day-amt tabular">营业额 ' + fmtYuan(g.sumCents) + '</span>' +
             '</button>';
           return bar + (isExpanded ? g.orders.map(renderOrderCardHtml).join('') : '');
