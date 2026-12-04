@@ -1533,78 +1533,146 @@
       box-shadow: none;
     }
 
-    /* 2) 已叫取饭 / 已装好等顾客来拿：同款高级蓝灰顶栏 + 清爽极浅灰白高清菜品区 + 柔和灰催取键 */
+    /* 2) 已叫取饭 / 已装好等顾客来拿：明快招财暖金顶栏 + 纯白高清卡片底 + 保持原版清爽中性按钮（红配金喜庆大气） */
     .order-ticket.is-ready-pickup.is-called-state {
-      background: #f5f7fa;
-      border-color: #c6cfd9;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+      border-color: #f0cf8e;
+      box-shadow: 0 3px 10px rgba(232, 152, 24, 0.10);
     }
 
     .order-ticket.is-ready-pickup.is-called-state .ot-head {
-      background: linear-gradient(135deg, #667589 0%, #566477 100%);
+      background: linear-gradient(135deg, #f2a422 0%, #de8610 100%);
+    }
+
+    .order-ticket.is-ready-pickup.is-called-state .prep-badge.called {
+      background: #ffffff;
+      color: #b86706;
+      border-color: transparent;
     }
 
     .order-ticket.is-ready-pickup.is-called-state .ot-items {
       background: #ffffff;
-      border-color: #dce3ec;
-    }
-
-    .order-ticket.is-ready-pickup.is-called-state .btn-chip {
-      background: #e7ebf0;
-      color: #334155;
-    }
-
-    .order-ticket.is-ready-pickup.is-called-state .btn-chip.print {
-      background: #e7ebf0;
-      color: #1e293b;
-    }
-
-    .order-ticket.is-ready-pickup.is-called-state .btn-chip.danger {
-      background: #fbe7e7;
-      color: #b91c1c;
+      border-color: #f2e4c8;
     }
 
     .order-ticket.is-ready-pickup.is-called-state .btn-call-act.called {
-      background: #edf1f6;
-      color: #334155;
-      border-color: #c5cedb;
+      background: #fffaf0;
+      color: #b46208;
+      border-color: #f0ca82;
     }
 
-    /* 3) 已催取（2次及以上，重点关注）：暖琥珀顶栏 + 清爽暖白菜品区 */
+    /* 3) 已催取（2次及以上，重点关注）：亮眼朱玫红顶栏 + 纯白高清菜品区 */
     .order-ticket.is-ready-pickup.is-urged-state {
-      background: #fffcf5;
-      border-color: #e6c387;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.09);
+      background: #ffffff;
+      border-color: #f0b3c2;
+      box-shadow: 0 3px 10px rgba(217, 56, 90, 0.10);
     }
 
     .order-ticket.is-ready-pickup.is-urged-state .ot-head {
-      background: linear-gradient(135deg, #d97706 0%, #c06005 100%);
+      background: linear-gradient(135deg, #df3c60 0%, #c6264a 100%);
+    }
+
+    .order-ticket.is-ready-pickup.is-urged-state .prep-badge.urged {
+      background: #ffffff;
+      color: #be2446;
+      border-color: transparent;
     }
 
     .order-ticket.is-ready-pickup.is-urged-state .ot-items {
       background: #ffffff;
-      border-color: #efe0c2;
+      border-color: #f3d5dd;
     }
 
     .order-ticket.is-ready-pickup.is-urged-state .btn-call-act.urged {
-      background: #fffbeb;
-      color: #9a3412;
-      border-color: #f3c677;
+      background: #fff3f6;
+      color: #be2446;
+      border-color: #f0b3c2;
     }
 
     .ot-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 9px;
     }
 
     .ot-badges {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ot-id-line {
+      display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
+    }
+
+    .ot-phone-hero {
+      font-size: 16px;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .order-ticket.is-ready-pickup .ot-phone-hero {
+      color: #ffffff;
+    }
+
+    .ot-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ot-printed-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      padding: 1px 4px;
+    }
+
+    .ot-printed-dot::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .ot-printed-dot.is-printed {
+      color: #0e7490;
+    }
+
+    .ot-printed-dot.is-printed::before {
+      background: #06b6d4;
+    }
+
+    .order-ticket.is-ready-pickup .ot-printed-dot {
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .order-ticket.is-ready-pickup .ot-printed-dot::before {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .order-ticket.is-ready-pickup .ot-printed-dot.is-printed {
+      color: #ffffff;
+    }
+
+    .order-ticket.is-ready-pickup .ot-printed-dot.is-printed::before {
+      background: #ffffff;
     }
 
     .seq-chip {
@@ -3554,16 +3622,16 @@
       box-shadow: 0 3px 10px rgba(232, 74, 39, 0.08);
     }
 
-    /* 已叫取饭后：整条顶栏切换为高级蓝灰色，下方保持洁白高清 */
+    /* 已叫取饭后：整条顶栏切换为金桔暖金，与结账页完全统一 */
     .prep-alloc-card.is-ready.is-called-bag {
-      border-color: #c5cedb;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      border-color: #f0cf8e;
+      box-shadow: 0 3px 10px rgba(232, 152, 24, 0.10);
     }
 
-    /* 已催取（2次及以上）：顶栏切换为暖琥珀色 */
+    /* 已催取（2次及以上）：顶栏切换为朱玫红，与结账页完全统一 */
     .prep-alloc-card.is-ready.is-urged-bag {
-      border-color: #e6c387;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.08);
+      border-color: #f0b3c2;
+      box-shadow: 0 3px 10px rgba(217, 56, 90, 0.10);
     }
 
     .prep-ready-head {
@@ -3577,11 +3645,11 @@
     }
 
     .prep-alloc-card.is-ready.is-called-bag .prep-ready-head {
-      background: linear-gradient(135deg, #667589 0%, #566477 100%);
+      background: linear-gradient(135deg, #f2a422 0%, #de8610 100%);
     }
 
     .prep-alloc-card.is-ready.is-urged-bag .prep-ready-head {
-      background: linear-gradient(135deg, #d97706 0%, #c06005 100%);
+      background: linear-gradient(135deg, #df3c60 0%, #c6264a 100%);
     }
 
     .prep-ready-id-wrap {
@@ -3629,12 +3697,12 @@
 
     .prep-ready-pill.called {
       background: #ffffff;
-      color: #334155;
+      color: #b86706;
     }
 
     .prep-ready-pill.urged {
       background: #ffffff;
-      color: #b45309;
+      color: #be2446;
     }
 
     .prep-ready-body {
@@ -3646,7 +3714,7 @@
     }
 
     .prep-alloc-card.is-ready.is-called-bag .prep-ready-body {
-      background: #fafbfd;
+      background: #ffffff;
     }
 
     .prep-ready-items {
@@ -3670,8 +3738,8 @@
     }
 
     .prep-alloc-card.is-ready.is-called-bag .prep-ready-item-chip {
-      background: #f1f4f8;
-      border-color: #dde3ec;
+      background: #fffcf5;
+      border-color: #f2e4c8;
     }
 
     .prep-ready-item-chk {
@@ -3720,21 +3788,21 @@
       background: #ffe6dc;
     }
 
-    /* 点完叫取饭后变成图4同款柔和浅灰质感按钮 */
+    /* 点完叫取饭后与结账页统一为暖金描边质感，再催转为朱玫红描边 */
     .prep-call-action.is-called {
-      background: #f1f4f8;
-      color: #334155;
-      border: 1.5px solid #cfd7e3;
+      background: #fffaf0;
+      color: #b46208;
+      border: 1.5px solid #f0ca82;
     }
 
     .prep-call-action.is-called:active {
-      background: #e4eaf2;
+      background: #fef3dc;
     }
 
     .prep-alloc-card.is-ready.is-urged-bag .prep-call-action.is-called {
-      background: #fffbeb;
-      color: #9a3412;
-      border-color: #f3c677;
+      background: #fff3f6;
+      color: #be2446;
+      border-color: #f0b3c2;
     }
 
     .prep-pack-done-btn {
@@ -3754,16 +3822,37 @@
       background: #eae7df;
     }
 
-    /* ☆ 配菜中等菜卡（内凹浅暖灰 + 虚线边框 + 进度条 + flex-shrink:0） */
+    /* ☆ 配菜中等菜卡（紧凑高效版：去掉重复大横条，刚出菜置顶卡片+首位绿标，一屏轻松看4~5袋） */
     .prep-alloc-card.is-waiting {
+      position: relative;
       flex-shrink: 0;
-      background: #f7f5f0;
-      border: 1.5px dashed #d5d0c4;
+      background: #ffffff;
+      border: 1px dashed #d6d2c8;
       border-radius: 11px;
-      padding: 8.5px 10px;
+      padding: 7.5px 9.5px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5.5px;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    /* 刚出锅分配到这袋时：自动置顶 + 洁白底 + 左侧细翠绿竖条 + 柔和浅绿细框 */
+    .prep-alloc-card.is-waiting.is-just-updated {
+      background: #ffffff;
+      border: 1.5px solid #8fd1b5;
+      padding-left: 12.5px;
+      box-shadow: 0 3px 10px rgba(14, 165, 114, 0.09);
+    }
+
+    .prep-alloc-card.is-waiting.is-just-updated::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background: #10b981;
     }
 
     .prep-alloc-card-top {
@@ -3782,28 +3871,36 @@
     }
 
     .prep-wait-id {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #4b5563;
-      background: #e7e4dc;
-      padding: 1.5px 7px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #181a20;
+      background: #f2f0ea;
+      padding: 1.5px 7.5px;
       border-radius: 5.5px;
       white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .prep-alloc-card.is-waiting.is-just-updated .prep-wait-id {
+      background: #1e242c;
+      color: #ffffff;
     }
 
     .prep-bag-mini {
       font-size: 11px;
-      font-weight: 700;
-      padding: 1.5px 6px;
-      border-radius: 5px;
-      background: #ffffff;
-      color: #6b7280;
-      border: 1px solid #e2dfd7;
+      font-weight: 800;
+      padding: 1.5px 6.5px;
+      border-radius: 5.5px;
+      background: #faf6ef;
+      color: #785a32;
+      border: 1px solid #e9decb;
       white-space: nowrap;
     }
 
     .prep-bag-mini.small {
-      color: #6b7280;
+      background: #f5f6f8;
+      color: #475569;
+      border-color: #e2e6ec;
     }
 
     .prep-bag-mini.none {
@@ -3814,40 +3911,100 @@
 
     .prep-wait-frac {
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       color: #64748b;
       white-space: nowrap;
     }
 
+    .prep-rem-one {
+      color: #d94826;
+      font-weight: 900;
+      background: #fff2ed;
+      padding: 0.5px 5px;
+      border-radius: 4px;
+    }
+
     .prep-wait-progress {
       width: 100%;
-      height: 4px;
+      height: 3px;
       border-radius: 99px;
-      background: #e2dfd6;
+      background: #eeebe3;
       overflow: hidden;
     }
 
     .prep-wait-progress-fill {
       height: 100%;
       border-radius: 99px;
-      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+      background: #34b888;
       transition: width 0.2s ease;
     }
 
-    .prep-alloc-dishes {
-      font-size: 12.5px;
-      font-weight: 800;
+    /* 袋内已装胶囊：刚出锅的菜自动排第一位并带小巧绿标，零重复省高度 */
+    .prep-wait-done-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .prep-wait-sec-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8b919e;
+      flex-shrink: 0;
+    }
+
+    .prep-wait-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6.5px;
+      border-radius: 5.5px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      background: #f6f5f1;
+      border: 1px solid #e7e4dc;
       color: #334155;
-      line-height: 1.4;
-      word-break: break-all;
+    }
+
+    .prep-wait-chip.is-rice {
+      background: #fbf8f1;
+      border-color: #ece2cf;
+      color: #6b5431;
+    }
+
+    .prep-wait-chip.is-new {
+      background: #eaf8f1;
+      border-color: #8fd1b5;
+      color: #0b5d44;
+      font-weight: 900;
+    }
+
+    .prep-new-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 0.5px 4.5px;
+      border-radius: 4px;
+      background: #10b981;
+      color: #ffffff;
+      line-height: 1.25;
+      flex-shrink: 0;
     }
 
     .prep-alloc-missing {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #8b919e;
-      line-height: 1.35;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.42;
+      padding-top: 4.5px;
+      border-top: 1px dashed #e9e6de;
       word-break: break-all;
+    }
+
+    .prep-alloc-missing-lbl {
+      color: #94a3b8;
+      font-weight: 700;
     }
 
     .prep-alloc-note {
@@ -4400,9 +4557,9 @@
     }
 
     .prep-ord-card.is-called {
-      background: #edf1f5;
-      border: 1.5px solid #c5cedb;
-      box-shadow: 0 1px 5px rgba(15, 23, 42, 0.05);
+      background: #fffdf7;
+      border: 1.5px solid #f0cf8e;
+      box-shadow: 0 2px 8px rgba(232, 152, 24, 0.08);
     }
 
     .prep-ord-card.is-called::before {
@@ -4412,12 +4569,13 @@
       top: 0;
       bottom: 0;
       width: 4px;
-      background: var(--green);
+      background: #e89515;
     }
 
     .prep-ord-card.is-urged {
-      background: #f8f2e6;
-      border: 1.5px solid #e6c58b;
+      background: #fff9fa;
+      border: 1.5px solid #f0b3c2;
+      box-shadow: 0 2px 8px rgba(217, 56, 90, 0.08);
     }
 
     .prep-ord-card.is-urged::before {
@@ -4427,7 +4585,7 @@
       top: 0;
       bottom: 0;
       width: 4px;
-      background: #d97706;
+      background: #d93458;
     }
 
     .prep-ord-rem-tag {
@@ -4461,13 +4619,15 @@
     }
 
     .prep-missing-bar.called {
-      color: #065f46;
-      background: #dff5eb;
+      color: #b46208;
+      background: #fff6e0;
+      border: 1px solid #f2d59b;
     }
 
     .prep-missing-bar.urged {
-      color: #92400e;
-      background: #fef3c7;
+      color: #be2446;
+      background: #fff0f4;
+      border: 1px solid #f2bcc9;
     }
 
     .prep-ord-note {
@@ -4573,6 +4733,401 @@
       .prep-side-col {
         width: 340px;
       }
+    }
+
+    /* ================= 13. 统一叫取饭与催取工作台（双栏极简高效率版） ================= */
+    .call-board-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .call-col {
+      background: #faf9f6;
+      border: 1px solid #e6e3db;
+      border-radius: 13px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .call-col.ready-col {
+      background: #fffcfa;
+      border-color: #f0d7cb;
+    }
+
+    .call-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .call-col-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .call-col-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .call-col-dot.ready { background: var(--brand); }
+    .call-col-dot.called { background: #e89515; }
+
+    .call-col-cnt {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 99px;
+      background: #ece9e2;
+      color: #57534e;
+    }
+
+    .call-col.ready-col .call-col-cnt {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .call-col-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .call-col-empty {
+      padding: 28px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 叫取饭专属卡片：尾号绝对主角，去掉花哨多色冲突 */
+    .call-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e4e1d8;
+      border-radius: 12px;
+      padding: 12px 13px 11px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .call-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background: var(--brand);
+    }
+
+    .call-card.is-called {
+      background: #ffffff;
+      border-color: #f0cf8e;
+    }
+
+    .call-card.is-called::before {
+      background: #e89515;
+    }
+
+    .call-card.is-urged {
+      background: #fffafb;
+      border-color: #f0b3c2;
+    }
+
+    .call-card.is-urged::before {
+      background: #d93458;
+    }
+
+    .call-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .call-card-id {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .call-seq-tag {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #f2f0ea;
+      color: #475569;
+    }
+
+    .call-card.is-ready .call-seq-tag {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .call-tail-hero {
+      font-size: 19px;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .call-pkg-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6.5px;
+      border-radius: 5px;
+      background: #f5f4f0;
+      color: #64748b;
+      border: 1px solid #e7e4dc;
+      white-space: nowrap;
+    }
+
+    .call-card-price {
+      font-size: 18px;
+      font-weight: 900;
+      color: #181a20;
+    }
+
+    .call-card.is-ready .call-card-price {
+      color: var(--brand);
+    }
+
+    .call-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: #fffaf0;
+      border: 1px solid #f2d59b;
+      font-size: 12px;
+      font-weight: 800;
+      color: #b46208;
+    }
+
+    .call-card.is-urged .call-status-row {
+      background: #fff2f5;
+      border-color: #f2bcc9;
+      color: #be2446;
+    }
+
+    .call-dishes-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+
+    .call-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #ebe8e0;
+    }
+
+    .call-time-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .call-card-btns {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .call-btn-primary {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #ee5835 0%, #df421f 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(232, 74, 39, 0.22);
+    }
+
+    .call-btn-primary:active {
+      opacity: 0.9;
+    }
+
+    .call-btn-urge {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: #f4f6f8;
+      border: 1px solid #d5dce4;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .call-btn-urge:active {
+      background: #e9edf2;
+    }
+
+    .call-card.is-called .call-btn-urge {
+      background: #fffaf0;
+      border-color: #f0ca82;
+      color: #b46208;
+    }
+
+    .call-card.is-urged .call-btn-urge {
+      background: #fff3f6;
+      border-color: #f0b3c2;
+      color: #be2446;
+    }
+
+    .call-btn-settle-ghost {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: #f5f4f0;
+      border: 1px solid #dedad0;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .call-btn-settle-ghost:active {
+      background: #eae7df;
+    }
+
+    .call-btn-settle {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: #0ea572;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .call-btn-settle:active {
+      opacity: 0.9;
+    }
+
+    @media (min-width: 720px) {
+      .call-board-split {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    /* ================= 14. 防报重：出单状态可切换、重打降级与合并打单分区提醒 ================= */
+    .ot-printed-dot {
+      border-radius: 6px;
+      padding: 2px 7px;
+      background: #f5f4f0;
+      border: 1px dashed #cbd5e1;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .ot-printed-dot.is-printed {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      color: #0e7490;
+      font-weight: 800;
+    }
+
+    .order-ticket.is-ready-pickup .ot-printed-dot {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .order-ticket.is-ready-pickup .ot-printed-dot.is-printed {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+    }
+
+    .btn-chip.reprinted {
+      background: #f1f0ec;
+      color: #64748b;
+      border: 1px solid #e2dfd7;
+    }
+
+    .batch-sec-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand);
+      padding: 2px 2px 1px;
+      margin-top: 2px;
+    }
+
+    .batch-sec-hd.printed {
+      color: #94a3b8;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .batch-order-row.is-printed-row {
+      background: #f7f6f2;
+      border-color: #e6e3db;
+      opacity: 0.76;
+    }
+
+    .batch-order-row.is-printed-row.selected {
+      opacity: 1;
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+
+    .batch-order-row.is-printed-row.selected .batch-box-mark {
+      background: #d97706;
+      border-color: #d97706;
+    }
+
+    .batch-dup-warn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
     }
   </style>
 </head>
@@ -4973,6 +5528,7 @@
     var batchMode = 'summary';
     var batchPackOverride = null;
     var batchShowPaid = false;
+    var pendingPrintConfirmIds = [];
     var kitchenIncludeStaple = false;
     var K_PREP_ALLOC = 'pos_prep_alloc_v1';
     var prepTab = 'dish';
@@ -6110,9 +6666,14 @@
           }
         }
 
+        var printedTimeStr = o.printedAt ? (' ' + fmtTime(o.printedAt)) : '';
         var printedChipHtml = o.printed
-          ? '<span class="printed-chip is-printed">✓ 已出单</span>'
-          : (!o.paid ? '<span class="printed-chip unprinted">未出单</span>' : '');
+          ? '<span class="ot-printed-dot is-printed">已出单' + printedTimeStr + '</span>'
+          : (!o.paid ? '<span class="ot-printed-dot">未出单</span>' : '');
+
+        var statusChipHtml = o.paid
+          ? '<span class="status-chip paid">已结</span>'
+          : (orderFilter === 'all' ? '<span class="status-chip">未结</span>' : '');
 
         var itemsHtml = (o.items || []).map(function (it, idx) {
           var q = Math.max(1, Number(it.qty) || 1);
@@ -6147,15 +6708,16 @@
           }
         }
 
+        var metaLineContent = statusChipHtml + prepBadgeHtml + printedChipHtml;
         return '<div class="' + ticketCls + '">' +
           '<div class="ot-head">' +
           '<div class="ot-badges">' +
+          '<div class="ot-id-line">' +
           '<span class="seq-chip' + (o.paid ? ' paid' : '') + '">#' + (o.seq || 1) + '</span>' +
-          '<span class="phone-chip">' + (o.suffix ? ('尾号 ' + esc(o.suffix)) : '现场单') + '</span>' +
-          '<span class="status-chip' + (o.paid ? ' paid' : '') + '">' + (o.paid ? '已结' : '未结') + '</span>' +
-          printedChipHtml +
-          prepBadgeHtml +
+          '<span class="ot-phone-hero">' + (o.suffix ? ('尾号 ' + esc(o.suffix)) : '现场单') + '</span>' +
           '<span class="ot-time tabular">' + fmtTime(o.createdAt) + '</span>' +
+          '</div>' +
+          (metaLineContent ? ('<div class="ot-meta-line">' + metaLineContent + '</div>') : '') +
           '</div>' +
           '<div class="ot-price-col">' +
           '<div class="ot-total tabular' + (o.paid ? ' paid' : '') + '">' + fmtYuan(p.totalCents) + '</div>' +
@@ -6168,7 +6730,9 @@
           (o.note ? '<div class="ot-note" style="cursor:pointer;" onclick="openQuickNoteModal(\'' + o.id + '\')"><span class="ot-note-tag">备注</span><span class="ot-note-text">' + esc(o.note) + '</span></div>' : '') +
           '<div class="ot-actions">' +
           '<div class="ot-act-left">' +
-          '<button type="button" class="btn-chip print" onclick="printSingleKitchenOrder(\'' + o.id + '\')">打印厨房单</button>' +
+          (o.printed
+            ? '<button type="button" class="btn-chip reprinted" onclick="printSingleKitchenOrder(\'' + o.id + '\')">重打</button>'
+            : '<button type="button" class="btn-chip print" onclick="printSingleKitchenOrder(\'' + o.id + '\')">打印厨房单</button>') +
           '<button type="button" class="btn-chip" onclick="exportKitchenTicket(\'' + o.id + '\')">厨房图</button>' +
           (!o.paid ? '<button type="button" class="btn-chip" onclick="openEditOrderModal(\'' + o.id + '\')">改单/加菜</button>' : '') +
           (!o.paid ? '<button type="button" class="btn-chip" onclick="openQuickNoteModal(\'' + o.id + '\')">改备注</button>' : '') +
@@ -6567,12 +7131,40 @@
       document.querySelectorAll('#modalMask .edit-pkg-desc').forEach(function (el) { el.innerHTML = pkgDescHtml; });
     }
 
+    function getOrderItemsSignature(o) {
+      var list = (o && o.items) ? o.items : [];
+      return list.map(function (it) {
+        return String(it.name || '') + ':' + (Number(it.qty) || 0) + ':' + String(it.note || '').trim();
+      }).join('|') + '||' + String((o && o.note) || '').trim();
+    }
+
+    function resetOrderPrintedAfterEdit(orderId) {
+      var o = orders.find(function (x) { return x.id === orderId; });
+      if (!o) { closeConfirmModal(); return; }
+      o.printed = false;
+      o.printedAt = null;
+      persistOrders();
+      closeConfirmModal();
+      renderCheckout();
+      if (document.getElementById('modalMask').classList.contains('batch-mode')) {
+        refreshBatchModalUI();
+      }
+      if (document.getElementById('modalMask').classList.contains('prep-mode')) {
+        refreshPrepBoardUI();
+      }
+      showToast('已重置 #' + (o.seq || 1) + ' 为未出单，可重新报厨房');
+    }
+
     function saveEditedOrder() {
       if (!editingOrderDraft || !editingOrderDraft.items.length) {
         return showToast('订单内至少保留一道菜');
       }
       var idx = orders.findIndex(function (x) { return x.id === editingOrderDraft.id; });
       if (idx === -1) return;
+      var oldOrder = orders[idx];
+      var wasPrinted = Boolean(oldOrder && oldOrder.printed);
+      var oldSig = getOrderItemsSignature(oldOrder);
+
       var p = getEditOrderPricing();
       editingOrderDraft.suffix = String(editingOrderDraft.suffix || '').trim();
       editingOrderDraft.note = String(editingOrderDraft.note || '').trim();
@@ -6581,13 +7173,30 @@
       editingOrderDraft.totalCents = p.totalCents;
       editingOrderDraft.pkgText = p.pkgText;
       if (!getOrderPrepStats(editingOrderDraft).allDone) editingOrderDraft.packed = false;
+
+      var newSig = getOrderItemsSignature(editingOrderDraft);
+      var savedId = editingOrderDraft.id;
+      var savedSeq = editingOrderDraft.seq || 1;
+      var savedTail = editingOrderDraft.suffix ? ('尾号 ' + esc(editingOrderDraft.suffix)) : '现场单';
+
       orders[idx] = editingOrderDraft;
       persistOrders();
       editingOrderDraft = null;
       closeModal();
       updateBadge();
       renderCheckout();
-      showToast('订单修改已保存');
+
+      if (wasPrinted && oldSig !== newSig) {
+        var body = '<div style="font-size:14.5px;color:var(--text);line-height:1.6;">' +
+          '<strong>#' + savedSeq + ' ' + savedTail + '</strong> 此前已出过厨房单，刚才修改了菜品或备注。' +
+          '<div style="font-size:13px;color:var(--text-sub);margin-top:6px;">是否重置为<strong>「未出单」</strong>以便重新报给厨房？（若只是口头告诉了厨房，点保持即可）</div>' +
+          '</div>';
+        var foot = '<button type="button" class="m-btn sec" onclick="closeConfirmModal()">保持已出单</button>' +
+          '<button type="button" class="m-btn primary" onclick="resetOrderPrintedAfterEdit(\'' + esc(savedId) + '\')">重置为未出单</button>';
+        openConfirmModal('已出单订单有改动', body, foot);
+      } else {
+        showToast('订单修改已保存');
+      }
     }
 
     /* ================= 2x 高清厨房做菜单导出 ================= */
@@ -6744,7 +7353,7 @@
       }
 
       var rightX = cardX + cardW - innerPad;
-      var tagTxt = onlyStaple ? '仅主食单' : '厨房做菜单';
+      var tagTxt = '厨房出菜单';
       ctx.font = 'bold 18px "PingFang SC","Microsoft YaHei",sans-serif';
       var tagW = ctx.measureText(tagTxt).width + 24;
       drawRoundRect(ctx, rightX - tagW, headMidY - 30, tagW, 30, 8);
@@ -6926,7 +7535,7 @@
       currentTicketBlob = dataUrlToBlob(currentTicketDataUrl);
 
       openModal(
-        '厨房做菜单（#' + seqNum + (suffixTxt ? (' ' + suffixTxt) : '') + '）',
+        '厨房出菜单（#' + seqNum + (suffixTxt ? (' ' + suffixTxt) : '') + '）',
         '<img class="ticket-img" src="' + currentTicketDataUrl + '" alt="' + esc(currentTicketFileName) + '" />' +
         '<div class="ticket-tip">手机点「保存图片」存相册/发微信，电脑点「打印」直出 58mm 小票</div>',
         '<button type="button" class="m-btn primary" onclick="downloadTicketImage()">保存图片</button><button type="button" class="m-btn sec" onclick="printSingleKitchenOrder(\'' + esc(o.id) + '\')">打印</button><button type="button" class="m-btn sec" style="flex:0.55;" onclick="closeModal()">关闭</button>',
@@ -7246,7 +7855,7 @@
       var seqNum = o.seq || 1;
       var totalQty = items.reduce(function (acc, it) { return acc + (Number(it.qty) || 0); }, 0);
       var tailTxt = o.suffix ? ('尾号 ' + esc(o.suffix)) : '现场单';
-      var titleTxt = kRes.onlyStaple ? '仅主食厨房单' : '厨房做菜单';
+      var titleTxt = '厨房出菜单';
 
       var rowsHtml = items.map(function (it) {
         var q = Number(it.qty) || 1;
@@ -7383,12 +7992,12 @@
 
       var m = mode || 'summary';
       var titleMap = {
-        summary: '厨房合并做菜单',
-        orders: '厨房合打明细(仅菜品)'
+        summary: '厨房出菜单',
+        orders: '厨房出菜单'
       };
 
       var html = '<div class="tp-ticket">' +
-        '<div class="tp-title">' + (titleMap[m] || '厨房合并做菜单') + '</div>' +
+        '<div class="tp-title">' + (titleMap[m] || '厨房出菜单') + '</div>' +
         '<div class="tp-meta"><span>共 ' + data.grandTotalQty + ' 份菜</span><span>' + fmtTime(Date.now()) + '</span></div>';
 
       if (m === 'orders') {
@@ -7505,7 +8114,7 @@
       var noteOps = [];
       var y = 12;
 
-      ops.push({ type: 'title', text: options.title || '厨房做菜单', h: 38 });
+      ops.push({ type: 'title', text: options.title || '厨房出菜单', h: 38 });
       y += 38;
 
       if (options.metaLeft || options.metaRight) {
@@ -7717,7 +8326,7 @@
       }
 
       currentTicketDataUrl = renderThermalCanvasTicket({
-        title: kRes.onlyStaple ? '仅主食厨房单' : '厨房做菜单',
+        title: '厨房出菜单',
         blocks: blocks,
         footLeft: getOrderPkgTagText(o),
         footRight: '共 ' + totalQty + ' 份'
@@ -7731,16 +8340,17 @@
         '<img class="ticket-img" style="max-width:250px;border-radius:4px;" src="' + currentTicketDataUrl + '" alt="' + esc(currentTicketFileName) + '" />' +
         '</div>' +
         '<div class="ticket-tip">手机桌面版不支持系统直打，点「保存图片」后进「微打」App 选图即可打印</div>',
-        '<button type="button" class="m-btn primary" onclick="downloadTicketImage()">保存图片 (转微打)</button><button type="button" class="m-btn sec" style="flex:0.6;" onclick="closeModal()">关闭</button>',
+        '<button type="button" class="m-btn primary" onclick="downloadTicketImage()">保存图片 (转微打)</button>' +
+        (!o.printed ? '<button type="button" class="m-btn green" onclick="askConfirmPrinted([\'' + esc(o.id) + '\'])">确认已出单</button>' : '') +
+        '<button type="button" class="m-btn sec" style="flex:0.55;" onclick="closeModal()">关闭</button>',
         false
       );
-      markOrdersPrinted([o.id]);
     }
 
     function openBatchThermalImageFallback(selectedOrders) {
       var data = buildBatchSummaryData(selectedOrders, kitchenIncludeStaple);
       var m = batchMode || 'summary';
-      var titleMap = { summary: '厨房合并做菜单', orders: '厨房合打明细(仅菜品)' };
+      var titleMap = { summary: '厨房出菜单', orders: '厨房出菜单' };
 
       var blocks = [];
       if (m === 'orders') {
@@ -7768,7 +8378,7 @@
       }
 
       currentTicketDataUrl = renderThermalCanvasTicket({
-        title: titleMap[m] || '厨房合并做菜单',
+        title: titleMap[m] || '厨房出菜单',
         metaLeft: '共 ' + data.grandTotalQty + ' 份菜',
         metaRight: fmtTime(Date.now()),
         blocks: blocks,
@@ -7785,39 +8395,110 @@
         '<img class="ticket-img" style="max-width:250px;border-radius:4px;" src="' + currentTicketDataUrl + '" alt="' + esc(currentTicketFileName) + '" />' +
         '</div>' +
         '<div class="ticket-tip">手机桌面版不支持系统直打，点「保存图片」后进「微打」App 选图即可打印</div>',
-        '<button type="button" class="m-btn primary" onclick="downloadTicketImage()">保存图片 (转微打)</button><button type="button" class="m-btn sec" style="flex:0.6;" onclick="closeModal()">关闭</button>',
+        '<button type="button" class="m-btn primary" onclick="downloadTicketImage()">保存图片 (转微打)</button>' +
+        '<button type="button" class="m-btn green" onclick="askConfirmPrinted(window._lastFallbackBatchIds || [])">确认已出单</button>' +
+        '<button type="button" class="m-btn sec" style="flex:0.55;" onclick="closeModal()">关闭</button>',
         false
       );
-      markOrdersPrinted(idsToMark);
+      window._lastFallbackBatchIds = idsToMark;
     }
 
     function markOrdersPrinted(idList) {
       var changed = false;
       var markedSeqs = [];
+      var newlyPrintedSet = {};
       (idList || []).forEach(function (id) {
         var o = orders.find(function (x) { return x.id === id; });
         if (o) {
-          markedSeqs.push('#' + (o.seq || 1));
           if (!o.printed) {
             o.printed = true;
             o.printedAt = Date.now();
+            markedSeqs.push('#' + (o.seq || 1));
+            newlyPrintedSet[o.id] = true;
             changed = true;
           }
         }
       });
       if (changed) {
+        /* 同步取消勾选刚确认出单的订单，防止留在合并打单勾选栏里触发误重打 */
+        batchSelectedIds = batchSelectedIds.filter(function (id) { return !newlyPrintedSet[id]; });
         persistOrders();
         renderCheckout();
+        if (document.getElementById('modalMask').classList.contains('batch-mode')) {
+          refreshBatchModalUI();
+        }
+        if (document.getElementById('modalMask').classList.contains('prep-mode')) {
+          refreshPrepBoardUI();
+        }
         showToast(markedSeqs.length === 1 ? ('✓ 已出单（' + markedSeqs[0] + '）') : ('✓ 已出单（共 ' + markedSeqs.length + ' 单）'));
       }
     }
 
-    function printSingleKitchenOrder(orderId) {
+    function askConfirmPrinted(idList) {
+      var unprinted = [];
+      (idList || []).forEach(function (id) {
+        var o = orders.find(function (x) { return x.id === id; });
+        if (o && !o.printed) unprinted.push(o);
+      });
+      if (!unprinted.length) return;
+      pendingPrintConfirmIds = unprinted.map(function (o) { return o.id; });
+      var chips = unprinted.map(function (o) {
+        return '#' + (o.seq || 1) + (o.suffix ? (' 尾号' + esc(o.suffix)) : ' 现场单');
+      }).join('、');
+      var body = '<div style="font-size:14.5px;color:var(--text);line-height:1.6;">' +
+        '打印窗口已关闭，以下订单是否已成功出纸？' +
+        '<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--surface-warm);border:1px solid var(--border);font-size:13.5px;font-weight:800;color:var(--text);">' + chips + '</div>' +
+        '<div style="font-size:12px;color:var(--text-muted);margin-top:7px;">如果刚才点了取消没出纸，点「没打」即可保持未出单，防止漏报。</div>' +
+        '</div>';
+      var foot = '<button type="button" class="m-btn sec" onclick="cancelPendingPrinted()">没打，保持未出单</button>' +
+        '<button type="button" class="m-btn primary" onclick="confirmPendingPrinted()">✓ 已成功出纸</button>';
+      openConfirmModal('确认已出单？', body, foot);
+    }
+
+    function confirmPendingPrinted() {
+      var ids = pendingPrintConfirmIds.slice();
+      pendingPrintConfirmIds = [];
+      closeConfirmModal();
+      markOrdersPrinted(ids);
+    }
+
+    function cancelPendingPrinted() {
+      pendingPrintConfirmIds = [];
+      closeConfirmModal();
+      showToast('已保持未出单状态');
+    }
+
+    function printSingleKitchenOrder(orderId, forceReprint) {
       var o = orders.find(function (x) { return x.id === orderId; });
       if (!o) return showToast('订单不存在');
+      if (o.printed && !forceReprint) {
+        var tail = o.suffix ? ('尾号 ' + esc(o.suffix)) : '现场单';
+        var tStr = o.printedAt ? ('于 ' + fmtTime(o.printedAt) + ' ') : '';
+        var body = '<div style="font-size:14.5px;color:var(--text);line-height:1.6;">' +
+          '<strong>#' + (o.seq || 1) + ' ' + tail + '</strong> 已' + tStr + '出过厨房单，确认要重复补打吗？' +
+          '<div style="font-size:12.5px;color:var(--text-sub);margin-top:6px;">提醒：补打请告知厨房避免做重。</div>' +
+          '</div>';
+        var foot = '<button type="button" class="m-btn sec" onclick="closeConfirmModal()">取消</button>' +
+          '<button type="button" class="m-btn primary" onclick="closeConfirmModal();printSingleKitchenOrder(\'' + esc(o.id) + '\', true)">确认补打</button>';
+        openConfirmModal('防重打提醒', body, foot);
+        return;
+      }
       var printHtml = buildThermalSingleHtml(o, kitchenIncludeStaple);
       executeThermalPrint(printHtml, function () {
-        markOrdersPrinted([o.id]);
+        if (!o.printed) {
+          askConfirmPrinted([o.id]);
+        } else {
+          o.printedAt = Date.now();
+          persistOrders();
+          renderCheckout();
+          if (document.getElementById('modalMask').classList.contains('batch-mode')) {
+            refreshBatchModalUI();
+          }
+          if (document.getElementById('modalMask').classList.contains('prep-mode')) {
+            refreshPrepBoardUI();
+          }
+          showToast('已补打 #' + (o.seq || 1));
+        }
       }, function () {
         openSingleThermalImageFallback(o);
       });
@@ -7845,10 +8526,11 @@
       if (unprintedUnpaid.length > 0) {
         batchSelectedIds = unprintedUnpaid.map(function (o) { return o.id; });
       } else if (unpaid.length > 0) {
-        batchSelectedIds = unpaid.map(function (o) { return o.id; });
+        /* 全部未结订单均已出单时，默认不勾选，避免习惯性点打印导致整批报重 */
+        batchSelectedIds = [];
       } else {
         batchShowPaid = true;
-        batchSelectedIds = orders.slice(0, 5).map(function (o) { return o.id; });
+        batchSelectedIds = [];
       }
 
       var foot = '<button type="button" class="m-btn sec" onclick="exportBatchKitchenImage()">导出汇总图</button>' +
@@ -7876,22 +8558,48 @@
           '</div>'
         : '<div class="batch-rice-strip none"><span>🍚 当前勾选订单不需要大米</span></div>';
 
-      var listHtml = candidates.length ? candidates.map(function (o) {
+      function buildBatchRowHtml(o) {
         var checked = Boolean(idSet[o.id]);
         var kRes = getOrderKitchenItems(o, kitchenIncludeStaple);
         var dishText = kRes.items.map(function (it) { return getOrderItemKitchenLabel(o, it) + '×' + it.qty; }).join('、');
-        var remNotes = getOrderCombinedNoteLines(o, kRes.items); var noteTag = remNotes.length ? (' · 备注:' + remNotes.join('；')) : '';
-        return '<button type="button" class="batch-order-row' + (checked ? ' selected' : '') + '" onclick="toggleBatchOrder(\'' + esc(o.id) + '\')">' +
+        var remNotes = getOrderCombinedNoteLines(o, kRes.items);
+        var noteTag = remNotes.length ? (' · 备注:' + remNotes.join('；')) : '';
+        var pTag = o.printed ? (' [已出单' + (o.printedAt ? (' ' + fmtTime(o.printedAt)) : '') + ']') : '';
+        var rowCls = 'batch-order-row' + (o.printed ? ' is-printed-row' : '') + (checked ? ' selected' : '');
+        return '<button type="button" class="' + rowCls + '" onclick="toggleBatchOrder(\'' + esc(o.id) + '\')">' +
           '<span class="batch-box-mark">' + (checked ? '✓' : '') + '</span>' +
           '<div class="batch-order-info">' +
           '<div class="batch-order-top">' +
-          '<span>#' + (o.seq || 1) + ' ' + (o.suffix ? ('尾号' + esc(o.suffix)) : '现场单') + (o.printed ? ' [已出单]' : '') + (o.paid ? ' [已结]' : '') + '</span>' +
+          '<span>#' + (o.seq || 1) + ' ' + (o.suffix ? ('尾号' + esc(o.suffix)) : '现场单') + pTag + (o.paid ? ' [已结]' : '') + '</span>' +
           '<span class="tabular" style="font-size:11px;color:var(--text-muted);">' + fmtTime(o.createdAt) + '</span>' +
           '</div>' +
           '<div class="batch-order-dishes">' + esc(dishText + noteTag) + '</div>' +
           '</div>' +
           '</button>';
-      }).join('') : '<div class="empty-state" style="padding:18px 8px;">暂无未结订单，可勾选「含已结」查看历史单</div>';
+      }
+
+      var unprintedCandidates = candidates.filter(function (o) { return !o.printed; });
+      var printedCandidates = candidates.filter(function (o) { return o.printed; });
+      var listHtml = '';
+      if (!candidates.length) {
+        listHtml = '<div class="empty-state" style="padding:18px 8px;">暂无未结订单，可勾选「含已结」查看历史单</div>';
+      } else {
+        if (unprintedCandidates.length) {
+          listHtml += '<div class="batch-sec-hd"><span>待出单（' + unprintedCandidates.length + '单）</span><span>新单自动勾选</span></div>' +
+            unprintedCandidates.map(buildBatchRowHtml).join('');
+        }
+        if (printedCandidates.length) {
+          listHtml += '<div class="batch-sec-hd printed"><span>已出单 · 防重打（' + printedCandidates.length + '单）</span><span>已报厨房</span></div>' +
+            printedCandidates.map(buildBatchRowHtml).join('');
+        }
+      }
+
+      var selectedPrinted = selectedOrders.filter(function (o) { return o.printed; });
+      var dupWarnHtml = selectedPrinted.length > 0
+        ? '<div class="batch-dup-warn">⚠️ 注意：已勾选 ' + selectedPrinted.length + ' 笔已出单（' +
+          selectedPrinted.map(function (o) { return '#' + (o.seq || 1); }).join('、') +
+          '），请确认避免报重！</div>'
+        : '';
 
       var data = buildBatchSummaryData(selectedOrders, kitchenIncludeStaple);
       var batchPack = getBatchPackInfo(selectedOrders);
@@ -7925,6 +8633,7 @@
         '<button type="button" class="batch-pack-btn' + (batchPack.key === 'dinein' ? ' active' : '') + '" onclick="setBatchPackOverride(\'dinein\')">堂食</button>' +
         '</div>' +
         '</div>' +
+        dupWarnHtml +
         '<div class="batch-preview-tray scroll-y">' +
         '<div id="batchPaperSim" class="batch-paper-sim">' + previewHtml + '</div>' +
         '</div>' +
@@ -7981,17 +8690,29 @@
       refreshBatchModalUI();
     }
 
-    function printBatchKitchenOrders() {
+    function printBatchKitchenOrders(forceReprint) {
       var selectedOrders = getBatchSelectedOrders();
       if (!selectedOrders.length) return showToast('请先勾选至少 1 笔订单');
+      var alreadyPrinted = selectedOrders.filter(function (o) { return o.printed; });
+      if (alreadyPrinted.length > 0 && !forceReprint) {
+        var dupChips = alreadyPrinted.map(function (o) {
+          return '#' + (o.seq || 1) + (o.suffix ? (' 尾号' + esc(o.suffix)) : ' 现场单');
+        }).join('、');
+        var body = '<div style="font-size:14.5px;color:var(--text);line-height:1.6;">' +
+          '当前合并单中包含 <strong>' + alreadyPrinted.length + ' 笔已出过单</strong>的订单：' +
+          '<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;font-size:13.5px;font-weight:800;color:#b91c1c;">' + dupChips + '</div>' +
+          '<div style="font-size:12.5px;color:var(--text-sub);margin-top:7px;">确认要一起重复补打吗？如只需打新单，请点取消并点「未出单」快速勾选。</div>' +
+          '</div>';
+        var foot = '<button type="button" class="m-btn sec" onclick="closeConfirmModal()">取消</button>' +
+          '<button type="button" class="m-btn primary" onclick="closeConfirmModal();printBatchKitchenOrders(true)">确认继续打印</button>';
+        openConfirmModal('合并打单防报重提醒', body, foot);
+        return;
+      }
       var data = buildBatchSummaryData(selectedOrders, kitchenIncludeStaple);
       var printHtml = buildThermalBatchHtml(data, batchMode);
       var idsToMark = selectedOrders.map(function (o) { return o.id; });
       executeThermalPrint(printHtml, function () {
-        markOrdersPrinted(idsToMark);
-        if (document.getElementById('modalMask').classList.contains('batch-mode')) {
-          refreshBatchModalUI();
-        }
+        askConfirmPrinted(idsToMark);
       }, function () {
         openBatchThermalImageFallback(selectedOrders);
       });
@@ -8002,7 +8723,7 @@
       if (!selectedOrders.length) return showToast('请先勾选至少 1 笔订单');
       var data = buildBatchSummaryData(selectedOrders, kitchenIncludeStaple);
       var m = batchMode || 'summary';
-      var titleMap = { summary: '厨房合并做菜单', orders: '厨房合打做菜单' };
+      var titleMap = { summary: '厨房出菜单', orders: '厨房出菜单' };
 
       var dpr = 2;
       var W = 720;
@@ -8020,7 +8741,7 @@
 
       /* 简洁抬头：仅标题 + 总份数 */
       var headH = 82;
-      drawOps.push({ type: 'header', h: headH, title: titleMap[m] || '厨房合并做菜单' });
+      drawOps.push({ type: 'header', h: headH, title: titleMap[m] || '厨房出菜单' });
       curH += headH;
 
       var qtyColW = 116;
@@ -8224,15 +8945,30 @@
       window._lastBatchIds = idsSnapshot;
     }
 
-    function printBatchFromSnapshot() {
+    function printBatchFromSnapshot(forceReprint) {
       var ids = window._lastBatchIds || batchSelectedIds || [];
       var idSet = {};
       ids.forEach(function (id) { idSet[id] = true; });
       var sel = orders.filter(function (o) { return idSet[o.id]; });
       if (!sel.length) return showToast('订单列表为空');
+      var alreadyPrinted = sel.filter(function (o) { return o.printed; });
+      if (alreadyPrinted.length > 0 && !forceReprint) {
+        var dupChips = alreadyPrinted.map(function (o) {
+          return '#' + (o.seq || 1) + (o.suffix ? (' 尾号' + esc(o.suffix)) : ' 现场单');
+        }).join('、');
+        var body = '<div style="font-size:14.5px;color:var(--text);line-height:1.6;">' +
+          '当前汇总单中包含 <strong>' + alreadyPrinted.length + ' 笔已出过单</strong>的订单：' +
+          '<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;font-size:13.5px;font-weight:800;color:#b91c1c;">' + dupChips + '</div>' +
+          '<div style="font-size:12.5px;color:var(--text-sub);margin-top:7px;">确认要继续重复补打吗？补打请告知厨房避免做重。</div>' +
+          '</div>';
+        var foot = '<button type="button" class="m-btn sec" onclick="closeConfirmModal()">取消</button>' +
+          '<button type="button" class="m-btn primary" onclick="closeConfirmModal();printBatchFromSnapshot(true)">确认继续打印</button>';
+        openConfirmModal('合并打单防报重提醒', body, foot);
+        return;
+      }
       var data = buildBatchSummaryData(sel, kitchenIncludeStaple);
       executeThermalPrint(buildThermalBatchHtml(data, batchMode), function () {
-        markOrdersPrinted(ids);
+        askConfirmPrinted(ids);
       }, function () {
         openBatchThermalImageFallback(sel);
       });
@@ -8538,6 +9274,7 @@
       if (!o) return;
       o.packed = true;
       persistOrders();
+      renderCheckout();
       if (document.getElementById('modalMask').classList.contains('prep-mode')) {
         refreshPrepBoardUI();
       }
@@ -8549,6 +9286,7 @@
       if (!o) return;
       o.packed = false;
       persistOrders();
+      renderCheckout();
       if (document.getElementById('modalMask').classList.contains('prep-mode')) {
         refreshPrepBoardUI();
       }
@@ -8569,6 +9307,7 @@
       }
       readyUnpacked.forEach(function (o) { o.packed = true; });
       persistOrders();
+      renderCheckout();
       if (document.getElementById('modalMask').classList.contains('prep-mode')) {
         refreshPrepBoardUI();
       }
@@ -8667,16 +9406,23 @@
       var o = orders.find(function (x) { return x.id === orderId; });
       if (!o) return;
       var tail = o.suffix ? ('尾号 ' + o.suffix) : '现场单';
+      var curNote = String(o.note || '').trim();
       var body = '<form autocomplete="off" onsubmit="event.preventDefault();saveQuickNote(\'' + esc(o.id) + '\');" style="display:flex;flex-direction:column;gap:10px;">' +
-        '<div class="fg"><label class="fg-label">配菜 / 厨房备注（如：排骨差1份 / 先拿走2个菜）</label>' +
-        '<input id="quickNoteInput" class="fg-input" type="text" autocomplete="off" value="' + esc(o.note || '') + '" placeholder="输入备注，留空则清除备注" /></div>' +
+        '<div class="fg"><label class="fg-label">订单备注（如：不要辣 / 少油少盐 / 不要葱蒜）</label>' +
+        '<input id="quickNoteInput" class="fg-input" type="text" autocomplete="off" value="' + esc(curNote) + '" placeholder="输入备注，留空则清除备注" /></div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'差1个菜在炒\')">+ 差1个菜在炒</button>' +
-        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'已电话叫取\')">+ 已电话叫取</button>' +
-        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'先取走部分\')">+ 先取走部分</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'不要辣\')">不要辣</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'微辣\')">微辣</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'不要葱蒜\')">不要葱蒜</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'不要香菜\')">不要香菜</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'少油少盐\')">少油少盐</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'清淡\')">清淡</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'多汤\')">多汤</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'分开装\')">分开装</button>' +
+        '<button type="button" class="batch-mini-btn" onclick="appendQuickNoteTag(\'多双筷子\')">多双筷子</button>' +
         '</div>' +
         '</form>';
-      var foot = '<button type="button" class="m-btn sec" onclick="closeConfirmModal()">取消</button>' +
+      var foot = (curNote ? '<button type="button" class="m-btn sec" style="flex:0.7;" onclick="clearQuickNote(\'' + esc(o.id) + '\')">清除</button>' : '<button type="button" class="m-btn sec" onclick="closeConfirmModal()">取消</button>') +
         '<button type="button" class="m-btn primary" onclick="saveQuickNote(\'' + esc(o.id) + '\')">保存备注</button>';
       openConfirmModal('备注（#' + (o.seq || 1) + ' ' + tail + '）', body, foot);
       setTimeout(function () {
@@ -8689,7 +9435,14 @@
       var inp = document.getElementById('quickNoteInput');
       if (!inp) return;
       var cur = (inp.value || '').trim();
-      inp.value = cur ? (cur + '；' + tag) : tag;
+      if (cur.indexOf(tag) !== -1) return;
+      inp.value = cur ? (cur + '、' + tag) : tag;
+    }
+
+    function clearQuickNote(orderId) {
+      var inp = document.getElementById('quickNoteInput');
+      if (inp) inp.value = '';
+      saveQuickNote(orderId);
     }
 
     function saveQuickNote(orderId) {
@@ -8910,7 +9663,7 @@
     }
 
     function serveAllRice() {
-      var batchId = 'b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      var batchId = 'br_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
       var count = 0;
       var safety = 0;
       while (safety < 100) {
@@ -9099,28 +9852,72 @@
         }).join('');
       }
 
-      /* 2) 下半区：配菜中 · 内凹浅灰虚线进度卡 */
+      /* 2) 下半区：配菜中 · 还在等（刚出锅袋自动置顶 + 合并单行省空间 + 一键全出大米不高亮刷屏 + 差1醒目提醒） */
       var waitHtml = '';
       if (waitingBags.length > 0) {
-        waitHtml += '<div class="prep-zone-hd wait-zone"><span><span class="prep-zone-dot"></span>配菜中 · 还在等 (' + waitingBags.length + '袋)</span><span>差菜自动汇总</span></div>';
-        waitHtml += waitingBags.map(function (entry) {
+        var lastBatchId = prepDispatchLog.length ? prepDispatchLog[prepDispatchLog.length - 1].batchId : '';
+        var isBulkRiceBatch = Boolean(lastBatchId && lastBatchId.indexOf('br_') === 0);
+        var justByOrder = {};
+        if (lastBatchId && !isBulkRiceBatch) {
+          for (var li = prepDispatchLog.length - 1; li >= 0; li--) {
+            var st = prepDispatchLog[li];
+            if (st.batchId !== lastBatchId) break;
+            if (!justByOrder[st.orderId]) justByOrder[st.orderId] = { itemCounts: {}, orderList: [] };
+            var itemKey = String(st.itemIdx);
+            if (!justByOrder[st.orderId].itemCounts[itemKey]) {
+              justByOrder[st.orderId].itemCounts[itemKey] = 0;
+              justByOrder[st.orderId].orderList.push(st.itemIdx);
+            }
+            justByOrder[st.orderId].itemCounts[itemKey] += 1;
+          }
+        }
+
+        /* 刚收到出锅菜的袋子自动浮到「配菜中」最前面，眼睛不用往下翻 */
+        var sortedWaiting = waitingBags.slice().sort(function (a, b) {
+          var aJust = Boolean(justByOrder[a.order.id]);
+          var bJust = Boolean(justByOrder[b.order.id]);
+          if (aJust !== bJust) return aJust ? -1 : 1;
+          return (Number(a.order.seq) || 0) - (Number(b.order.seq) || 0);
+        });
+
+        waitHtml += '<div class="prep-zone-hd wait-zone"><span><span class="prep-zone-dot"></span>配菜中 · 还在等 (' + sortedWaiting.length + '袋)</span><span>刚出菜自动置顶</span></div>';
+        waitHtml += sortedWaiting.map(function (entry) {
           var o = entry.order;
           var ps = entry.ps;
           var bag = getOrderBagSummary(o);
           var tail = o.suffix ? (' ' + esc(o.suffix)) : ' 现场';
           var pct = ps.totalQty > 0 ? Math.min(100, Math.round((ps.doneQty / ps.totalQty) * 100)) : 0;
 
-          var doneParts = [];
+          var justRec = justByOrder[o.id] || null;
+          var isJustUpdated = Boolean(justRec && justRec.orderList.length > 0);
+          var newChipsHtml = [];
+          var normalChipsHtml = [];
           var missingParts = [];
           var flavorInfo = analyzeOrderFlavors(o);
+
           (o.items || []).forEach(function (it, idx) {
             var q = Math.max(1, Number(it.qty) || 1);
             var dq = getItemDoneQty(it);
             var effFlavor = flavorInfo.flavors[idx] || '';
             var noteTag = effFlavor ? ('(' + effFlavor + ')') : '';
+            var isRice = isRiceItem(it);
+            var justCnt = (justRec && justRec.itemCounts[String(idx)]) ? justRec.itemCounts[String(idx)] : 0;
+
             if (dq > 0) {
-              if (dq < q) doneParts.push(it.name + noteTag + '(' + dq + '/' + q + ')');
-              else doneParts.push(it.name + noteTag + (dq > 1 ? ('×' + dq) : ''));
+              var qtyStr = dq < q ? ('(' + dq + '/' + q + ')') : (dq > 1 ? ('×' + dq) : '');
+              if (justCnt > 0) {
+                var newTagTxt = justCnt > 1 ? ('刚出+' + justCnt) : '刚出';
+                newChipsHtml.push(
+                  '<span class="prep-wait-chip is-new">' +
+                  '<span class="prep-new-badge">' + newTagTxt + '</span>' +
+                  '<span>' + esc(it.name + noteTag + qtyStr) + '</span>' +
+                  '</span>'
+                );
+              } else {
+                var chipLabel = (isRice ? '🍚 ' : '✓ ') + it.name + noteTag + qtyStr;
+                var chipCls = 'prep-wait-chip' + (isRice ? ' is-rice' : '');
+                normalChipsHtml.push('<span class="' + chipCls + '">' + esc(chipLabel) + '</span>');
+              }
             }
             if (dq < q) {
               var remQ = q - dq;
@@ -9129,21 +9926,26 @@
           });
 
           var bagChipCls = 'prep-bag-mini' + (bag.kind === 'small' ? ' small' : (bag.kind === 'none' ? ' none' : ''));
+          var bagText = bag.label;
+          var remHtml = ps.remQty === 1
+            ? '<span class="prep-rem-one">差1</span>'
+            : ('差' + ps.remQty);
+
           var orderNoteHtml = flavorInfo.remainingOrderNotes.length
             ? '<div class="prep-alloc-note">整单备注：' + esc(flavorInfo.remainingOrderNotes.join('；')) + '</div>'
             : '';
 
-          return '<div class="prep-alloc-card is-waiting">' +
+          return '<div class="prep-alloc-card is-waiting' + (isJustUpdated ? ' is-just-updated' : '') + '">' +
             '<div class="prep-alloc-card-top">' +
             '<div class="prep-alloc-id-wrap">' +
             '<span class="prep-wait-id">#' + (o.seq || 1) + tail + '</span>' +
-            '<span class="' + bagChipCls + '">' + esc(bag.label) + '</span>' +
+            '<span class="' + bagChipCls + '">' + esc(bagText) + '</span>' +
             '</div>' +
-            '<span class="prep-wait-frac tabular">' + ps.doneQty + '/' + ps.totalQty + ' · 余' + ps.remQty + '</span>' +
+            '<span class="prep-wait-frac tabular">已装 ' + ps.doneQty + '/' + ps.totalQty + ' · ' + remHtml + '</span>' +
             '</div>' +
             '<div class="prep-wait-progress"><div class="prep-wait-progress-fill" style="width:' + pct + '%;"></div></div>' +
-            '<div class="prep-alloc-dishes">已装：' + esc(doneParts.join('、')) + '</div>' +
-            '<div class="prep-alloc-missing">等菜：' + esc(missingParts.join('、')) + '</div>' +
+            '<div class="prep-wait-done-wrap"><span class="prep-wait-sec-lbl">袋内：</span>' + newChipsHtml.concat(normalChipsHtml).join('') + '</div>' +
+            '<div class="prep-alloc-missing"><span class="prep-alloc-missing-lbl">还等：</span>' + esc(missingParts.join('、')) + '</div>' +
             orderNoteHtml +
             '</div>';
         }).join('');
@@ -9468,49 +10270,42 @@
           }).join('') +
           '</div></div>';
       } else {
-        /* 第3页：专门的「📞 叫取饭与催取工作台」 */
-        var callSectionsHtml = '';
-
-        if (readyToCallOrders.length > 0) {
-          callSectionsHtml += '<div class="prep-sec-label" style="color:var(--brand);"><span>● 菜已配齐 · 请打电话叫取饭（' + readyToCallOrders.length + '单）</span></div>' +
-            '<div class="prep-grid" style="margin-bottom:12px;">' +
-            readyToCallOrders.map(function (o) {
+        /* 第3页：专门的「📞 叫取饭与催取工作台」（左右双栏极简大气版：左待叫 · 右已叫等取） */
+        var leftReadyCards = readyToCallOrders.length
+          ? readyToCallOrders.map(function (o) {
               var tail = o.suffix ? ('尾号 ' + esc(o.suffix)) : '现场单';
               var p = calcPricing(o.items, o.pkgMode || 'box', { smallBags: o.smallBags, largeBags: o.largeBags, bagMode: o.bagMode });
               var dishSummary = (o.items || []).map(function (it, idx) {
                 var fn = getOrderItemEffectiveFlavor(o, it, idx);
                 return it.name + (fn ? ('(' + fn + ')') : '') + '×' + it.qty;
               }).join('、');
-              return '<div class="prep-ord-card is-ready">' +
-                '<div class="prep-dish-head">' +
-                '<div class="prep-dish-title-wrap">' +
-                '<span class="seq-chip">#' + (o.seq || 1) + '</span>' +
-                '<span class="phone-chip" style="font-size:15px;">' + tail + '</span>' +
-                '<span class="ot-time tabular">' + fmtTime(o.createdAt) + '</span>' +
+              return '<div class="call-card is-ready">' +
+                '<div class="call-card-top">' +
+                '<div class="call-card-id">' +
+                '<span class="call-seq-tag">#' + (o.seq || 1) + '</span>' +
+                '<span class="call-tail-hero">' + tail + '</span>' +
+                '<span class="call-pkg-tag">' + esc(p.pkgText) + '</span>' +
                 '</div>' +
-                '<strong class="tabular" style="font-size:17px;color:var(--brand);">' + fmtYuan(p.totalCents) + '</strong>' +
+                '<strong class="call-card-price tabular">' + fmtYuan(p.totalCents) + '</strong>' +
                 '</div>' +
-                '<div style="font-size:13px;color:var(--text);font-weight:700;line-height:1.45;">' + esc(dishSummary) + '</div>' +
-                (o.note ? '<div class="prep-ord-note">整单备注：' + esc(o.note) + '</div>' : '') +
-                '<div class="prep-call-foot">' +
-                '<span class="prep-call-meta">' + esc(p.pkgText) + '</span>' +
-                '<div class="prep-call-btns">' +
-                '<button type="button" class="prep-call-action" style="flex:0;height:33px;padding:0 13px;" onclick="handleOrderCallAction(\'' + o.id + '\')">📞 标记已叫取饭</button>' +
-                '<button type="button" class="btn-settle" style="height:33px;padding:0 12px;font-size:12.5px;" onclick="settleFromPrepBoard(\'' + o.id + '\')">结账</button>' +
+                '<div class="call-dishes-text">' + esc(dishSummary) + '</div>' +
+                (o.note ? '<div class="prep-ord-note">备注：' + esc(o.note) + '</div>' : '') +
+                '<div class="call-card-foot">' +
+                '<span class="call-time-sub tabular">下单 ' + fmtTime(o.createdAt) + '</span>' +
+                '<div class="call-card-btns">' +
+                '<button type="button" class="call-btn-primary" onclick="handleOrderCallAction(\'' + o.id + '\')">📞 标记已叫取饭</button>' +
+                '<button type="button" class="call-btn-settle-ghost" onclick="settleFromPrepBoard(\'' + o.id + '\')">结账</button>' +
                 '</div>' +
                 '</div>' +
                 '</div>';
-            }).join('') +
-            '</div>';
-        }
+            }).join('')
+          : '<div class="call-col-empty">暂无待叫取饭订单<br/><span style="font-size:11.5px;opacity:0.8;">菜齐后会自动出现在这里</span></div>';
 
-        if (calledOrders.length > 0) {
-          var sortedCalled = calledOrders.slice().sort(function (a, b) {
-            return (Number(a.calledAt) || 0) - (Number(b.calledAt) || 0);
-          });
-          callSectionsHtml += '<div class="prep-sec-label"><span>📞 已叫取饭 · 等待顾客来拿（' + sortedCalled.length + '单）</span></div>' +
-            '<div class="prep-grid">' +
-            sortedCalled.map(function (o) {
+        var sortedCalled = calledOrders.slice().sort(function (a, b) {
+          return (Number(a.calledAt) || 0) - (Number(b.calledAt) || 0);
+        });
+        var rightCalledCards = sortedCalled.length
+          ? sortedCalled.map(function (o) {
               var tail = o.suffix ? ('尾号 ' + esc(o.suffix)) : '现场单';
               var cnt = getOrderCallCount(o);
               var tStr = formatCallTimeStr(o);
@@ -9521,39 +10316,54 @@
                 return it.name + (fn ? ('(' + fn + ')') : '') + '×' + it.qty;
               }).join('、');
               var isUrged = cnt >= 2;
-              var barTxt = isUrged
-                ? ('🔔 已催 ' + cnt + ' 次 · 上次 ' + (tStr || '刚才') + (elapsed ? ('（' + elapsed + '）') : ''))
-                : ('📞 已叫取饭 · 时间 ' + (tStr || '刚才') + (elapsed ? ('（' + elapsed + '）') : ''));
+              var statusLeft = isUrged
+                ? ('已催 ' + cnt + ' 次 · 上次 ' + (tStr || '刚才'))
+                : ('已叫取饭 · ' + (tStr || '刚才'));
+              var statusRight = elapsed || '';
 
-              return '<div class="prep-ord-card ' + (isUrged ? 'is-urged' : 'is-called') + '">' +
-                '<div class="prep-dish-head">' +
-                '<div class="prep-dish-title-wrap">' +
-                '<span class="seq-chip">#' + (o.seq || 1) + '</span>' +
-                '<span class="phone-chip" style="font-size:15px;">' + tail + '</span>' +
-                '<span class="ot-time tabular">' + fmtTime(o.createdAt) + '</span>' +
+              return '<div class="call-card ' + (isUrged ? 'is-urged' : 'is-called') + '">' +
+                '<div class="call-card-top">' +
+                '<div class="call-card-id">' +
+                '<span class="call-seq-tag">#' + (o.seq || 1) + '</span>' +
+                '<span class="call-tail-hero">' + tail + '</span>' +
+                '<span class="call-pkg-tag">' + esc(p.pkgText) + '</span>' +
                 '</div>' +
-                '<strong class="tabular" style="font-size:17px;color:var(--brand);">' + fmtYuan(p.totalCents) + '</strong>' +
+                '<strong class="call-card-price tabular">' + fmtYuan(p.totalCents) + '</strong>' +
                 '</div>' +
-                '<div class="prep-missing-bar ' + (isUrged ? 'urged' : 'called') + '">' + esc(barTxt) + '</div>' +
-                '<div style="font-size:13px;color:var(--text-sub);font-weight:700;line-height:1.45;">' + esc(dishSummary) + '</div>' +
-                (o.note ? '<div class="prep-ord-note">整单备注：' + esc(o.note) + '</div>' : '') +
-                '<div class="prep-call-foot">' +
-                '<span class="prep-call-meta">' + esc(p.pkgText) + '</span>' +
-                '<div class="prep-call-btns">' +
-                '<button type="button" class="btn-call-act ' + (isUrged ? 'urged' : 'called') + '" style="height:33px;padding:0 11px;" onclick="handleOrderCallAction(\'' + o.id + '\')">🔔 再催 / 管理</button>' +
-                '<button type="button" class="btn-settle" style="height:33px;padding:0 13px;font-size:12.5px;" onclick="settleFromPrepBoard(\'' + o.id + '\')">确认结账</button>' +
+                '<div class="call-status-row"><span>' + esc(statusLeft) + '</span><span class="tabular">' + esc(statusRight) + '</span></div>' +
+                '<div class="call-dishes-text">' + esc(dishSummary) + '</div>' +
+                (o.note ? '<div class="prep-ord-note">备注：' + esc(o.note) + '</div>' : '') +
+                '<div class="call-card-foot">' +
+                '<span class="call-time-sub tabular">下单 ' + fmtTime(o.createdAt) + '</span>' +
+                '<div class="call-card-btns">' +
+                '<button type="button" class="call-btn-urge" onclick="handleOrderCallAction(\'' + o.id + '\')">🔔 再催 / 管理</button>' +
+                '<button type="button" class="call-btn-settle" onclick="settleFromPrepBoard(\'' + o.id + '\')">确认结账</button>' +
                 '</div>' +
                 '</div>' +
                 '</div>';
-            }).join('') +
+            }).join('')
+          : '<div class="call-col-empty">暂无等待顾客来拿的订单</div>';
+
+        var callBoardHtml = (readyToCallOrders.length === 0 && calledOrders.length === 0)
+          ? '<div class="empty-state" style="padding:44px 16px;">暂无待叫取饭或已叫订单<br/><span style="font-size:12px;margin-top:6px;display:inline-block;">在「按菜划菜」勾完一单全部菜品后，订单会自动出现在这里</span></div>'
+          : '<div class="call-board-split">' +
+              '<div class="call-col ready-col">' +
+                '<div class="call-col-head">' +
+                  '<span class="call-col-title"><span class="call-col-dot ready"></span>菜已配齐 · 待叫取饭</span>' +
+                  '<span class="call-col-cnt tabular">' + readyToCallOrders.length + ' 单</span>' +
+                '</div>' +
+                '<div class="call-col-list">' + leftReadyCards + '</div>' +
+              '</div>' +
+              '<div class="call-col">' +
+                '<div class="call-col-head">' +
+                  '<span class="call-col-title"><span class="call-col-dot called"></span>已叫取饭 · 等客来拿</span>' +
+                  '<span class="call-col-cnt tabular">' + calledOrders.length + ' 单</span>' +
+                '</div>' +
+                '<div class="call-col-list">' + rightCalledCards + '</div>' +
+              '</div>' +
             '</div>';
-        }
 
-        if (!callSectionsHtml) {
-          callSectionsHtml = '<div class="empty-state" style="padding:44px 16px;">暂无待叫取饭或已叫订单<br/><span style="font-size:12px;margin-top:6px;display:inline-block;">在「按菜划菜」勾完一单全部菜品后，订单会自动出现在这里</span></div>';
-        }
-
-        contentHtml = '<div id="prepScrollArea" class="prep-grid-scroll scroll-y">' + callSectionsHtml + '</div>';
+        contentHtml = '<div id="prepScrollArea" class="prep-grid-scroll scroll-y">' + callBoardHtml + '</div>';
       }
 
       var sideColHtml = '';
