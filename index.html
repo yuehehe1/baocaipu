@@ -5130,30 +5130,168 @@
       line-height: 1.35;
     }
 
-    /* 历史账单按天分组汇总条 */
-    .history-day-bar {
+    /* 历史账单工具栏、可折叠按天汇总条与尾号排行卡 */
+    .history-toolbar {
       grid-column: 1 / -1;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 12px;
-      margin-top: 4px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 10px;
+    }
+
+    .history-seg {
+      display: inline-flex;
+      background: #e6e3db;
+      border-radius: 8px;
+      padding: 2.5px;
+      gap: 2px;
+    }
+
+    .history-seg-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .history-seg-btn.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 1px 2px rgba(24, 26, 32, 0.08);
+    }
+
+    .history-day-bar {
+      grid-column: 1 / -1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-top: 2px;
       border-radius: 10px;
       background: #eae7df;
       color: var(--text-sub);
       font-size: 12.5px;
       font-weight: 800;
+      text-align: left;
     }
 
-    .history-day-bar:first-child {
-      margin-top: 0;
+    .history-day-bar:active {
+      background: #e0dcd2;
     }
 
     .history-day-amt {
       color: var(--green);
       font-size: 13.5px;
       font-weight: 900;
+    }
+
+    .history-rank-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .history-rank-card:active {
+      background: var(--surface-warm);
+    }
+
+    .history-rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .history-rank-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .history-rank-num.top1 { background: #ef4444; color: #ffffff; }
+    .history-rank-num.top2 { background: #f59e0b; color: #ffffff; }
+    .history-rank-num.top3 { background: #fb923c; color: #ffffff; }
+
+    .history-rank-phone {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .history-rank-last {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .history-rank-right {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .history-rank-cnt {
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .history-rank-sum {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .history-rank-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .history-rank-dishes {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
     }
   </style>
 </head>
@@ -5550,6 +5688,10 @@
     var orderSearch = '';
 
     var K_KITCHEN_STAPLE = 'pos_kitchen_staple_v1';
+    var K_HISTORY_DAYS = 'pos_history_days_v1';
+    var historyRetentionDays = 7;
+    var historyViewMode = 'date';
+    var historyExpandedDays = {};
     var pendingQuickDish = null;
     var pendingEditDish = null;
     var batchSelectedIds = [];
@@ -5618,7 +5760,12 @@
         }
       }, { passive: true });
       document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) scheduleSafeReset();
+        if (!document.hidden) {
+          scheduleSafeReset();
+          if (pruneOldHistoryOrders() && currentTab === 'orders') {
+            renderCheckout();
+          }
+        }
       });
     }
 
@@ -5671,6 +5818,55 @@
       if (isOrderToday(o)) return t;
       var ds = getDateStrFromTs(o.createdAt);
       return ds.slice(5) + ' ' + t;
+    }
+
+    function pruneOldHistoryOrders() {
+      if (!Array.isArray(orders) || !orders.length) return false;
+      var todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      /* 保留今天 + 过去 historyRetentionDays 天内的已结历史记录；未结订单永不自动删除，防止漏账 */
+      var days = [7, 15, 30].indexOf(Number(historyRetentionDays)) !== -1 ? Number(historyRetentionDays) : 7;
+      var cutoffTs = todayStart.getTime() - days * 86400000;
+      var beforeLen = orders.length;
+      orders = orders.filter(function (o) {
+        if (!o || !o.paid) return true;
+        if (!o.createdAt) return true;
+        return Number(o.createdAt) >= cutoffTs;
+      });
+      if (orders.length !== beforeLen) {
+        persistOrders();
+        return true;
+      }
+      return false;
+    }
+
+    function setHistoryRetentionDays(days) {
+      var d = [7, 15, 30].indexOf(Number(days)) !== -1 ? Number(days) : 7;
+      historyRetentionDays = d;
+      safeSet(K_HISTORY_DAYS, String(d));
+      var savedDays = parseInt(safeGet(K_HISTORY_DAYS), 10);
+      historyRetentionDays = [7, 15, 30].indexOf(savedDays) !== -1 ? savedDays : 7;
+      pruneOldHistoryOrders();
+      renderCheckout();
+      showToast('已设为自动保留近 ' + d + ' 天记录');
+    }
+
+    function setHistoryViewMode(mode) {
+      historyViewMode = mode === 'phone' ? 'phone' : 'date';
+      renderCheckout();
+    }
+
+    function toggleHistoryDay(ds) {
+      historyExpandedDays[ds] = !historyExpandedDays[ds];
+      renderCheckout();
+    }
+
+    function filterHistoryByPhone(suffix) {
+      orderSearch = suffix || '';
+      var inp = document.getElementById('orderSearchInput');
+      if (inp) inp.value = orderSearch;
+      historyViewMode = 'date';
+      renderCheckout();
     }
 
     function showToast(msg) {
@@ -5851,6 +6047,7 @@
         }
       }
       if (seqChanged || (!safeGet(K_ORDERS) && orders.length > 0)) persistOrders();
+      pruneOldHistoryOrders();
       kitchenIncludeStaple = safeGet(K_KITCHEN_STAPLE) === '1';
       prepAllocMode = safeGet(K_PREP_ALLOC) === 'fifo' ? 'fifo' : 'finish';
     }
@@ -6673,9 +6870,89 @@
       });
 
       var grid = document.getElementById('ordersGrid');
+      var historyToolbarHtml = '';
+      if (orderFilter === 'history') {
+        historyToolbarHtml = '<div class="history-toolbar">' +
+          '<div class="history-seg">' +
+          '<button type="button" class="history-seg-btn' + (historyViewMode === 'date' ? ' active' : '') + '" onclick="setHistoryViewMode(\'date\')">按日期</button>' +
+          '<button type="button" class="history-seg-btn' + (historyViewMode === 'phone' ? ' active' : '') + '" onclick="setHistoryViewMode(\'phone\')">按尾号排行</button>' +
+          '</div>' +
+          '<div class="history-seg">' +
+          '<button type="button" class="history-seg-btn' + (historyRetentionDays === 7 ? ' active' : '') + '" onclick="setHistoryRetentionDays(7)">7天</button>' +
+          '<button type="button" class="history-seg-btn' + (historyRetentionDays === 15 ? ' active' : '') + '" onclick="setHistoryRetentionDays(15)">15天</button>' +
+          '<button type="button" class="history-seg-btn' + (historyRetentionDays === 30 ? ' active' : '') + '" onclick="setHistoryRetentionDays(30)">30天</button>' +
+          '</div>' +
+          '</div>';
+      }
+
+      if (orderFilter === 'history' && historyViewMode === 'phone') {
+        /* 按尾号排行：统计近 N 天全部已结订单（含今日已结），方便一眼看出回头客订了几次 */
+        var paidAllPeriod = orders.filter(function (o) {
+          if (!o.paid) return false;
+          if (orderSearch && String(o.suffix || '').indexOf(orderSearch) === -1) return false;
+          return true;
+        });
+        if (!paidAllPeriod.length) {
+          grid.innerHTML = historyToolbarHtml + '<div class="empty-state" style="grid-column: 1 / -1;">近 ' + historyRetentionDays + ' 天暂无已结订单记录</div>';
+          return;
+        }
+        var phoneMap = {};
+        var phoneList = [];
+        paidAllPeriod.forEach(function (o) {
+          var key = String(o.suffix || '').trim() || '__walkin__';
+          if (!phoneMap[key]) {
+            phoneMap[key] = { key: key, suffix: String(o.suffix || '').trim(), count: 0, sumCents: 0, lastTs: 0, dishCounts: {} };
+            phoneList.push(phoneMap[key]);
+          }
+          var rec = phoneMap[key];
+          rec.count += 1;
+          rec.sumCents += (Number(o.totalCents) || 0);
+          if ((Number(o.createdAt) || 0) > rec.lastTs) rec.lastTs = Number(o.createdAt) || 0;
+          (o.items || []).forEach(function (it) {
+            if (!it || !it.name) return;
+            rec.dishCounts[it.name] = (rec.dishCounts[it.name] || 0) + (Number(it.qty) || 1);
+          });
+        });
+        phoneList.sort(function (a, b) {
+          if (b.count !== a.count) return b.count - a.count;
+          if (b.sumCents !== a.sumCents) return b.sumCents - a.sumCents;
+          return b.lastTs - a.lastTs;
+        });
+        var rankTip = '<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);text-align:center;padding:0 4px 2px;">近 ' + historyRetentionDays + ' 天已结共 ' + paidAllPeriod.length + ' 单 · ' + phoneList.length + ' 位尾号（点卡片查该尾号明细）</div>';
+        grid.innerHTML = historyToolbarHtml + rankTip + phoneList.map(function (r, idx) {
+          var rankCls = idx === 0 ? ' top1' : (idx === 1 ? ' top2' : (idx === 2 ? ' top3' : ''));
+          var dishNames = Object.keys(r.dishCounts).sort(function (a, b) {
+            if (a === '米饭' && b !== '米饭') return 1;
+            if (b === '米饭' && a !== '米饭') return -1;
+            return r.dishCounts[b] - r.dishCounts[a];
+          }).slice(0, 3);
+          var lastStr = r.lastTs ? (getDateStrFromTs(r.lastTs).slice(5) + ' ' + fmtTime(r.lastTs)) : '';
+          var titleTxt = r.suffix ? ('尾号 ' + esc(r.suffix)) : '现场单';
+          var clickAttr = r.suffix ? (' onclick="filterHistoryByPhone(\'' + esc(r.suffix) + '\')"') : '';
+          return '<button type="button" class="history-rank-card"' + clickAttr + '>' +
+            '<div class="history-rank-top">' +
+            '<div class="history-rank-left">' +
+            '<span class="history-rank-num tabular' + rankCls + '">' + (idx + 1) + '</span>' +
+            '<span class="history-rank-phone">' + titleTxt + '</span>' +
+            '<span class="history-rank-last tabular">最近 ' + esc(lastStr) + '</span>' +
+            '</div>' +
+            '<div class="history-rank-right">' +
+            '<span class="history-rank-cnt tabular">' + r.count + ' 次</span>' +
+            '<span class="history-rank-sum tabular">' + fmtYuan(r.sumCents) + '</span>' +
+            '</div>' +
+            '</div>' +
+            '<div class="history-rank-bot">' +
+            '<span class="history-rank-dishes">常点：' + esc(dishNames.join('、') || '无') + '</span>' +
+            (r.suffix ? '<span style="color:var(--brand);font-weight:700;flex-shrink:0;">查明细 ›</span>' : '') +
+            '</div>' +
+            '</button>';
+        }).join('');
+        return;
+      }
+
       if (!list.length) {
-        var emptyTxt = orderFilter === 'history' ? '暂无历史已结订单' : '暂无符合条件的订单';
-        grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">' + emptyTxt + '</div>';
+        var emptyTxt = orderFilter === 'history' ? ('暂无近 ' + historyRetentionDays + ' 天历史已结订单（超期自动清理）') : '暂无符合条件的订单';
+        grid.innerHTML = historyToolbarHtml + '<div class="empty-state" style="grid-column: 1 / -1;">' + emptyTxt + '</div>';
         return;
       }
 
@@ -6810,12 +7087,14 @@
           dayMap[ds].sumCents += (Number(o.totalCents) || 0);
         });
         dayGroups.sort(function (a, b) { return b.date.localeCompare(a.date); });
-        grid.innerHTML = dayGroups.map(function (g) {
-          var bar = '<div class="history-day-bar">' +
-            '<span>📅 ' + esc(g.date) + ' · 共 ' + g.orders.length + ' 单</span>' +
+        var retentionTip = '<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);text-align:center;padding:0 4px 2px;">自动保留近 ' + historyRetentionDays + ' 天已结记录（默认展开最近 2 天，点日期条可展开/收起）</div>';
+        grid.innerHTML = historyToolbarHtml + retentionTip + dayGroups.map(function (g, gIdx) {
+          var isExpanded = Boolean(orderSearch) || (historyExpandedDays[g.date] !== undefined ? historyExpandedDays[g.date] : (gIdx < 2));
+          var bar = '<button type="button" class="history-day-bar" onclick="toggleHistoryDay(\'' + esc(g.date) + '\')">' +
+            '<span>' + (isExpanded ? '▾ ' : '▸ ') + '📅 ' + esc(g.date) + ' · 共 ' + g.orders.length + ' 单</span>' +
             '<span class="history-day-amt tabular">营业额 ' + fmtYuan(g.sumCents) + '</span>' +
-            '</div>';
-          return bar + g.orders.map(renderOrderCardHtml).join('');
+            '</button>';
+          return bar + (isExpanded ? g.orders.map(renderOrderCardHtml).join('') : '');
         }).join('');
       } else {
         grid.innerHTML = list.map(renderOrderCardHtml).join('');
