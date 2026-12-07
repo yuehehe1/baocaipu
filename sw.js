@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pos-offline-v34';
+const CACHE_NAME = 'pos-offline-v37';
 const ASSETS = [
   './',
   './index.html',
