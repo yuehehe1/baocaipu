@@ -1,11 +1,13 @@
 {
-  "name": "电话订餐收银与厨房出图系统",
+  "name": "电话订餐收银",
   "short_name": "电话订餐",
-  "start_url": "./",
+  "description": "电话订餐收银与厨房出图系统",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f1ec",
   "theme_color": "#f3f1ec",
+  "orientation": "any",
   "icons": [
     {
       "src": "./icon-192.png",
