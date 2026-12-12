@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pos-offline-v44';
+const CACHE_NAME = 'pos-offline-v45';
 const ASSETS = [
   './',
   './index.html',
@@ -32,17 +32,23 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/')) return;
 
   if (url.origin === self.location.origin) {
-    // 联网优先（更新立刻生效），断网秒回退本地缓存
+    // 本地缓存秒开（彻底消除等 GitHub 响应的白屏）+ 后台静默更新缓存
     event.respondWith(
-      fetch(req).then((networkRes) => {
-        if (networkRes && networkRes.status === 200) {
-          const copy = networkRes.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+      caches.match(req, { ignoreSearch: true }).then((cached) => {
+        const fetchAndUpdate = fetch(req).then((networkRes) => {
+          if (networkRes && networkRes.status === 200) {
+            const copy = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return networkRes;
+        }).catch(() => cached || caches.match('./index.html'));
+
+        if (cached) {
+          event.waitUntil(fetchAndUpdate);
+          return cached;
         }
-        return networkRes;
-      }).catch(() =>
-        caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match('./index.html'))
-      )
+        return fetchAndUpdate;
+      })
     );
   }
 });
